@@ -87,7 +87,7 @@
 .eyebrow {
   margin: 0 0 12px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   line-height: 1.6;
 }
@@ -627,7 +627,7 @@
   }
   .topbar > span:last-child {
     padding: 6px 9px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .workspace {
     padding: 20px 17px;
@@ -640,7 +640,7 @@
     gap: 3px;
   }
   .flow li {
-    font-size: 11px;
+    font-size: 12px;
     padding: 7px 3px;
   }
   .options button {
@@ -698,7 +698,7 @@
   gap: 9px;
   padding: 16px 20px 9px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 .sceneCopy {
@@ -745,7 +745,7 @@
   color: var(--muted);
 }
 .chapterMenu > summary span {
-  font-size: 11px;
+  font-size: 12px;
 }
 .chapterSteps {
   display: grid;
@@ -775,7 +775,7 @@
   color: var(--muted);
 }
 .chapterSteps button small {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.4;
 }
 .chapterSteps button strong {
@@ -828,7 +828,7 @@
   border-radius: 7px;
   background: #ebf2ee;
   color: var(--point);
-  font-size: 11px;
+  font-size: 12px;
 }
 .notebookBody {
   padding: 5px 3px 15px;
@@ -864,7 +864,7 @@
 }
 .cast strong span {
   margin-left: 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--muted);
 }
@@ -928,7 +928,7 @@
   flex-wrap: wrap;
   gap: 10px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 .taskHeader > span:first-child {
@@ -947,7 +947,7 @@
 .documentLabel {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   margin-bottom: 9px;
 }
@@ -963,7 +963,7 @@
 }
 .helpRow > span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .model {
   margin: 13px 0 0;
@@ -973,7 +973,7 @@
   background: #fbfaf7;
 }
 .model > span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .model p {
@@ -1095,7 +1095,7 @@
     font-size: 19px;
   }
   .sceneCopy > p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .sceneTop {
     padding: 12px 13px 7px;

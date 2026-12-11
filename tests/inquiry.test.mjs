@@ -40,3 +40,13 @@ test("the email relay counts as delivered only when it says so", () => {
   assert.equal(submissionAccepted(200, null), false);
   assert.equal(submissionAccepted(500, { success: "true" }), false);
 });
+test("only verified emails on the viewer list can read stored requests", async () => {
+  const { inquiryViewerAllowed } = await import("../lib/inquiry.ts");
+  const studio = "cluedullg@gmail.com";
+  assert.equal(inquiryViewerAllowed("CLUEDULLG@gmail.com", true, undefined, studio), true);
+  assert.equal(inquiryViewerAllowed(studio, false, undefined, studio), false);
+  assert.equal(inquiryViewerAllowed("someone@academy.kr", true, undefined, studio), false);
+  assert.equal(inquiryViewerAllowed("a@b.kr", true, " a@b.kr , c@d.kr ", studio), true);
+  assert.equal(inquiryViewerAllowed(studio, true, "a@b.kr", studio), false);
+  assert.equal(inquiryViewerAllowed(undefined, true, undefined, studio), false);
+});

@@ -87,7 +87,7 @@
 .eyebrow {
   margin: 0 0 12px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   line-height: 1.6;
 }
@@ -627,7 +627,7 @@
   }
   .topbar > span:last-child {
     padding: 6px 9px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .workspace {
     padding: 20px 17px;
@@ -640,7 +640,7 @@
     gap: 3px;
   }
   .flow li {
-    font-size: 11px;
+    font-size: 12px;
     padding: 7px 3px;
   }
   .options button {
@@ -731,7 +731,7 @@
   height: 28px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .outline li strong {
   display: block;
@@ -744,7 +744,7 @@
   align-items: center;
   gap: 5px;
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 .outline li[aria-current="step"] {
@@ -762,7 +762,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -782,7 +782,7 @@
 .material > span {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   margin-bottom: 9px;
 }
@@ -910,7 +910,7 @@
   text-align: center;
 }
 .structureParts strong {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--muted);
   line-height: 1.7;

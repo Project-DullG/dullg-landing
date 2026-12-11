@@ -56,3 +56,21 @@ export function submissionAccepted(status: number, body: unknown): boolean {
   const success = (body as { success?: unknown }).success;
   return success === true || success === "true";
 }
+
+/**
+ * Who may read stored requests: verified emails listed in INQUIRY_VIEWER_EMAILS
+ * (comma separated), or the studio mailbox when the variable is not set.
+ */
+export function inquiryViewerAllowed(
+  email: unknown,
+  emailVerified: unknown,
+  configured: string | undefined,
+  fallback: string,
+): boolean {
+  if (typeof email !== "string" || emailVerified !== true) return false;
+  const list = (configured?.trim() ? configured : fallback)
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  return list.includes(email.trim().toLowerCase());
+}

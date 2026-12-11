@@ -29,8 +29,8 @@ const pilotChecks = [
     body: "학생의 결론과 근거가 연결된 개인·팀 기록이 남는지 봅니다.",
   },
   {
-    title: "도입 신호",
-    body: "재미 외에도 다음 운영, 가격과 재사용 조건에 대한 논의가 이어지는지 봅니다.",
+    title: "다음 학기 판단",
+    body: "다음 학기에도 쓸 만한지, 계속 운영하려면 무엇이 필요한지 원장님과 함께 정리합니다.",
   },
 ];
 export default function PilotPage() {
@@ -85,7 +85,7 @@ export default function PilotPage() {
           <ol>
             <li>
               <b>{t("검토팩 확인")}</b>
-              <span>{t("1p 소개서와 샘플 자료를 보내드립니다.")}</span>
+              <span>{t("1p 소개서, 4차시 커리큘럼, 학생용 단서 카드, 교사용 진행안 샘플, 운영 체크리스트를 보내드립니다.")}</span>
             </li>
             <li>
               <b>{t("운영 상담")}</b>

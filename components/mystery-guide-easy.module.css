@@ -149,7 +149,7 @@
 .arrow {
   display: grid;
   place-items: center;
-  color: var(--pencil);
+  color: var(--orange-ink);
 }
 .credit {
   margin: 12px 0 0;
@@ -178,7 +178,7 @@
   font-size: 16px;
 }
 .facts dt svg {
-  color: var(--pencil);
+  color: var(--orange-ink);
 }
 .facts dd {
   margin: 8px 0 0;
@@ -298,7 +298,7 @@
 }
 .more summary::after {
   content: "+";
-  color: var(--pencil);
+  color: var(--orange-ink);
   font-size: 26px;
   transition: transform 200ms var(--ease-out);
 }

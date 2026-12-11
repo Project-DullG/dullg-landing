@@ -398,5 +398,17 @@
   "다시 시도하기": "Try again",
   "받는 주소:": "Send to:",
   "검토팩 요청": "Review pack request",
-  "3단원 · 게임": "Lesson 3 · The game"
+  "3단원 · 게임": "Lesson 3 · The game",
+  "1p 소개서, 4차시 커리큘럼, 학생용 단서 카드, 교사용 진행안 샘플, 운영 체크리스트를 보내드립니다.": "We send a one-page overview, the four-lesson curriculum, student clue cards, a sample teacher's guide and a classroom checklist.",
+  "다음 학기 판단": "Next-term decision",
+  "다음 학기에도 쓸 만한지, 계속 운영하려면 무엇이 필요한지 원장님과 함께 정리합니다.": "Together with the director, we work out whether it is worth using next term and what continued use would need.",
+  "자료 미리보기 →": "Preview the materials →",
+  "무료 검토팩: 1p 소개서 · 4차시 커리큘럼 · 학생용 단서 카드 · 교사용 진행안 샘플 · 운영 체크리스트. 구매나 파일럿 참여 의무는 없습니다.": "Free review pack: one-page overview · four-lesson curriculum · student clue cards · sample teacher's guide · classroom checklist. No obligation to buy or join the pilot.",
+  "준비 중": "In preparation",
+  "같은 와이파이에서 학생 휴대폰으로 라운드를 진행하는 화면입니다. 검토팩에는 들어가지 않으며, 첫 파일럿에서 교실 운영을 시험합니다.": "Students play the rounds on their phones over the same Wi-Fi. It is not part of the review pack and will be tested in classrooms during the first pilot.",
+  "아래는 게임과 AI를 활용한 창업·진로 수업 기록입니다. 영어 미스터리 수업팩은 이 경험을 바탕으로 첫 파일럿을 준비하고 있습니다.": "These are entrepreneurship and career classes we ran with games and AI. The English mystery lesson pack builds on this experience and is preparing for its first pilot.",
+  "신청 내용은 트위즈덤이 관리하는 Firebase(Google Cloud) 데이터베이스에 저장되고, 담당자 알림을 위해 FormSubmit 서비스로 함께 전송될 수 있습니다. 웹사이트는 Vercel을 통해 제공되며, 이 과정에서 서비스 운영을 위한 서버를 경유할 수 있습니다. 트위즈덤은 신청 정보를 판매하거나 광고 목적으로 제3자에게 제공하지 않습니다.": "Requests are stored in a Firebase (Google Cloud) database managed by twisdom and may also be sent through FormSubmit to notify our team. The website is served by Vercel and may pass through servers used to run the service. twisdom does not sell request information or share it with third parties for advertising.",
+  "기관명은 80자 이내로 입력해주세요.": "Please keep the organization name within 80 characters.",
+  "관심 유형을 다시 선택해주세요.": "Please choose the type of inquiry again.",
+  "미스터리 수업 기록의 반별 평균을 한눈에 봅니다.": "See the average mystery-lesson score for each class at a glance."
 }

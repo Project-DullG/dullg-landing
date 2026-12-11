@@ -180,7 +180,7 @@
 .note {
   font-size: 13px;
   line-height: 1.9;
-  color: #6b716c;
+  color: #5f6460;
   margin: 8px 0;
 }
 .progress {
@@ -318,7 +318,7 @@
 }
 .summary span {
   font-size: 12px;
-  color: #6b716c;
+  color: #5f6460;
 }
 .week {
   display: grid;
@@ -432,7 +432,7 @@
 }
 .sectionHead p {
   font-size: 12px;
-  color: #6b716c;
+  color: #5f6460;
   margin: 8px 0 0;
   line-height: 1.8;
 }
@@ -447,7 +447,7 @@
   flex-direction: column;
   gap: 8px;
   font-size: 12px;
-  color: #6b716c;
+  color: #5f6460;
 }
 .filters input,
 .filters select {
@@ -506,7 +506,7 @@
   gap: 14px;
   align-items: center;
   font-size: 12px;
-  color: #6b716c;
+  color: #5f6460;
   margin-top: 20px;
 }
 .expression footer a {
@@ -543,7 +543,7 @@
   border-radius: 14px;
   font-size: 13px;
   line-height: 1.9;
-  color: #6b716c;
+  color: #5f6460;
 }
 @media (max-width: 900px) {
   .courseTabs {

@@ -44,14 +44,14 @@ const pack = [
   },
   {
     name: "교실용 진행 화면",
-    body: "같은 와이파이에서 학생 휴대폰으로 라운드를 진행하는 화면입니다. 첫 파일럿에서 실제 교실 운영을 시험합니다.",
-    status: "시험 중",
+    body: "같은 와이파이에서 학생 휴대폰으로 라운드를 진행하는 화면입니다. 검토팩에는 들어가지 않으며, 첫 파일럿에서 교실 운영을 시험합니다.",
+    status: "준비 중",
   },
 ];
 const tools = [
   ["학원생과 반", "학생 정보를 등록하고 반에 배정합니다."],
   ["성적과 참여도", "시험·차시별 점수, 참여도와 메모를 남깁니다."],
-  ["리포트", "반별·기간별 성적을 비교합니다."],
+  ["리포트", "미스터리 수업 기록의 반별 평균을 한눈에 봅니다."],
   ["학생 본인 조회", "연결된 학생은 자기 성적을 확인합니다."],
 ];
 export default function AcademyPage() {
@@ -78,12 +78,17 @@ export default function AcademyPage() {
             )}
           </p>
           <div className={styles.actions}>
-            <Link className="button button-dark" href="/academy/sample">
-              {t("자료 미리보기")}
+            <Link className="button button-dark" href="/academy/pilot">
+              {t("무료 검토팩 요청")}
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <Link href="/academy/pilot">{t("파일럿 안내 →")}</Link>
+            <Link href="/academy/sample">{t("자료 미리보기 →")}</Link>
           </div>
+          <p className={styles.packNote}>
+            {t(
+              "무료 검토팩: 1p 소개서 · 4차시 커리큘럼 · 학생용 단서 카드 · 교사용 진행안 샘플 · 운영 체크리스트. 구매나 파일럿 참여 의무는 없습니다.",
+            )}
+          </p>
         </div>
         <HeroStack
           coverAlt={t(`${episodeFullTitle} 규칙서 표지`)}

@@ -4,19 +4,13 @@ import { ArrowUpRight, CheckCircle } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import { useState, useRef } from "react";
 import { BRAND, emailHref } from "@/lib/site-config";
+import { checkInquiry, submissionAccepted } from "@/lib/inquiry";
 type State = "idle" | "submitting" | "success" | "error" | "fallback";
 type Draft = { academy: string; contact: string; interest: string };
 type ErrorField = "academy" | "contact" | "interest" | "consent" | null;
 const SUBMIT_URL = `https://formsubmit.co/ajax/${BRAND.email}`;
 const SUBMIT_TIMEOUT_MS = 20000;
 
-/** FormSubmit answers 200 even when it drops a message, so only an explicit success counts. */
-export function submissionAccepted(status: number, body: unknown): boolean {
-  if (status < 200 || status >= 300) return false;
-  if (!body || typeof body !== "object") return false;
-  const success = (body as { success?: unknown }).success;
-  return success === true || success === "true";
-}
 
 export function requestMailto(subject: string, lines: string[]): string {
   return `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
@@ -40,78 +34,79 @@ export function FormSection() {
       if (control instanceof HTMLElement) control.focus();
     });
   }
+  async function postJson(url: string, payload: unknown, timeoutMs: number) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        signal: controller.signal,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      return { status: res.status, body: await res.json().catch(() => null) };
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErrorMsg("");
     setErrorField(null);
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
     if (data.get("_honey")) {
       setState("success");
       return;
     }
-    // 클라이언트 유효성 검사
-    const requiredFields: [string, string][] = [
-      ["academy", "기관명을 입력해주세요."],
-      ["contact", "연락처 또는 이메일을 입력해주세요."],
-      ["interest", "관심 유형을 선택해주세요."],
-    ];
-    for (const [field, message] of requiredFields) {
-      if (!data.get(field)) {
-        showFieldError(field as Exclude<ErrorField, "consent" | null>, message);
-        return;
-      }
-    }
-    const contact = String(data.get("contact")).trim();
-    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    const phoneDigits = contact.replace(/\D/g, "");
-    const isPhone = phoneDigits.length >= 9 && phoneDigits.length <= 11;
-    if (!isEmail && !isPhone) {
-      showFieldError("contact", "연락 가능한 휴대전화 번호 또는 이메일 주소를 확인해주세요.");
+    const check = checkInquiry({
+      academy: data.get("academy"),
+      contact: data.get("contact"),
+      interest: data.get("interest"),
+      consent: data.get("consent") ? true : false,
+    });
+    if (!check.ok) {
+      showFieldError(check.field, check.message);
       return;
     }
-    if (!data.get("consent")) {
-      showFieldError("consent", "개인정보 수집·이용에 동의해주세요.");
-      return;
-    }
-    const current: Draft = {
-      academy: String(data.get("academy")).trim(),
-      contact,
-      interest: String(data.get("interest")),
-    };
-    setDraft(current);
+    const { academy, contact, interest } = check.inquiry;
+    setDraft({ academy, contact, interest });
     setCopied(false);
     setState("submitting");
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+    const relay = {
+      기관명: academy,
+      연락처: contact,
+      관심유형: interest,
+      동의: "예",
+      제출시각: new Date().toISOString(),
+      _subject: `[${BRAND.name}] ${interest} - ${academy}`,
+      _template: "box",
+      _captcha: "false",
+    };
+    // 1) Our own record first: the request is kept even when the email relay is down.
+    let stored = false;
     try {
-      const res = await fetch(SUBMIT_URL, {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          기관명: data.get("academy"),
-          연락처: data.get("contact"),
-          관심유형: data.get("interest"),
-          동의: "예",
-          제출시각: new Date().toISOString(),
-          _subject: `[${BRAND.name}] 검토팩 요청 - ${data.get("academy")}`,
-          _template: "box",
-          _captcha: "false",
-        }),
-      });
-      const body = await res.json().catch(() => null);
-      if (!submissionAccepted(res.status, body)) throw new Error("not accepted");
+      const saved = await postJson(
+        "/api/inquiry",
+        { academy, contact, interest, consent: true, page: window.location.pathname },
+        SUBMIT_TIMEOUT_MS,
+      );
+      stored = saved.status === 200 && (saved.body as { ok?: unknown } | null)?.ok === true;
+    } catch {
+      stored = false;
+    }
+    if (stored) {
+      // 2) Email alert is a bonus once the record is safe; its failure does not affect the visitor.
+      postJson(SUBMIT_URL, relay, SUBMIT_TIMEOUT_MS).catch(() => undefined);
+      setState("success");
+      return;
+    }
+    // 3) If our record failed, the email relay must confirm on its own before we call it received.
+    try {
+      const sent = await postJson(SUBMIT_URL, relay, SUBMIT_TIMEOUT_MS);
+      if (!submissionAccepted(sent.status, sent.body)) throw new Error("not accepted");
       setState("success");
     } catch {
-      setErrorField(null);
-      setErrorMsg("");
       setState("fallback");
-    } finally {
-      window.clearTimeout(timer);
     }
   }
   const mailSubject = t(`[${BRAND.name}] ${draft.interest || "검토팩 요청"} - ${draft.academy}`);

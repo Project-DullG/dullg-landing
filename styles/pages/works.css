@@ -398,7 +398,7 @@
 .work-detail-points li span {
   color: #777d78;
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 .work-detail-points li p {
   margin: 0;

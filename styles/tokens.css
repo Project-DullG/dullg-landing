@@ -22,6 +22,8 @@
   --accent: #286350;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --pencil: #c96645;
+  /* Orange for text: --orange/--pencil fall below 4.5:1 on white at body sizes. */
+  --orange-ink: #b3542f;
   --font-mono: "DM Mono", ui-monospace, monospace;
   --font-noto-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic";
   --font-noto-serif: "Noto Serif KR", "AppleMyungjo", "Batang";

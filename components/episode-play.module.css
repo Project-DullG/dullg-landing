@@ -4,7 +4,7 @@
 }
 .kicker {
   margin: 0 0 12px;
-  color: var(--pencil);
+  color: var(--orange-ink);
   font-size: 16px;
   font-weight: 500;
 }
@@ -117,7 +117,7 @@
   font-variant-numeric: tabular-nums;
 }
 .line li:last-child time {
-  background: var(--pencil);
+  background: var(--orange-ink);
   color: #fff;
 }
 .line strong {
@@ -246,7 +246,7 @@
   height: 56px;
   border-radius: 50%;
   background: #f7e6df;
-  color: var(--pencil);
+  color: var(--orange-ink);
 }
 .caption strong {
   font-size: 22px;

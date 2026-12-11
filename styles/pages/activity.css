@@ -13,7 +13,7 @@
 .activity-ledger-list time,
 .activity-ledger-list > a > span {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .activity-ledger-list strong {
   font-size: 16px;
@@ -30,5 +30,5 @@
   justify-self: end;
 }
 .activity-ledger-list .is-upcoming span {
-  color: var(--orange);
+  color: var(--orange-ink);
 }

@@ -89,7 +89,7 @@ blockquote {
 blockquote em {
   font-family: var(--font-playfair);
   font-weight: 500;
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 html body h1 em,
 html body h2 em {

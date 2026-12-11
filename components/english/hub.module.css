@@ -18,7 +18,7 @@
 .eyebrow,
 .kicker {
   display: block;
-  color: #6b716c;
+  color: #5f6460;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
@@ -103,7 +103,7 @@
 .levelSettings fieldset p {
   font-size: 12px !important;
   line-height: 1.8;
-  color: #6b716c;
+  color: #5f6460;
   margin: 12px 0 0 !important;
 }
 .dashboard {
@@ -157,7 +157,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  color: #6b716c;
+  color: #5f6460;
   font-size: 12px;
   margin-bottom: 20px;
 }
@@ -289,10 +289,10 @@
 .goalNumber small {
   font-size: 19px;
   font-weight: 400;
-  color: #a3a8a2;
+  color: #6f746f;
 }
 .goalNumber span {
-  color: #6b716c;
+  color: #5f6460;
   font-size: 12px;
 }
 .todayCard > progress {
@@ -325,7 +325,7 @@
   height: 26px;
   border-radius: 50%;
   font-size: 17px;
-  color: #a3a8a2;
+  color: #6f746f;
 }
 .week .activeDay {
   background: #286350;
@@ -405,7 +405,7 @@
   font-size: 13px;
 }
 .learningTools p {
-  color: #6b716c;
+  color: #5f6460;
   font-size: 12px;
   line-height: 1.8;
   margin: 5px 0 0;
@@ -453,7 +453,7 @@
 }
 .kicker {
   font-size: 13px;
-  color: #6b716c;
+  color: #5f6460;
   margin-bottom: 4px;
 }
 .storyGrid {
@@ -503,7 +503,7 @@
   min-width: 0;
 }
 .storyMeta {
-  color: #6b716c;
+  color: #5f6460;
   font-size: 12px;
   line-height: 1.6;
   margin: 0 0 9px;
@@ -521,7 +521,7 @@
 .cardBody > p:not(.storyMeta) {
   font-size: 12px;
   line-height: 1.85;
-  color: #6b716c;
+  color: #5f6460;
   margin: 0 0 12px;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -577,7 +577,7 @@
 .practiceCard p {
   font-size: 12px;
   line-height: 1.8;
-  color: #6b716c;
+  color: #5f6460;
   margin: 0 0 8px;
 }
 .practiceCard .textLink {
@@ -599,7 +599,7 @@
 }
 .courseNumber {
   font-size: 24px;
-  color: #cbd0ed;
+  color: #7680bd;
   font-weight: 700;
   margin-bottom: 18px;
 }
@@ -611,14 +611,14 @@
 .courseCard p {
   font-size: 12px;
   line-height: 1.85;
-  color: #6b716c;
+  color: #5f6460;
   margin: 0 0 15px;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .courseMeta {
   font-size: 12px;
-  color: #6b716c;
+  color: #5f6460;
   margin-top: auto;
 }
 .courseCard .textLink {
@@ -655,7 +655,7 @@
 }
 .communityStrip span {
   font-size: 12px;
-  color: #6b716c;
+  color: #5f6460;
   line-height: 1.8;
 }
 .communityStrip a {
@@ -671,7 +671,7 @@
 }
 .recordNote,
 .studioLink {
-  color: #6b716c;
+  color: #5f6460;
   font-size: 13px;
   line-height: 1.9;
   text-align: center;

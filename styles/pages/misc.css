@@ -23,7 +23,7 @@
   border-left: 1px solid var(--line);
 }
 .sitemap-hero-copy svg {
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 .sitemap-hero-copy p {
   margin: 18px 0 0;
@@ -63,9 +63,9 @@
   font-size: 12px;
 }
 .sitemap-quick li > span {
-  color: var(--orange);
+  color: var(--orange-ink);
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 .sitemap-directory {
   padding-top: 124px;
@@ -82,7 +82,7 @@
 }
 .sitemap-directory-head > p {
   margin: 0;
-  color: rgba(17, 20, 18, 0.58);
+  color: rgba(17, 20, 18, 0.64);
   font-size: 14px;
 }
 .sitemap-groups {
@@ -103,9 +103,9 @@
 }
 .sitemap-group > header > span {
   padding-top: 5px;
-  color: var(--orange);
+  color: var(--orange-ink);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 .sitemap-group > header > svg {
   color: #1e6662;
@@ -149,13 +149,13 @@
   font-size: 16px;
 }
 .sitemap-link-list small {
-  color: rgba(17, 20, 18, 0.56);
+  color: rgba(17, 20, 18, 0.64);
   font-size: 12px;
   line-height: 1.6;
 }
 .sitemap-link-list svg {
   flex: 0 0 auto;
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 .sitemap-cta {
   padding: 82px 0;
@@ -288,7 +288,7 @@
 }
 .privacy-summary strong {
   margin-top: 12px;
-  font: 11px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: 0.08em;
 }
 .privacy-summary span,
@@ -431,7 +431,7 @@
 }
 .contact-items li span {
   font-size: 13px;
-  color: rgba(17, 20, 18, 0.55);
+  color: rgba(17, 20, 18, 0.64);
 }
 @media (max-width: 760px) {
   .contact-main {

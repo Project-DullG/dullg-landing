@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { BRAND } from "@/lib/site-config";
+import { BRAND, INSTAGRAM } from "@/lib/site-config";
 import "./fonts.css";
 import "./globals.css";
 import { NextIntlClientProvider } from "next-intl";
@@ -44,6 +44,38 @@ const baseMetadata: Metadata = {
   },
 };
 
+/** Organization and site identity for search engines. Facts only; no ratings or prices. */
+function structuredData(locale: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: BRAND.name,
+        alternateName: BRAND.englishName,
+        url: SITE_URL,
+        logo: `${SITE_URL}/assets/brand/twisdom-app-icon-512.png`,
+        email: BRAND.email,
+        sameAs: [INSTAGRAM.url],
+        description:
+          locale === "en"
+            ? "twisdom makes mystery games with a twist and lessons where students debate over clues."
+            : BRAND.description,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: BRAND.name,
+        alternateName: BRAND.englishName,
+        inLanguage: locale === "en" ? "en" : "ko",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+}
+
 export async function generateMetadata() {
   return localizeMetadata(baseMetadata);
 }
@@ -59,6 +91,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {children}
         </NextIntlClientProvider>
         <MotionRoot />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale)).replace(/</g, "\\u003c") }}
+        />
       </body>
     </html>
   );

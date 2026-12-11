@@ -189,7 +189,7 @@
   font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 400;
-  color: var(--pencil);
+  color: var(--orange-ink);
 }
 .year ol {
   position: relative;

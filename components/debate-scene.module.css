@@ -4,7 +4,7 @@
   --paper: #fffdf8;
   --desk: #f3efe6;
   --ink-2: #4f5651;
-  --muted: #6b716c;
+  --muted: #5f6460;
   --hair: rgba(17, 20, 18, 0.1);
   padding-block: clamp(64px, 8vw, 96px);
   background: var(--page);
@@ -96,7 +96,7 @@
   font-variant-numeric: tabular-nums;
 }
 .skill[aria-pressed="true"] .skillIndex {
-  color: var(--pencil);
+  color: var(--orange-ink);
 }
 .skill strong {
   font-size: 18px;

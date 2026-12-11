@@ -181,7 +181,7 @@ export function ClassroomRecord() {
           </div>
           <p className={styles.lead}>
             {t(
-              "앞서 진행한 수업들을 바탕으로 영어 미스터리 수업팩 파일럿을 준비하고 있습니다.",
+              "아래는 게임과 AI를 활용한 창업·진로 수업 기록입니다. 영어 미스터리 수업팩은 이 경험을 바탕으로 첫 파일럿을 준비하고 있습니다.",
             )}
           </p>
         </div>

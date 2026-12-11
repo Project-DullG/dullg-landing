@@ -172,8 +172,8 @@
   border-right: 0;
 }
 .pilot-check-grid article > span {
-  font: 10px var(--font-mono);
-  color: var(--orange);
+  font: 12px var(--font-mono);
+  color: var(--orange-ink);
 }
 .pilot-check-grid h3 {
   margin: 24px 0 9px;
@@ -224,18 +224,18 @@
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
-  color: #a24f33;
+  color: #8a3f26;
 }
 .curriculum-detail {
   border-top: 1px solid var(--line);
 }
 .detail-index {
   font: 42px var(--font-mono);
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 .detail-index span {
   display: block;
-  color: rgba(17, 20, 18, 0.45);
+  color: rgba(17, 20, 18, 0.64);
   font-size: 12px;
   margin-top: 10px;
 }
@@ -291,11 +291,11 @@
 }
 .sample-card h2 em {
   font-family: var(--font-playfair);
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 .sample-workbook h2 span {
   font-family: var(--font-playfair);
-  color: var(--orange);
+  color: var(--orange-ink);
   font-size: 22px;
 }
 .sample-report h2 {
@@ -492,7 +492,7 @@
 .sample-card > div h2 em {
   font-family: var(--font-playfair);
   font-weight: 500;
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 @media (max-width: 1080px) {
   .sample-grid {
@@ -633,7 +633,7 @@
 }
 .apply-form label > span,
 .apply-form label > small {
-  color: var(--orange);
+  color: var(--orange-ink);
   font-size: 12px;
   margin-left: 4px;
 }
@@ -647,7 +647,7 @@
   }
 }
 .field-required {
-  color: var(--orange);
+  color: var(--orange-ink);
   margin-left: 2px;
 }
 .apply-form textarea {
@@ -741,7 +741,7 @@
   padding: 3px 0;
 }
 .form-fallback-summary dt {
-  color: rgba(17, 20, 18, 0.55);
+  color: rgba(17, 20, 18, 0.64);
 }
 .form-fallback-summary dd {
   margin: 0;
@@ -889,7 +889,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
-  color: rgba(17, 20, 18, 0.38);
+  color: rgba(17, 20, 18, 0.64);
 }
 .ep-cast {
   padding: 100px 0;
@@ -943,7 +943,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
-  color: rgba(17, 20, 18, 0.35);
+  color: rgba(17, 20, 18, 0.64);
   display: block;
   margin-bottom: 6px;
 }
@@ -957,7 +957,7 @@
 .ep-cast-info p {
   font-size: 13px;
   line-height: 1.75;
-  color: rgba(17, 20, 18, 0.58);
+  color: rgba(17, 20, 18, 0.64);
   margin: 0;
   word-break: keep-all;
 }
@@ -1010,7 +1010,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 .ep-step h3 {
   font-size: 17px;
@@ -1029,7 +1029,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.07em;
-  color: rgba(17, 20, 18, 0.38);
+  color: rgba(17, 20, 18, 0.64);
 }
 .ep-cta {
   padding: 100px 0;

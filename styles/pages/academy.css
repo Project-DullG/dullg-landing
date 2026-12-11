@@ -236,7 +236,7 @@
 .detail-index span {
   display: block;
   color: rgba(17, 20, 18, 0.45);
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 10px;
 }
 .detail-row h2 {
@@ -612,8 +612,9 @@
   align-items: flex-start;
   gap: 8px;
   margin: 5px 0 22px;
-  font-size: 11px;
-  color: rgba(17, 20, 18, 0.65);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(17, 20, 18, 0.7);
 }
 .apply-form .consent input {
   width: auto;
@@ -626,14 +627,14 @@
 .apply-form small {
   display: block;
   margin-top: 13px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--text-muted);
   line-height: 1.5;
 }
 .apply-form label > span,
 .apply-form label > small {
   color: var(--orange);
-  font-size: 10px;
+  font-size: 12px;
   margin-left: 4px;
 }
 .apply-form label > small {
@@ -708,6 +709,54 @@
   color: rgba(17, 20, 18, 0.68);
   font-size: 14px;
   line-height: 1.7;
+}
+.form-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.form-fallback h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.form-fallback > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(17, 20, 18, 0.72);
+}
+.form-fallback-summary {
+  margin: 0;
+  padding: 12px 14px;
+  background: #f7f5ef;
+  border: 1px solid rgba(17, 20, 18, 0.12);
+  font-size: 14px;
+}
+.form-fallback-summary div {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 8px;
+  padding: 3px 0;
+}
+.form-fallback-summary dt {
+  color: rgba(17, 20, 18, 0.55);
+}
+.form-fallback-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.form-fallback .button {
+  justify-content: center;
+}
+.form-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.form-fallback-actions .button {
+  flex: 1 1 140px;
 }
 .form-success-contact {
   font-size: 12px;
@@ -838,7 +887,7 @@
 }
 .ep-map-label span {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: rgba(17, 20, 18, 0.38);
 }
@@ -892,7 +941,7 @@
 }
 .ep-cast-index {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: rgba(17, 20, 18, 0.35);
   display: block;
@@ -959,7 +1008,7 @@
 }
 .ep-step-label {
   font-family: var(--font-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--orange);
 }
@@ -978,7 +1027,7 @@
 }
 .ep-output {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   color: rgba(17, 20, 18, 0.38);
 }

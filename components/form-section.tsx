@@ -4,14 +4,32 @@ import { ArrowUpRight, CheckCircle } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import { useState, useRef } from "react";
 import { BRAND, emailHref } from "@/lib/site-config";
-type State = "idle" | "submitting" | "success" | "error";
+type State = "idle" | "submitting" | "success" | "error" | "fallback";
+type Draft = { academy: string; contact: string; interest: string };
 type ErrorField = "academy" | "contact" | "interest" | "consent" | null;
 const SUBMIT_URL = `https://formsubmit.co/ajax/${BRAND.email}`;
+const SUBMIT_TIMEOUT_MS = 20000;
+
+/** FormSubmit answers 200 even when it drops a message, so only an explicit success counts. */
+export function submissionAccepted(status: number, body: unknown): boolean {
+  if (status < 200 || status >= 300) return false;
+  if (!body || typeof body !== "object") return false;
+  const success = (body as { success?: unknown }).success;
+  return success === true || success === "true";
+}
+
+export function requestMailto(subject: string, lines: string[]): string {
+  return `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    lines.join("\n"),
+  )}`;
+}
 export function FormSection() {
   const t = useText();
   const [state, setState] = useState<State>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [errorField, setErrorField] = useState<ErrorField>(null);
+  const [draft, setDraft] = useState<Draft>({ academy: "", contact: "", interest: "" });
+  const [copied, setCopied] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   function showFieldError(field: Exclude<ErrorField, null>, message: string) {
     setErrorMsg(message);
@@ -56,10 +74,20 @@ export function FormSection() {
       showFieldError("consent", "개인정보 수집·이용에 동의해주세요.");
       return;
     }
+    const current: Draft = {
+      academy: String(data.get("academy")).trim(),
+      contact,
+      interest: String(data.get("interest")),
+    };
+    setDraft(current);
+    setCopied(false);
     setState("submitting");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
     try {
       const res = await fetch(SUBMIT_URL, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -75,13 +103,69 @@ export function FormSection() {
           _captcha: "false",
         }),
       });
-      if (!res.ok) throw new Error("서버 오류");
+      const body = await res.json().catch(() => null);
+      if (!submissionAccepted(res.status, body)) throw new Error("not accepted");
       setState("success");
     } catch {
-      setState("error");
       setErrorField(null);
-      setErrorMsg(`일시적인 오류가 발생했습니다. ${BRAND.email}으로 직접 문의해주세요.`);
+      setErrorMsg("");
+      setState("fallback");
+    } finally {
+      window.clearTimeout(timer);
     }
+  }
+  const mailSubject = t(`[${BRAND.name}] ${draft.interest || "검토팩 요청"} - ${draft.academy}`);
+  const mailLines = [
+    `${t("기관명")}: ${draft.academy}`,
+    `${t("연락처 또는 이메일")}: ${draft.contact}`,
+    `${t("관심 유형")}: ${t(draft.interest)}`,
+  ];
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(mailLines.join("\n"));
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+  if (state === "fallback") {
+    return (
+      <div className="apply-form form-fallback" role="alert">
+        <h3>{t("요청이 아직 전달되지 않았습니다")}</h3>
+        <p>
+          {t(
+            "자동 접수 서버가 응답하지 않습니다. 입력하신 내용은 그대로 남아 있으니, 아래 버튼으로 메일을 보내 주시면 같은 방식으로 안내드립니다.",
+          )}
+        </p>
+        <dl className="form-fallback-summary">
+          {mailLines.map((line) => {
+            const [label, ...rest] = line.split(": ");
+            return (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{rest.join(": ")}</dd>
+              </div>
+            );
+          })}
+        </dl>
+        <a className="button button-dark" href={requestMailto(mailSubject, mailLines)}>
+          {t("메일로 요청 보내기")}
+          <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+        </a>
+        <div className="form-fallback-actions">
+          <button type="button" className="button button-light" onClick={copyDraft}>
+            {t(copied ? "내용을 복사했습니다" : "내용 복사하기")}
+          </button>
+          <button type="button" className="button button-light" onClick={() => setState("idle")}>
+            {t("다시 시도하기")}
+          </button>
+        </div>
+        <small>
+          {t("받는 주소:")}
+          <a href={emailHref}>{t(BRAND.email)}</a>
+        </small>
+      </div>
+    );
   }
   if (state === "success") {
     return (
@@ -135,6 +219,7 @@ export function FormSection() {
           name="academy"
           type="text"
           placeholder={t("학원 또는 공부방 이름")}
+          defaultValue={draft.academy}
           autoComplete="organization"
           required
           aria-invalid={errorField === "academy"}
@@ -154,6 +239,7 @@ export function FormSection() {
           name="contact"
           type="text"
           placeholder={t("휴대전화 또는 이메일 주소")}
+          defaultValue={draft.contact}
           autoComplete="on"
           required
           aria-invalid={errorField === "contact"}
@@ -171,7 +257,7 @@ export function FormSection() {
         <select
           id="af-interest"
           name="interest"
-          defaultValue=""
+          defaultValue={draft.interest}
           required
           aria-invalid={errorField === "interest"}
           aria-describedby={errorField === "interest" ? "apply-form-error" : undefined}

@@ -206,7 +206,7 @@ export function DebateScene({ variant = "academy" }: { variant?: "home" | "acade
 
         <div className={styles.footer}>
           <div className={styles.report}>
-            <span>{t("4차시에 남기는 개인 영작")}</span>
+            <span>{t("4차시에 쓰는 영어 사건 보고서")}</span>
             <p lang="en">
               I think <i>____</i> took the keys. First, card <i>____</i> says <i>____</i>. Second,{" "}
               <i>____</i>.

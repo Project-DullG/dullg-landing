@@ -270,7 +270,7 @@ export const publicRoutes: PublicRoute[] = [
   {
     path: "/academy/curriculum",
     title: "4차시 수업 흐름",
-    description: "사건 읽기부터 팀 보고서까지 차시별 흐름을 확인합니다.",
+    description: "어휘·배경, 읽기, 게임, 영어 사건 보고서로 이어지는 차시별 흐름을 확인합니다.",
     group: "education",
     priority: 0.8,
     changeFrequency: "monthly",

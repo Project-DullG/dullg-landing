@@ -69,9 +69,15 @@ export function EnglishReview({
       const response = await fetch("/api/english/progress", {
         cache: "no-store",
         credentials: "same-origin",
+        headers: { "x-english-guest-probe": "1" },
       });
       if (request !== requestNumber.current) return;
-      if (response.status === 401) {
+      const body =
+        response.ok
+          ? ((await response.json()) as { progress: EnglishProgress | null; accountKey: string | null })
+          : null;
+      if (request !== requestNumber.current) return;
+      if (response.status === 401 || (body && (!body.accountKey || !body.progress))) {
         keyRef.current = null;
         limitedDay.current = null;
         setActiveAccountKey(null);
@@ -88,8 +94,7 @@ export function EnglishReview({
       }
       if (!response.ok)
         throw new Error("학습 기록을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.");
-      const data = (await response.json()) as { progress: EnglishProgress; accountKey: string };
-      if (request !== requestNumber.current) return;
+      const data = body as { progress: EnglishProgress; accountKey: string };
       const changedAccount = keyRef.current !== data.accountKey;
       if (changedAccount) limitedDay.current = null;
       keyRef.current = data.accountKey;

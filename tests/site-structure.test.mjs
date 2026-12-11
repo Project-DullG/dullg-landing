@@ -31,7 +31,7 @@ test("about retains real team history and process without repeating full portfol
 test("academy explains pilot status before its materials and keeps working tools", async () => {
   const page = await html("academy");
   assert.ok(page.indexOf("파일럿 준비 중") < page.indexOf('id="academy-details-title"'));
-  assert.match(page, /게임은 4인 기준이며, 4차시 수업 운영안은 파일럿에서 검토할 예정입니다/);
+  assert.match(page, /게임은 4명이 한 팀이며, 수준별 워크북과 4차시 운영안은 첫 파일럿에서 함께 점검합니다/);
   assert.match(page, /id="tools"/);
   assert.match(page, /class="dash-preview"/);
   assert.match(page, /href="\/demo"/);

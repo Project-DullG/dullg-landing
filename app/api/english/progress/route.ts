@@ -6,9 +6,12 @@ import { accountKey, englishFailure, englishPrivateHeaders, readEnglishJson, rea
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const session = await verifySession();
+    // Pages that already treat guests as normal ask with this header, so a signed-out visit is not a console error.
+    if (!session && request.headers.get("x-english-guest-probe") === "1")
+      return Response.json({ progress: null, accountKey: null, signedIn: false }, { headers: englishPrivateHeaders });
     if (!session) throw new EnglishInputError("로그인하면 학습 기록을 저장할 수 있습니다.", 401);
     return Response.json({ progress: await readEnglishProgress(session.uid), accountKey: accountKey(session.uid) }, { headers: englishPrivateHeaders });
   } catch (error) { return englishFailure(error); }

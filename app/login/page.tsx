@@ -1,7 +1,16 @@
 import { verifySession } from "@/lib/firebase/auth";
 import { normalizeDashboardReturnPath, normalizeStudentGameReturnPath, postLoginPath } from "@/lib/auth-navigation";
-import { localizedRedirect } from "@/lib/i18n/server";
 import LoginForm from "./login-form";
+import type { Metadata } from "next";
+import { localizeMetadata, localizedRedirect } from "@/lib/i18n/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata({
+    title: "로그인",
+    description: "학원 관리와 학습 기록을 이어 보려면 로그인하세요.",
+    robots: { index: false, follow: true },
+  });
+}
 
 export default async function LoginPage({
   searchParams,

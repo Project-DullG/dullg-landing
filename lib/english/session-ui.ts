@@ -41,11 +41,17 @@ export async function readEnglishSession({
     const response = await fetcher("/api/english/progress", {
       cache: "no-store",
       credentials: "same-origin",
+      headers: { "x-english-guest-probe": "1" },
       signal: controller.signal,
     });
     if (response.status === 401) return null;
     if (!response.ok) throw new Error("English progress unavailable");
-    return (await response.json()) as { progress: EnglishProgress; accountKey: string };
+    const data = (await response.json()) as {
+      progress: EnglishProgress | null;
+      accountKey: string | null;
+    };
+    if (!data.accountKey || !data.progress) return null;
+    return data as { progress: EnglishProgress; accountKey: string };
   })();
   try {
     return await Promise.race([request, deadline]);

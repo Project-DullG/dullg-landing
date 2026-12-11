@@ -1,6 +1,11 @@
 import { useText } from "@/lib/i18n/use-text";
 import Link from "@/components/i18n/link";
 import { Kicker, PageFrame } from "@/components/site";
+import type { Metadata } from "next";
+import { localizeMetadata } from "@/lib/i18n/server";
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata({ title: "페이지를 찾을 수 없습니다" });
+}
 export default function NotFound() {
   const t = useText();
   return (

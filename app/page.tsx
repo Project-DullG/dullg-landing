@@ -57,6 +57,37 @@ export default async function Home() {
           </div>
         </section>
         <DebateScene variant="home" />
+        <section className={styles.academyBand} aria-labelledby="home-academy-title">
+          <div className={`${styles.shell} ${styles.academyInner}`}>
+            <Image
+              src="/assets/academy-remake/cover.webp"
+              alt="수업용 추리 게임 「집에 가고 싶어!」 규칙서 표지"
+              width={240}
+              height={320}
+              sizes="(max-width: 760px) 96px, 150px"
+            />
+            <div className={styles.academyCopy}>
+              <p className={styles.eyebrow}>영어학원·교육기관</p>
+              <h2 id="home-academy-title">영어 미스터리 수업팩, 검토팩부터 받아 보세요</h2>
+              <ul>
+                <li>초6~중1</li>
+                <li>4명 1팀</li>
+                <li>4차시</li>
+                <li>수준별 워크북 Level 1~3</li>
+              </ul>
+            </div>
+            <div className={styles.academyActions}>
+              <Link className="button button-dark" href="/academy/pilot">
+                무료 검토팩 요청
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link href="/academy">
+                수업팩 살펴보기
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
         <section className={styles.studio} aria-labelledby="home-studio-title">
           <div className={styles.shell}>
             <div className={styles.studioHead}>

@@ -46,81 +46,80 @@ export function AcademyReasons() {
   );
 }
 
-/** One of the four sheets a student fills in, lesson 1 to 4. Example content only. */
+/** One workbook activity per lesson, shortened from the Level 2 workbook. Never shows the truth. */
 export function LessonSheet({ lesson, className = "" }: { lesson: 1 | 2 | 3 | 4; className?: string }) {
   const t = useText();
   const body = [
     <>
       <header>
-        <span>{t("1차시 · 단서 기록지")}</span>
-        <b>{t("읽기")}</b>
+        <span>{t("1단원 · 어휘·문법·배경")}</span>
+        <b>{t("준비")}</b>
       </header>
       <dl className={styles.rows} lang="en">
         <div>
-          <dt>Who</dt>
-          <dd>Sejun</dd>
+          <dt>motive</dt>
+          <dd>a reason for doing something</dd>
         </div>
         <div>
-          <dt>When</dt>
+          <dt>trace</dt>
+          <dd>a small sign that something was there</dd>
+        </div>
+        <div>
+          <dt>had + p.p.</dt>
           <dd>
-            <span className={styles.mark}>this Saturday</span>
+            The keys <span className={styles.mark}>had disappeared</span>.
           </dd>
-        </div>
-        <div>
-          <dt>Where</dt>
-          <dd>board game café</dd>
         </div>
       </dl>
     </>,
     <>
       <header>
-        <span>{t("2차시 · 팀 추론 보드")}</span>
-        <b>{t("연결")}</b>
+        <span>{t("2단원 · 읽기와 이해")}</span>
+        <b>{t("읽기")}</b>
       </header>
-      <div className={styles.board}>
-        <span>{t("생일 모임 · 토요일")}</span>
-        <i aria-hidden="true" />
-        <span>{t("토요일 오후 보충반")}</span>
-      </div>
-      <p className={styles.note}>
-        <span className={styles.mark}>{t("겹치는 날")}</span>
-        {t(" · 쪽지는 지원이 영어책 사이에")}
+      <p className={styles.essay} lang="en">
+        Q. What do the two keys open?
+        <br />
+        <span className={styles.mark}>the test cabinet</span> and{" "}
+        <span className={styles.mark}>the phone locker</span>
       </p>
+      <p className={styles.note}>{t("이야기는 게임이 시작되는 장면에서 멈춥니다")}</p>
     </>,
     <>
       <header>
-        <span>{t("3차시 · 주장과 근거")}</span>
-        <b>{t("토론")}</b>
+        <span>{t("3단원 · 게임")}</span>
+        <b>{t("추리")}</b>
       </header>
-      <dl className={styles.rows}>
+      <dl className={styles.rows} lang="en">
         <div>
-          <dt>{t("주장")}</dt>
+          <dt>Judgment</dt>
           <dd>
             <i className={styles.blank} />
-            {t("이(가) 열쇠를 가져갔다")}
           </dd>
         </div>
         <div>
-          <dt>{t("근거")}</dt>
-          <dd>{t("카드 2 · ‘this Saturday’")}</dd>
+          <dt>Next move</dt>
+          <dd>
+            <span className={styles.mark}>ask</span> · check · keep secret
+          </dd>
         </div>
         <div>
-          <dt>{t("반론")}</dt>
+          <dt>Final vote</dt>
           <dd>
-            <span className={styles.mark}>{t("넷 다 재시험 대상")}</span>
+            <i className={styles.blank} />
           </dd>
         </div>
       </dl>
     </>,
     <>
       <header>
-        <span>{t("4차시 · 개인 영작")}</span>
+        <span>{t("4단원 · 진상과 사건 보고서")}</span>
         <b>{t("쓰기")}</b>
       </header>
       <p className={styles.essay} lang="en">
-        I think <i className={styles.blank} /> took the keys. First, card 2 says{" "}
-        <span className={styles.mark}>“this Saturday”</span>. Second,{" "}
-        <i className={styles.blank} />.
+        <span className={styles.mark}>Motive:</span> The person who took the keys wanted{" "}
+        <i className={styles.blank} />. <span className={styles.mark}>My judgment:</span> During
+        the game, I thought <i className={styles.blank} /> because <i className={styles.blank} />.
       </p>
     </>,
   ][lesson - 1];
@@ -129,7 +128,7 @@ export function LessonSheet({ lesson, className = "" }: { lesson: 1 | 2 | 3 | 4;
   );
 }
 
-/** What a student keeps: one sheet per lesson, the last one in English. */
+/** What a student keeps: one workbook, four lessons, the last one written in English. */
 export function StudentArtifacts() {
   const t = useText();
   return (
@@ -140,11 +139,11 @@ export function StudentArtifacts() {
           <h2 id="academy-artifacts-title">
             {t("네 번의 수업이 끝나면")}
             <br />
-            {t("학생 손에 기록 네 장이 남습니다")}
+            {t("학생 손에 워크북 한 권이 남습니다")}
           </h2>
           <p className={styles.lead}>
             {t(
-              "토론이 말로만 끝나지 않도록 차시마다 한 장씩 적습니다. 마지막 장에는 자기 판단과 근거를 영어 문장으로 씁니다.",
+              "어휘로 준비하고, 게임 직전까지 이야기를 읽고, 게임 중에는 판단을 적고, 게임이 끝나면 진상을 확인해 영어 사건 보고서를 씁니다. 같은 사건을 수준에 따라 Level 1~3 워크북으로 나눴습니다.",
             )}
           </p>
         </div>
@@ -157,7 +156,9 @@ export function StudentArtifacts() {
           ))}
         </ol>
         <p className={styles.caption}>
-          {t("예시로 채운 기록지입니다. 수업에서는 학생이 직접 적으며, 사건의 정답은 담지 않았습니다.")}
+          {t(
+            "Level 2 워크북의 활동을 줄여 옮긴 예시입니다. 4단원은 게임과 엔딩이 끝난 뒤에만 펼치며, 사건의 진상은 여기에 담지 않았습니다.",
+          )}
         </p>
       </div>
     </section>

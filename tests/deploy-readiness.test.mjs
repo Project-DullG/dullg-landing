@@ -131,7 +131,14 @@ test("staged tracked changes are blocked", (t) => {
 
 test("staged renames with unusual filenames are handled as one change", (t) => {
   const { repo } = fixture(t);
-  git(repo, "mv", "page.txt", "new\npage.txt");
+  // Win32 cannot create an LF in a filename. Keep this entry only in the fixture's
+  // index and mark it sparse so real Git reports a rename, not an unstaged deletion.
+  const target = "new\npage.txt";
+  const blob = git(repo, "rev-parse", ":page.txt");
+  git(repo, "rm", "page.txt");
+  git(repo, "-c", "core.protectNTFS=false", "update-index",
+    "--add", "--cacheinfo", "100644", blob, target, "--skip-worktree", "--", target);
+  assert.equal(git(repo, "status", "--porcelain=v1", "-z"), `R  ${target}\0page.txt\0`);
   const result = assertBlocked(repo, "tracked_changes");
   assert.match(result.issues[0].message, /파일 1개/);
   assert.ok(result.issues[0].message.includes('"new\\npage.txt"'));

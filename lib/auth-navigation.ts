@@ -30,6 +30,8 @@ export function normalizeDashboardReturnPath(value: unknown): string | null {
   const pathname = rawPathname.replace(/^\/en(?=\/|$)/, "");
   // Static game pages have no /en aliases. Only the four exact public files qualify.
   const studentGameReturn = rawPathname === pathname && STUDENT_GAME_RETURN_PATHS.has(pathname);
+  // A return destination, not a permission. The inbox checks the verified team email itself.
+  if (pathname === "/team/inquiries") return pathname;
   if (
     pathname !== DASHBOARD_ROOT &&
     !pathname.startsWith(`${DASHBOARD_ROOT}/`) &&
@@ -72,7 +74,7 @@ export function dashboardPathAllowedForRole(path: unknown, role: unknown): boole
   const normalized = normalizeDashboardReturnPath(path);
   if (!normalized) return false;
   const pathname = normalized.split("?")[0];
-  if (isEnglishReturnPath(pathname) || STUDENT_GAME_RETURN_PATHS.has(pathname)) return true;
+  if (pathname === "/team/inquiries" || isEnglishReturnPath(pathname) || STUDENT_GAME_RETURN_PATHS.has(pathname)) return true;
   // The registration page explains wrong-account sign-ins and checks ownership.
   if (pathname === "/dashboard/register" || pathname === "/dashboard/notebook") return true;
   if (role === "owner") return true;

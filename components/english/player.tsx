@@ -30,8 +30,12 @@ import {
   type EnglishProgress,
 } from "@/lib/english/types";
 import styles from "./player.module.css";
-import { getEnglishCourse, getCourseFollowUp, getCourseHref } from "@/lib/english/courses";
-import { getEnglishReloadIndex } from "@/lib/english/session-ui";
+import { getCourseFollowUp, getCourseHref } from "@/lib/english/courses";
+import {
+  getEnglishPlayerContext,
+  getEnglishReloadIndex,
+  replaceEnglishPlayerLevel,
+} from "@/lib/english/session-ui";
 
 const icons = { reading: BookOpen, listening: Headphones, writing: PenLine, speaking: Mic };
 type Feedback = { correct: boolean; feedback: string; consequence: string };
@@ -63,7 +67,7 @@ export function EnglishPlayer({
   startingLevel,
   replay = false,
   nextEpisode,
-  courseId,
+  courseId: requestedCourseId,
 }: {
   episode: EnglishEpisode;
   initialProgress: EnglishProgress | null;
@@ -78,14 +82,15 @@ export function EnglishPlayer({
   const [progress, setProgress] = useState(() =>
     initialProgress ? reconcileEnglishProgress(initialProgress, [episode]) : emptyEnglishProgress(),
   );
-  const [level, setLevel] = useState<EnglishLevel>(
-    startingLevel ||
-      initialProgress?.episodes[episode.id]?.level ||
-      initialProgress?.preferredLevel ||
-      "standard",
+  const [selectedLevel, setSelectedLevel] = useState(startingLevel);
+  const { level, course } = getEnglishPlayerContext(
+    episode.id,
+    progress,
+    selectedLevel,
+    requestedCourseId,
   );
+  const courseId = course?.id;
   const initialStatus = getEnglishEpisodeStatus(initialProgress || emptyEnglishProgress(), episode);
-  const course = getEnglishCourse(courseId || "");
   const followUp = course
     ? getCourseFollowUp(course, progress, episode.id, !!accountKey)
     : undefined;
@@ -272,8 +277,11 @@ export function EnglishPlayer({
       setStorageReady(true);
       setError("");
       const next = getEnglishReloadIndex(restored, episode, replaying, index);
-      resetTask();
-      setViewedChapterId(null);
+      const restoredLevel = getEnglishPlayerContext(episode.id, restored, selectedLevel).level;
+      if (next !== index || restoredLevel !== level) {
+        resetTask();
+        setViewedChapterId(null);
+      }
       setIndex(next);
     } catch (e) {
       setError(e instanceof Error ? e.message : "기록을 불러오지 못했어요.");
@@ -743,7 +751,9 @@ export function EnglishPlayer({
                         aria-pressed={level === l.id}
                         className={level === l.id ? styles.selected : ""}
                         onClick={() => {
-                          setLevel(l.id);
+                          if (l.id === level) return;
+                          replaceEnglishPlayerLevel(window, l.id);
+                          setSelectedLevel(l.id);
                           resetTask();
                         }}
                       >

@@ -3041,8 +3041,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 27018,
-    "sha256": "6c1a5819b405f4785bffec085d5b4ae446302277841c0d8139ee0573b162f98a"
+    "bytes": 27014,
+    "sha256": "0cf6d962f2ba36cfaeb972bd47698d8e4808bfc16b2fbd5c55aec0de19ae580b"
   },
   {
     "path": "race/assets/NanumMyeongjoBold.ttf",
@@ -3571,8 +3571,8 @@
   },
   {
     "path": "tabletop/v07/product.mjs",
-    "bytes": 6027,
-    "sha256": "ceacaf8ca09f9278c178bd76f66363fc7cf39312299cd2a95615eb4e62148af0"
+    "bytes": 6163,
+    "sha256": "a2535cfe582093499c0fa8beecf872bdb1202cf8c8d84900d19de69179b10ad2"
   },
   {
     "path": "tabletop/v07/specs.mjs",

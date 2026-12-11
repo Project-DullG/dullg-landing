@@ -21,7 +21,7 @@ export default async function LoginPage({
   const session = await verifySession();
   // Gallery participation requires a registered account. An anonymous session
   // must reach Google sign-in instead of immediately returning as a guest.
-  const anonymousGallerySession = normalizeStudentGameReturnPath(nextPath) !== null
+  const anonymousGallerySession = (normalizeStudentGameReturnPath(nextPath) !== null || nextPath === "/team/inquiries")
     && session?.firebase?.sign_in_provider === "anonymous";
   if (session && !anonymousGallerySession) return localizedRedirect(postLoginPath(session.role, nextPath));
   return <LoginForm nextPath={nextPath} />;

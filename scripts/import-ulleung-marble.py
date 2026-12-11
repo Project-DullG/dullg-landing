@@ -43,4 +43,6 @@ for name in race_paths:
         data = target.read_bytes()
         manifest.append({'path': str(rel), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
 (root / 'docs/ulleung-marble-files.json').write_text(json.dumps(sorted(manifest, key=lambda item: item['path']), ensure_ascii=False, indent=2))
+# Keep site-owned lazy loading and the import manifest in sync with the exported landing.
+subprocess.run(['node', 'scripts/tune-game-delivery.mjs', '--marble'], cwd=root, check=True)
 print(f'{len(manifest)} files imported into {dest}')

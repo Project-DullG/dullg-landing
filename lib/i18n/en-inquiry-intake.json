@@ -1,0 +1,22 @@
+{
+  "자바스크립트가 꺼져 있어 온라인 접수를 사용할 수 없습니다. 기관명과 회신받을 연락처를 이메일로 보내 주세요.": "Online submission is unavailable with JavaScript turned off. Please email us your institution name and contact details so we can reply.",
+  "접수번호": "Receipt number",
+  "영업일 기준 1~2일 내 입력하신 연락처로 답변드립니다.": "We will reply within 1–2 business days using the contact details you provided.",
+  "현재 사이트에서 다시 시도해 주세요.": "Please try again from this site.",
+  "입력 내용이 너무 깁니다.": "The information entered is too long.",
+  "요청 형식을 확인해 주세요.": "Please check the form and try again.",
+  "같은 요청 번호에 다른 내용이 입력되었습니다.": "The details do not match the original request.",
+  "접수 여부를 확인하지 못했습니다.": "We could not confirm whether we received your request.",
+  "처음 보낸 내용으로 다시 시도하거나, 별도 문의라면 새 양식을 열어 주세요.": "Retry with the details you first submitted. For a separate inquiry, open a new form.",
+  "입력 내용을 확인한 뒤 다시 시도하거나 이메일로 직접 문의할 수 있습니다.": "Check your entries and try again, or contact us directly by email.",
+  "이미 저장되었을 수 있습니다. 입력 내용을 그대로 두고 다시 시도하면 같은 접수번호를 확인할 수 있습니다.": "Your request may already be saved. Retry without changing your entries to get the same receipt number if it was saved.",
+  "메일 앱에서 보내기를 눌러야 이메일이 전송됩니다.": "Your email is only sent when you press Send in your email app.",
+  "메일 앱 열기": "Open email app",
+  "새 양식 열기": "Open a new form",
+  "자동 복사를 사용할 수 없습니다. 입력란에서 직접 복사해 주세요.": "Automatic copying is unavailable. Select and copy your entries directly from the form.",
+  "문의와 함께 접수번호, 접수 시각, 양식을 보낸 페이지 경로를 저장합니다. 같은 요청을 다시 보낼 때 중복 접수를 막는 데 접수번호를 사용합니다.": "We store the receipt number, the time received and the form page path with your inquiry. The receipt number helps prevent duplicate records when you retry the same request.",
+  "웹 양식으로 보낸 내용은 트위즈덤이 관리하는 Firebase(Google Cloud) 데이터베이스에 저장됩니다. 접수번호가 표시되면 저장이 확인된 것입니다. 웹사이트는 Vercel을 통해 제공됩니다.": "Web form submissions are stored in a Firebase (Google Cloud) database managed by twisdom. A receipt number confirms that your inquiry was saved. Vercel hosts the website.",
+  "새 문의를 저장한 뒤 서버가 FormSubmit을 통해 담당자에게 알림을 보낼 수 있습니다. 알림에는 비공개 팀 문의함을 열라는 안내와 고정 주소만 들어갑니다. 기관명, 연락처, 관심 유형, 접수번호 등 방문자 정보는 FormSubmit으로 보내지 않습니다.": "After saving a new inquiry, our server may notify the team through FormSubmit. The notification contains only a prompt and a fixed link to the private team inbox. We do not send FormSubmit your organization name, contact details, area of interest, receipt number or any other visitor information.",
+  "직접 이메일을 선택하면 입력 내용이 메일 앱에 채워지고, 직접 보내기를 눌러야 전송됩니다. 트위즈덤은 신청 정보를 판매하거나 광고 목적으로 제3자에게 제공하지 않습니다.": "If you choose to email us directly, your entries are filled into your email app. They are sent only when you press Send. twisdom does not sell your information or share it with third parties for advertising.",
+  "2026년 12월 12일": "December 12, 2026"
+}

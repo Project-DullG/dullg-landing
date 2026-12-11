@@ -1,0 +1,7 @@
+# Keep lesson 4 downloads identical to the supplied prompts and the in-app wizard.
+public/assets/materials/ulleung-high-lesson-4/*.md text eol=lf
+public/assets/materials/lesson4-content-design-wizard-v1.txt text eol=lf
+
+# video-proof.json hashes the published caption and chapter files as raw bytes.
+public/student-games/*/assets/intro.ko.vtt text eol=lf
+public/student-games/*/assets/intro.chapters.json text eol=lf

@@ -30,8 +30,12 @@ import {
 } from "@/lib/english/types";
 import type { EnglishPracticePack } from "@/lib/english/practice";
 import styles from "./practice-player.module.css";
-import { getEnglishCourse, getCourseFollowUp, getCourseHref } from "@/lib/english/courses";
-import { getEnglishReloadIndex } from "@/lib/english/session-ui";
+import { getCourseFollowUp, getCourseHref } from "@/lib/english/courses";
+import {
+  getEnglishPlayerContext,
+  getEnglishReloadIndex,
+  replaceEnglishPlayerLevel,
+} from "@/lib/english/session-ui";
 
 const icons = { reading: BookOpen, listening: Headphones, writing: PenLine, speaking: Mic };
 type Feedback = { correct: boolean; feedback: string; consequence: string };
@@ -42,7 +46,7 @@ export function PracticePlayer({
   loadError = false,
   startingLevel,
   replay = false,
-  courseId,
+  courseId: requestedCourseId,
 }: {
   pack: EnglishPracticePack;
   initialProgress: EnglishProgress | null;
@@ -56,12 +60,14 @@ export function PracticePlayer({
   const [progress, setProgress] = useState(() =>
     initialProgress ? reconcileEnglishProgress(initialProgress, [pack]) : emptyEnglishProgress(),
   );
-  const [level, setLevel] = useState<EnglishLevel>(
-    startingLevel ||
-      initialProgress?.episodes[pack.id]?.level ||
-      initialProgress?.preferredLevel ||
-      "standard",
+  const [selectedLevel, setSelectedLevel] = useState(startingLevel);
+  const { level, course } = getEnglishPlayerContext(
+    pack.id,
+    progress,
+    selectedLevel,
+    requestedCourseId,
   );
+  const courseId = course?.id;
   const [index, setIndex] = useState(
     replay
       ? 0
@@ -94,7 +100,6 @@ export function PracticePlayer({
     ? Math.min(index + (feedback?.correct ? 1 : 0), pack.tasks.length)
     : completedCount;
   const growth = getEnglishGrowth(progress);
-  const course = getEnglishCourse(courseId || "");
   const followUp = course ? getCourseFollowUp(course, progress, pack.id, !!accountKey) : undefined;
   const loginReturn = getCourseHref(pack.id, level, { courseId, replay })!;
   const Icon = task ? icons[task.skill] : Check;
@@ -190,8 +195,10 @@ export function PracticePlayer({
       setProgress(restored);
       setStorageReady(true);
       setError("");
-      reset();
-      setIndex(getEnglishReloadIndex(restored, pack, replaying, index));
+      const next = getEnglishReloadIndex(restored, pack, replaying, index);
+      const restoredLevel = getEnglishPlayerContext(pack.id, restored, selectedLevel).level;
+      if (next !== index || restoredLevel !== level) reset();
+      setIndex(next);
       focusWorkspace();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "기록을 불러오지 못했어요.");
@@ -449,7 +456,9 @@ export function PracticePlayer({
                         aria-pressed={level === item.id}
                         disabled={locked}
                         onClick={() => {
-                          setLevel(item.id);
+                          if (item.id === level) return;
+                          replaceEnglishPlayerLevel(window, item.id);
+                          setSelectedLevel(item.id);
                           reset();
                         }}
                       >

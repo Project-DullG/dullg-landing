@@ -1,5 +1,5 @@
 import { getEnglishEpisode } from "./catalog.ts";
-import { getCourseHref } from "./courses.ts";
+import { getCourseHref, getEnglishCourse } from "./courses.ts";
 import { getEnglishEpisodeStatus } from "./progress.ts";
 import type { EnglishEpisode, EnglishLevel, EnglishProgress } from "./types.ts";
 
@@ -76,6 +76,31 @@ export function getEnglishSessionHref(
     status?.completedCount && !status.finished ? saved?.level || selectedLevel : selectedLevel,
     { replay: status?.finished, courseId: saved?.courseId },
   );
+}
+
+/** A successful retry supplies the same context as an initially successful record read. */
+export function getEnglishPlayerContext(
+  contentId: string,
+  progress: EnglishProgress,
+  selectedLevel?: EnglishLevel,
+  requestedCourseId?: string,
+) {
+  const saved = progress.episodes[contentId];
+  const course = getEnglishCourse(requestedCourseId || saved?.courseId || "");
+  return {
+    level: selectedLevel || saved?.level || progress.preferredLevel,
+    course: course?.units.some((unit) => unit.contentId === contentId) ? course : undefined,
+  };
+}
+
+/** Refresh the current entry, not the page or the account's default difficulty. */
+export function replaceEnglishPlayerLevel(
+  browser: Pick<Window, "location" | "history">,
+  level: EnglishLevel,
+) {
+  const url = new URL(browser.location.href);
+  url.searchParams.set("level", level);
+  browser.history.replaceState(null, "", url.pathname + url.search + url.hash);
 }
 
 /** A replay refresh changes saved records, not the learner's position in that replay. */

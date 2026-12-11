@@ -473,3 +473,16 @@
   .dash-row { flex-wrap: wrap; }
   .dash-row > * { flex-basis: 140px; }
 }
+
+.dash-team-inbox {
+  margin: 0 0 16px;
+}
+.dash-team-inbox a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

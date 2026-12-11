@@ -686,6 +686,10 @@
   min-height: 320px;
   justify-content: center;
 }
+.form-success code {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
 .form-success-icon {
   width: 52px;
   height: 52px;

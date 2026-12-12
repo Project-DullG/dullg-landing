@@ -1,6 +1,7 @@
 import { EpisodeRoomEntry } from "@/components/episode-room-entry";
 import { episodeOrigin } from "@/lib/episode-room";
 import roomStyles from "@/components/episode-room-entry.module.css";
+import { useLocale } from "next-intl";
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
 import Image from "next/image";
@@ -46,26 +47,31 @@ const cast = [
 export default function EpisodePage() {
   const t = useText();
   const playable = Boolean(episodeOrigin());
+  const en = useLocale() === "en";
   return (
     <PageFrame>
       {/* ── HERO — split with case file cover ── */}
-      <section className={playable ? `ep-hero-split shell ${roomStyles.spread}` : "ep-hero-split shell"}>
+      <section lang={en ? "en" : "ko"} className={playable ? `ep-hero-split shell ${roomStyles.spread}` : "ep-hero-split shell"}>
         <div className="ep-hero-copy">
           <SectionHead
             as="h1"
-            kicker="첫 번째 사건 · 에피소드 01"
+            kicker={playable ? (
+              <><span className={roomStyles.issue}>{en ? "Case 01" : "사건 01"}</span> {en ? "After-school mystery game" : t(episodeSubtitle)}</>
+            ) : "첫 번째 사건 · 에피소드 01"}
             title={t(
               <>
-                {playable && t(episodeTitle) === episodeTitle ? (<>집에 가고 <span className={roomStyles.red}>싶어!</span></>) : t(episodeTitle)}
-                <br />
-                <em>{t(episodeSubtitle)}</em>
+                {playable && !en ? (<>집에 가고 <span className={roomStyles.red}>싶어!</span></>) : t(episodeTitle)}
+                {!playable && <><br /><em>{t(episodeSubtitle)}</em></>}
               </>,
             )}
-            lead="금요일 저녁, 재시험을 앞둔 학원에서 자료함 열쇠와 핸드폰함 열쇠가 사라졌습니다. 아직 확인하지 못한 곳은 네 학생의 가방입니다."
+            lead={playable ? (en
+              ? "The supply cabinet and phone box keys are missing. Only four students’ bags remain unchecked."
+              : "금요일 저녁, 재시험을 앞두고 자료함과 핸드폰함 열쇠가 사라졌습니다. 아직 살펴보지 않은 곳은 네 학생의 가방뿐입니다."
+            ) : "금요일 저녁, 재시험을 앞둔 학원에서 자료함 열쇠와 핸드폰함 열쇠가 사라졌습니다. 아직 확인하지 못한 곳은 네 학생의 가방입니다."}
           />
           <div className="ep-hero-chips">
             {t(
-              [["4인"], ["40~50분+"], ["한국어·영어 단서"]].map(([value]) => (
+              [["4인"], ["40~50분+"], [playable && en ? "Korean & English clues" : "한국어·영어 단서"]].map(([value]) => (
                 <span key={value}>{t(value)}</span>
               )),
             )}
@@ -80,7 +86,7 @@ export default function EpisodePage() {
           {playable ? (
             <figure className={roomStyles.jacket}>
               <a href="/assets/academy-remake/cover.webp" target="_blank" rel="noreferrer" aria-label={t(`${episodeTitle} 규칙서 표지`)}>
-                <Image src="/assets/academy-remake/cover.webp" alt={t(`${episodeTitle} 규칙서 표지`)} width={994} height={1400} sizes="(max-width: 800px) 100vw, 680px" priority />
+                <Image src="/assets/academy-remake/cover.webp" alt={t(`${episodeTitle} 규칙서 표지`)} width={994} height={1400} sizes="(max-width: 600px) 112vw, (max-width: 880px) 680px, (max-width: 1200px) 60vw, 680px" priority />
               </a>
               <figcaption>{cast.map((student) => <span key={student.num}>{t(student.name)}</span>)}</figcaption>
             </figure>

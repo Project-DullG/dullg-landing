@@ -1,0 +1,77 @@
+/* 표지 다음 장: only active on the practice-enabled episode hero. */
+.spread {
+  --book: #f6f3ed;
+  --ink: #213444;
+  --rust: #ac412f;
+  --sub: #515c65;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  color: var(--ink);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(56px, 6vw, 88px) 0;
+}
+.spread::before {content:""; position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;background:var(--book);border-bottom:1px solid #dddcd7;pointer-events:none;}
+.spread :global(.ep-hero-copy) {min-width:0;display:block;}
+.spread :global(.ep-hero-copy) :global(.kicker) {color:var(--ink);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;}
+html body .spread :global(.ep-hero-copy) h1 {font-size:clamp(40px,4.4vw,64px);font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:20px 0;word-break:keep-all;}
+.spread .red {color:var(--rust);font-weight:inherit;}
+.spread :global(.ep-hero-copy) h1 em {display:block;vertical-align:top;font-size:clamp(18px,1.6vw,24px);color:var(--ink);font-weight:500;line-height:1.4;letter-spacing:0;margin-top:12px;}
+.spread :global(.ep-hero-copy) h1 br {display:none;}
+.spread :global(.ep-hero-copy) p {font-size:16px;letter-spacing:0;line-height:1.75;color:var(--sub);max-width:29em;margin:0 0 20px;}
+.spread :global(.ep-hero-chips){gap:8px 0;color:var(--ink);align-items:center;flex-wrap:wrap;}
+.spread :global(.ep-hero-chips) span {background:none;padding:0;font-size:14px;font-weight:500;line-height:1;color:inherit;white-space:nowrap;}
+.spread :global(.ep-hero-chips) span + span {margin-left:12px;padding-left:12px;border-left:1px solid #b6babb;}
+.spread :global(.ep-hero-visual){align-self:center;max-width:none;width:100%;margin:0;min-width:0;}
+.jacket {margin:0;}
+.jacket a {display:block;overflow:hidden;position:relative;aspect-ratio:812/492;}
+.jacket a img {position:absolute;top:-112%;left:-11.2%;width:122.42%;max-width:none;height:auto;}
+.jacket figcaption span{overflow-wrap:anywhere;}.jacket figcaption {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25%;text-align:center;padding-top:12px;font-size:15px;font-weight:500;word-break:keep-all;}
+.join {margin-top:32px;}
+.buttons {display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;}
+.play,.host,.rules {display:inline-flex;align-items:center;justify-content:center;color:var(--ink);min-height:48px;font-size:15px;line-height:1.4;font-weight:500;transition:background-color .16s ease-out,color .16s ease-out;}
+.play,.host {background:var(--rust);color:white;border-radius:8px;padding:12px 20px;}
+.play:hover{background:#8b3424;}
+.host {color:var(--ink);background:transparent;border:1px solid #98a0a3;cursor:pointer;}
+.host:hover {background:#e9e5dd;}
+.rules {text-decoration:underline;text-underline-offset:5px;text-decoration-color:#839097;}
+.rules:hover {color:var(--rust);}
+.help {font-size:14px;line-height:1.55;color:var(--sub);margin-top:12px;word-break:keep-all;}
+.spread :is(a,button):focus-visible {outline:3px solid #315f7a;outline-offset:4px;}
+@media(max-width:880px){
+  .spread {grid-template-columns:minmax(0,1fr);padding:40px 0;gap:32px;}
+  .spread :global(.ep-hero-visual) {max-width:552px;justify-self:start;}
+  .spread :global(.ep-hero-copy) p {max-width:38em;}
+  .spread :global(.ep-hero-copy) h1 em {margin-top:8px;}
+  html body .spread :global(.ep-hero-copy) h1 {font-size:clamp(32px,8vw,40px);margin:12px 0 16px;letter-spacing:0;}
+  .join {margin-top:24px;}
+  .jacket figcaption{font-size:14px;padding-top:8px;}
+}
+@media(max-width:480px){
+  .spread{padding:32px 0;gap:24px;}
+  .spread :global(.ep-hero-copy) p{font-size:15px;line-height:1.65;}
+  .spread :global(.ep-hero-chips) span{font-size:13px;}
+  .buttons {gap:8px 16px;}
+  .play,.rules,.host {font-size:14px;}
+  .play,.host {padding:12px 16px;}
+  .buttons form {flex-grow:1;}
+  .buttons form button {width:100%;}
+}
+@media(max-width:360px){.buttons .play{width:100%;}.buttons{gap:0;}.buttons form{margin-top:8px;}.help {margin-top:4px;}.jacket figcaption{font-size:13px;}}
+
+/* Keep the syllabus on the same reading measure as the cover, only with live rooms enabled. */
+.spread ~ :global(.ep-flow) :global(.ep-step) {min-width:0;overflow-wrap:anywhere;}
+.spread ~ :global(.ep-flow) :global(.ep-step-head) {flex-wrap:wrap;gap:8px;}
+@media(max-width:640px){
+  .spread ~ :global(.ep-flow) :global(.ep-steps){grid-template-columns:minmax(0,1fr);gap:8px;}
+  .spread ~ :global(.ep-flow) :global(.ep-step){padding:20px;}
+  .spread ~ :global(.ep-flow) :global(.ep-step-head){margin-bottom:12px;}
+  .spread ~ :global(.ep-flow) :global(.ep-step-num){font-size:22px;color:var(--ink,#213444);letter-spacing:0;}
+  .spread ~ :global(.ep-flow) :global(.ep-step-label){font-size:14px;letter-spacing:0;color:#923721;}
+  .spread ~ :global(.ep-flow) :global(.ep-step) h3{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:0;margin:0 0 8px;}
+  .spread ~ :global(.ep-flow) :global(.ep-step) p{font-size:15px;line-height:1.65;color:#364957;margin-bottom:12px;}
+  .spread ~ :global(.ep-flow) :global(.ep-output){font-size:14px;line-height:1.5;color:#515c65;white-space:normal;}
+}
+@media(prefers-reduced-motion:reduce){.play,.host,.rules{transition:none;}}

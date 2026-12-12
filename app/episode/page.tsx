@@ -1,3 +1,6 @@
+import { EpisodeRoomEntry } from "@/components/episode-room-entry";
+import { episodeOrigin } from "@/lib/episode-room";
+import roomStyles from "@/components/episode-room-entry.module.css";
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
 import Image from "next/image";
@@ -42,17 +45,18 @@ const cast = [
 ];
 export default function EpisodePage() {
   const t = useText();
+  const playable = Boolean(episodeOrigin());
   return (
     <PageFrame>
       {/* ── HERO — split with case file cover ── */}
-      <section className="ep-hero-split shell">
+      <section className={playable ? `ep-hero-split shell ${roomStyles.spread}` : "ep-hero-split shell"}>
         <div className="ep-hero-copy">
           <SectionHead
             as="h1"
             kicker="첫 번째 사건 · 에피소드 01"
             title={t(
               <>
-                {t(episodeTitle)}
+                {playable && t(episodeTitle) === episodeTitle ? (<>집에 가고 <span className={roomStyles.red}>싶어!</span></>) : t(episodeTitle)}
                 <br />
                 <em>{t(episodeSubtitle)}</em>
               </>,
@@ -66,11 +70,21 @@ export default function EpisodePage() {
               )),
             )}
           </div>
-          <Link className="button button-dark ep-hero-cta" href="/academy#remake-guide-title">
-            {t("시놉시스·룰 설명 영상 보기")}
-          </Link>
+          {playable ? <EpisodeRoomEntry /> : (
+            <Link className="button button-dark ep-hero-cta" href="/academy#remake-guide-title">
+              {t("시놉시스·룰 설명 영상 보기")}
+            </Link>
+          )}
         </div>
         <div className="ep-hero-visual">
+          {playable ? (
+            <figure className={roomStyles.jacket}>
+              <a href="/assets/academy-remake/cover.webp" target="_blank" rel="noreferrer" aria-label={t(`${episodeTitle} 규칙서 표지`)}>
+                <Image src="/assets/academy-remake/cover.webp" alt={t(`${episodeTitle} 규칙서 표지`)} width={994} height={1400} sizes="(max-width: 800px) 100vw, 680px" priority />
+              </a>
+              <figcaption>{cast.map((student) => <span key={student.num}>{t(student.name)}</span>)}</figcaption>
+            </figure>
+          ) : (
           <Image
             src="/assets/academy-remake/cover.webp"
             alt={t(`${episodeTitle} 규칙서 표지`)}
@@ -79,6 +93,7 @@ export default function EpisodePage() {
             sizes="(max-width: 760px) 82vw, 38vw"
             priority
           />
+          )}
         </div>
       </section>
 

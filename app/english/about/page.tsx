@@ -5,7 +5,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { PageFrame } from "@/components/site";
 import { localizeMetadata } from "@/lib/i18n/server";
 import { pageMetadata } from "@/lib/metadata";
-import styles from "@/components/english/hub.module.css";
+import styles from "./about.module.css";
 
 export async function generateMetadata() {
   return localizeMetadata(pageMetadata("/english/about"));

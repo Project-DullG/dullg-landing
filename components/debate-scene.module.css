@@ -14,7 +14,7 @@
   background: #f8f6f0;
 }
 .shell {
-  width: min(100% - 80px, 1120px);
+  width: var(--page-inner);
   margin-inline: auto;
 }
 .head {
@@ -336,7 +336,7 @@
 }
 @media (max-width: 760px) {
   .shell {
-    width: calc(100% - 36px);
+    width: var(--page-inner);
   }
   .head {
     grid-template-columns: 1fr;

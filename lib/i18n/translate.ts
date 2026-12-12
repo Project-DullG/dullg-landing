@@ -6,7 +6,7 @@ import revisedStoryDictionary from "./en-stories-revised.json" with { type: "jso
 import newStoryDictionary from "./en-stories-new.json" with { type: "json" };
 import playerStoryDictionary from "./en-player-story.json" with { type: "json" };
 import { practiceEnglishDictionary } from "../english/practice.ts";
-import { coursesEnglishDictionary } from "../english/courses.ts";
+import { coursesEnglishDictionary } from "../english/course-content.ts";
 import { guidesEnglishDictionary } from "../english/content-guides.ts";
 import libraryDictionary from "./en-library.json" with { type: "json" };
 import homeV2Dictionary from "./en-home-v2.json" with { type: "json" };
@@ -21,7 +21,7 @@ import certificateDictionary from "./en-certificates.json" with { type: "json" }
 import debateDictionary from "./en-debate-2611.json" with { type: "json" };
 import teamInquiryDictionary from "./en-inquiry-team.json" with { type: "json" };
 import intakeDictionary from "./en-inquiry-intake.json" with { type: "json" };
-import sourceOnlyPaths from "./source-only.json" with { type: "json" };
+export { localizedPath } from "./localized-path.ts";
 export type Locale = "ko" | "en";
 const decodeText = (text: string) =>
   text
@@ -205,16 +205,4 @@ export function translateValue<T>(value: T, locale: string): T {
   if (typeof value === "string") return translateText(value, locale) as T;
   if (Array.isArray(value)) return value.map((part) => translateValue(part, locale)) as T;
   return value;
-}
-export function localizedPath(href: string, locale: string) {
-  if (
-    !href.startsWith("/") ||
-    href.startsWith("//") ||
-    /^\/(?:api|assets|_next|speaking|logout)(?:\/|$)/.test(href) ||
-    /\.[a-z0-9]+(?:[?#]|$)/i.test(href)
-  )
-    return href;
-  const path = href.replace(/^\/en(?=\/|[?#]|$)/, "") || "/";
-  if (sourceOnlyPaths.includes(path.split(/[?#]/)[0])) return path;
-  return locale === "en" ? `/en${path === "/" ? "" : path}` : path;
 }

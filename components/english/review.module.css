@@ -29,7 +29,7 @@
   margin: 17px 0;
 }
 .heading p {
-  font-size: 14px;
+  font-size: var(--type-ui);
   color: #78836e;
   line-height: 1.8;
 }
@@ -140,7 +140,7 @@
   margin: 20px 0;
 }
 .feedback strong {
-  font-size: 13px;
+  font-size: var(--type-caption);
 }
 .feedback p {
   font-size: 12px;
@@ -199,7 +199,7 @@
   margin: 20px 0;
 }
 .empty p {
-  font-size: 13px;
+  font-size: var(--type-caption);
   line-height: 2;
   margin: 0 auto 25px;
   max-width: 550px;
@@ -214,7 +214,7 @@
 }
 .collection h2 span {
   color: #91a17e;
-  font-size: 13px;
+  font-size: var(--type-caption);
   margin-left: 8px;
 }
 .collection > div {
@@ -233,7 +233,7 @@
   gap: 6px;
   cursor: pointer;
   line-height: 1.7;
-  font-size: 13px;
+  font-size: var(--type-caption);
 }
 .collection summary small {
   font-size: 12px;
@@ -306,28 +306,28 @@
 }
 
 .page {
-  color: #1a1f1c;
-  width: min(100% - 32px, 1160px);
-  max-width: 1160px;
+  color: var(--study-ink);
+  width: var(--page-inner);
+  max-width: var(--content-width);
   padding: 28px 0 64px;
 }
 .heading {
   padding-top: 30px;
-  border-bottom-color: #e3e3dc;
+  border-bottom-color: var(--study-line);
 }
 .heading h1 {
   font-family: inherit;
   font-weight: 750;
 }
 .heading p {
-  color: #5c635e;
+  color: var(--study-muted);
 }
 .page button,
 .page a {
-  min-height: 44px;
+  min-height: var(--control-height);
 }
 .page button:focus-visible,
 .page a:focus-visible {
-  outline: 3px solid #286350;
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }

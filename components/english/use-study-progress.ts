@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { EnglishProgress } from "@/lib/english/types";
 import { readEnglishSession } from "@/lib/english/session-ui";
+import { refreshOnReturn } from "@/lib/english/refresh-on-return";
 
 export type StudyProgressProps = {
   initialProgress: EnglishProgress | null;
@@ -55,17 +56,12 @@ export function useStudyProgress({
   useEffect(() => {
     const first = window.setTimeout(() => void refresh(), 0);
     const tick = window.setInterval(() => setNow(Date.now()), 60_000);
-    const visible = () => {
-      if (document.visibilityState === "visible") void refresh(true);
-    };
-    window.addEventListener("focus", visible);
-    document.addEventListener("visibilitychange", visible);
+    const stop = refreshOnReturn(() => void refresh(true));
     return () => {
       window.clearTimeout(first);
       window.clearInterval(tick);
       invalidate();
-      window.removeEventListener("focus", visible);
-      document.removeEventListener("visibilitychange", visible);
+      stop();
     };
   }, [refresh, invalidate]);
   return { progress, status, now, refresh };

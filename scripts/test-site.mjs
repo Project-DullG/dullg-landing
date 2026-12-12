@@ -43,7 +43,10 @@ try {
     .map((file) => `tests/${file}`);
   await run(["--experimental-strip-types", "--test", ...files]);
   // Opt in when Playwright (or a local PW_CHANNEL browser) is installed.
-  if (process.env.SITE_BROWSER_SMOKE === "1") await run(["scripts/smoke-core-flows.mjs", origin]);
+  if (process.env.SITE_BROWSER_SMOKE === "1") {
+    await run(["scripts/smoke-core-flows.mjs", origin]);
+    await run(["--experimental-strip-types", "scripts/smoke-learning-hub.mjs", origin]);
+  }
 } finally {
   server.kill("SIGTERM");
   await Promise.race([once(server, "exit"), delay(5000)]);

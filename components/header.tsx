@@ -5,12 +5,23 @@ import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { primaryNavigation } from "@/lib/navigation";
+import {
+  currentNavigation,
+  desktopNavigation,
+  home,
+  journal,
+  mobileNavigation,
+  primaryNavigation,
+  studyLogin,
+} from "@/lib/navigation";
 import { BRAND } from "@/lib/site-config";
 import { LanguageSwitch } from "./i18n/language-switch";
+
 export function Header() {
   const t = useText();
-  const pathname = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
+  const pathname = usePathname();
+  const desktopCurrent = currentNavigation(pathname, desktopNavigation);
+  const mobileCurrent = currentNavigation(pathname, mobileNavigation);
   const [isOpen, setIsOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -20,140 +31,142 @@ export function Header() {
     setLastPathname(pathname);
     setIsOpen(false);
   }
-  // 열려 있는 동안 배경 스크롤 잠금 + Esc로 닫기.
+  function dismissMenu() {
+    setIsOpen(false);
+    menuButton.current?.focus({ preventScroll: true });
+  }
+
   useEffect(() => {
     if (!isOpen) return;
+    const panel = menuPanel.current;
+    const button = menuButton.current;
+    if (!panel || !button) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    panel.scrollTop = 0;
+    button.focus({ preventScroll: true });
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsOpen(false);
-        menuButton.current?.focus();
+        e.preventDefault();
+        dismissMenu();
       }
       if (e.key === "Tab") {
-        const links = menuPanel.current?.querySelectorAll<HTMLAnchorElement>("a[href]");
-        const last = links?.[links.length - 1];
-        if (e.shiftKey && document.activeElement === menuButton.current) {
+        const last = panel.querySelector<HTMLAnchorElement>("a:last-child");
+        if (e.shiftKey && document.activeElement === button) {
           e.preventDefault();
           last?.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
-          menuButton.current?.focus();
+          button.focus();
         }
       }
+    };
+    const onOutside = (e: Event) => {
+      if (!(e.target instanceof Node) || panel.contains(e.target) || button.contains(e.target))
+        return;
+      if (e.type === "click" && document.activeElement === document.body) dismissMenu();
+      else setIsOpen(false);
     };
     const compact = window.matchMedia("(max-width: 1200px)");
     const closeOnDesktop = () => {
       if (!compact.matches) setIsOpen(false);
     };
     compact.addEventListener("change", closeOnDesktop);
-    window.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onOutside, true);
+    document.addEventListener("focusin", onOutside);
     return () => {
       document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onOutside, true);
+      document.removeEventListener("focusin", onOutside);
       compact.removeEventListener("change", closeOnDesktop);
     };
   }, [isOpen]);
-  const isActive = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href ||
-        (pathname.startsWith(`${href}/`) &&
-          !(href === "/english" && pathname.startsWith("/english/community"))) ||
-        (href === "/academy" && pathname === "/episode") ||
-        (href === "/studio" &&
-          ["/mini-projects", "/works", "/activity", "/games"].some(
-            (root) => pathname === root || pathname.startsWith(`${root}/`),
-          ));
+
   return (
     <header className="site-header">
-      <nav className="nav shell" aria-label={t("주요 메뉴")}>
-        <Link className="brand" href="/" aria-label={t(`${BRAND.name} 홈`)}>
-          <BrandLogo width={176} />
-        </Link>
+      <nav aria-label={t("주요 메뉴")}>
+        <div className="nav shell">
+          <Link
+            className="brand"
+            href={home.href}
+            aria-label={t(`${BRAND.name} 홈`)}
+            aria-current={!isOpen && desktopCurrent === home.href ? "page" : undefined}
+          >
+            <BrandLogo width={176} />
+          </Link>
 
-        <div className="nav-links">
-          {t(
-            primaryNavigation
-              .filter((link) => link.href !== "/")
+          <div className="nav-links">
+            {primaryNavigation
+              .filter((link) => link !== home)
               .map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
+                  aria-current={!isOpen && desktopCurrent === link.href ? "page" : undefined}
                 >
                   {t(link.label)}
                 </Link>
-              )),
-          )}
+              ))}
+          </div>
+
+          <div className="nav-actions">
+            <Link
+              className="nav-cta"
+              href={journal.href}
+              aria-current={!isOpen && desktopCurrent === journal.href ? "page" : undefined}
+            >
+              {t(journal.label)}
+              <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <LanguageSwitch />
+          <button
+            ref={menuButton}
+            className="nav-menu-button"
+            type="button"
+            aria-label={t(isOpen ? "메뉴 닫기" : "메뉴 열기")}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen((value) => !value)}
+          >
+            {isOpen ? <X size={24} aria-hidden="true" /> : <List size={24} aria-hidden="true" />}
+          </button>
         </div>
 
-        <div className="nav-actions">
-          <Link className="nav-cta" href="/english/journal">
-            {t("나의 학습")}
-            <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <LanguageSwitch />
-        <button
-          ref={menuButton}
-          className="nav-menu-button"
-          type="button"
-          aria-label={t(isOpen ? "메뉴 닫기" : "메뉴 열기")}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsOpen((value) => !value)}
+        {isOpen && <div className="mobile-navigation-backdrop" aria-hidden="true" />}
+        <div
+          ref={menuPanel}
+          className={`mobile-navigation ${isOpen ? "is-open" : ""}`}
+          id="mobile-navigation"
+          aria-hidden={!isOpen}
+          inert={!isOpen}
         >
-          {t(isOpen ? <X size={24} /> : <List size={24} />)}
-        </button>
-      </nav>
-
-      <div
-        ref={menuPanel}
-        className={`mobile-navigation ${isOpen ? "is-open" : ""}`}
-        id="mobile-navigation"
-        aria-hidden={!isOpen}
-        inert={!isOpen}
-      >
-        <div className="shell">
-          {t(
-            primaryNavigation.map((link) => (
+          <div className="shell">
+            {mobileNavigation.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                onClick={() => setIsOpen(false)}
+                className={
+                  link === journal
+                    ? "mobile-navigation-cta"
+                    : link === studyLogin
+                      ? "mobile-navigation-login"
+                      : undefined
+                }
+                aria-current={isOpen && mobileCurrent === link.href ? "page" : undefined}
+                onClick={dismissMenu}
               >
                 {t(link.label)}
+                {link === journal && <ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
               </Link>
-            )),
-          )}
-          <Link
-            className="mobile-navigation-cta"
-            href="/english#journey"
-            onClick={() => setIsOpen(false)}
-          >
-            {t("나의 학습")}
-            <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
-          </Link>
-          <Link className="mobile-navigation-login" href="/login?next=%2Fenglish" onClick={() => setIsOpen(false)}>
-            {t("영어 학습 로그인 →")}
-          </Link>
-          <Link href="/works" onClick={() => setIsOpen(false)}>
-            {t("작품과 펀딩")}
-          </Link>
-          <Link href="/activity" onClick={() => setIsOpen(false)}>
-            {t("활동 기록")}
-          </Link>
-          <Link href="/materials" onClick={() => setIsOpen(false)}>
-            {t("수강생 자료실")}
-          </Link>
-          <Link href="/contact" onClick={() => setIsOpen(false)}>
-            {t("교육·제작 협업 문의")}
-          </Link>
+            ))}
+          </div>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }

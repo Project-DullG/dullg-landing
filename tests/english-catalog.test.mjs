@@ -308,6 +308,7 @@ test("all authored story versions, practice UI, growth labels, and feedback have
     "components/english/journal.tsx",
     "components/english/study-navigation.tsx",
     "components/english/use-study-progress.ts",
+    "components/english/use-hub-session.ts",
     "components/english/library-browser.tsx",
     "components/english/practice-player.tsx",
     "lib/english/types.ts",

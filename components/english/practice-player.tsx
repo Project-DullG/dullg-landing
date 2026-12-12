@@ -29,7 +29,7 @@ import {
   type EnglishProgress,
 } from "@/lib/english/types";
 import type { EnglishPracticePack } from "@/lib/english/practice";
-import styles from "./practice-player.module.css";
+import styles from "./player.module.css";
 import { getCourseFollowUp, getCourseHref } from "@/lib/english/courses";
 import {
   getEnglishPlayerContext,

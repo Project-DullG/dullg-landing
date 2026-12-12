@@ -1,7 +1,7 @@
 "use client";
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
-import { localizedPath } from "@/lib/i18n/translate";
+import { localizedPath } from "@/lib/i18n/localized-path";
 export function LanguageSwitch() {
   const locale = useLocale();
   const pathname = usePathname();

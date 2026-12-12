@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LOCATIONS, SOLUTION, CREDITS, FINAL_EVIDENCE } from '../public/student-games/missing-log/content.mjs';
-import { createGame, validState, visitLocation, answerLocation, useHint, setFinalAnswer, submitFinal, canSubmitFinal, restartGame } from '../public/student-games/missing-log/engine.mjs';
+import { createGame, validState, visitLocation, answerLocation, useHint as spendHint, setFinalAnswer, submitFinal, canSubmitFinal, restartGame } from '../public/student-games/missing-log/engine.mjs';
 
 const solveSites = (order = LOCATIONS.map(location => location.id)) => order.reduce((state, id) => answerLocation(visitLocation(state, id), id, LOCATIONS.find(location => location.id === id).question.answerId), createGame(4));
 const fillFinal = state => [['travelOrder', SOLUTION.travelOrder], ['exhibitionOrder', SOLUTION.exhibitionOrder], ['causeId', SOLUTION.causeId], ['evidenceIds', SOLUTION.evidenceIds], ['correctionId', SOLUTION.correctionId]].reduce((current, [field, value]) => setFinalAnswer(current, field, value), state);
@@ -55,12 +55,12 @@ test('여섯 힌트 토큰 소진 후에도 두 무료 도움으로 조사를 �
   let state = createGame();
   for (const location of LOCATIONS) {
     state = visitLocation(state, location.id);
-    state = useHint(useHint(state, location.id), location.id);
+    state = spendHint(spendHint(state, location.id), location.id);
     assert.equal(validState(state), true);
   }
   assert.equal(state.hintTokens, 0);
   assert.equal(state.freeHints, 2);
-  assert.throws(() => useHint(state, 'jeodong'));
+  assert.throws(() => spendHint(state, 'jeodong'));
 });
 
 test('최종 제출은 질문 완료와 모든 답안 작성을 요구한다', () => {

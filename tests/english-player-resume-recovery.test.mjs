@@ -114,7 +114,7 @@ for (const [name, exported, prop, id] of [
       "lucide-react": {},
       "next/image": { default: "img" },
       "@/components/i18n/link": { default: "a" },
-      [`./${name}.module.css`]: { default: {} },
+      "./player.module.css": { default: {} },
       "@/lib/english/courses": courses,
       "@/lib/english/progress": progressApi,
       "@/lib/english/practice-ui": practiceUi,

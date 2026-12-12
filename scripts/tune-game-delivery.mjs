@@ -12,11 +12,11 @@ function replaceOnce(text, before, after) {
 }
 async function patchMarble() {
   const root = 'public/ulleung-marble';
-  const module = 'tabletop/v07/product.mjs';
+  const productModule = 'tabletop/v07/product.mjs';
   const index = 'index.html';
   const manifestPath = 'docs/ulleung-marble-files.json';
   const manifest = JSON.parse(await readText(manifestPath));
-  let js = await readText(join(root, module));
+  let js = await readText(join(root, productModule));
   const importLine = `import {mountJourneyWhenNear} from '/game-delivery/near-journey.mjs';\n`;
   js = replaceOnce(js, 'mountJourneyDemo(data);mountFoodCompetition(data);',
     "mountJourneyWhenNear(document.querySelector('#journey-demo'),()=>mountJourneyDemo(data));mountFoodCompetition(data);");
@@ -24,7 +24,7 @@ async function patchMarble() {
   const html = await readText(join(root, index));
   const script = /(\/tabletop\/v07\/product\.mjs\?v=)[^"&]+/g;
   if ([...html.matchAll(script)].length !== 1) throw Error('Review product entry before upgrading.');
-  for (const [rel, text] of [[module, js], [index, html.replace(script, (_, prefix) => `${prefix}${hash(js).slice(0,12)}`)]]) {
+  for (const [rel, text] of [[productModule, js], [index, html.replace(script, (_, prefix) => `${prefix}${hash(js).slice(0,12)}`)]]) {
     const entry = manifest.find(row => row.path === rel || row.path.replaceAll('\\','/') === rel);
     if (!entry) throw Error(`Missing manifest entry: ${rel}`);
     await writeFile(join(root, rel), text);

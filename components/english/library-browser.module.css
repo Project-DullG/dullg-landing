@@ -1,15 +1,15 @@
 .page {
-  --ink: #1a1f1c;
+  --ink: var(--study-ink);
   --muted: #65718a;
-  --accent: #286350;
+
   --line: #deded6;
-  background: #f7f6f2;
+  background: var(--study-paper);
   color: var(--ink);
   padding: 32px 0 64px;
   min-height: 65vh;
 }
 .shell {
-  width: min(100% - 48px, 1120px);
+  width: var(--page-inner);
   margin-inline: auto;
   min-width: 0;
 }
@@ -35,7 +35,7 @@
   min-width: 0;
 }
 .eyebrow {
-  font-size: 14px;
+  font-size: var(--type-ui);
   font-weight: 500;
   letter-spacing: 0;
   color: var(--accent);
@@ -53,7 +53,7 @@
 .heading p:not(.eyebrow) {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--type-ui);
   line-height: 1.9;
 }
 .primary,
@@ -63,15 +63,15 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control-height);
   max-width: 100%;
   padding: 11px 17px;
   border: 1px solid var(--accent);
   border-radius: 10px;
   background: var(--accent);
-  color: #fff;
+  color: var(--cream);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--type-caption);
   font-weight: 600;
   line-height: 1.5;
   text-align: center;
@@ -81,16 +81,16 @@
 }
 .secondary {
   border-color: var(--line);
-  background: #fff;
+  background: var(--cream);
   color: var(--ink);
 }
 .primary:hover,
 .searchButton:hover {
-  background: #1f4d3e;
-  border-color: #1f4d3e;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 .secondary:hover {
-  background: #ebf2ee;
+  background: var(--accent-soft);
   border-color: #b3cfc0;
 }
 .primary svg,
@@ -104,7 +104,7 @@
 .page select:focus-visible,
 .page summary:focus-visible,
 .preview:focus-visible {
-  outline: 3px solid #c96645;
+  outline: 3px solid var(--orange);
   outline-offset: 3px;
 }
 .page button:disabled,
@@ -121,7 +121,7 @@
   overflow-wrap: anywhere;
 }
 .note a {
-  color: #1f4d3e;
+  color: var(--accent-hover);
   text-underline-offset: 3px;
 }
 .status {
@@ -129,8 +129,8 @@
   margin: 18px 0;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
-  font-size: 13px;
+  background: var(--cream);
+  font-size: var(--type-caption);
   line-height: 1.9;
 }
 .status p {
@@ -160,11 +160,11 @@
   min-height: 50px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--cream);
   color: var(--ink);
   padding: 12px 16px 12px 48px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--type-ui);
   line-height: 1.5;
 }
 .searchInput::placeholder {
@@ -186,14 +186,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control-height);
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--cream);
   color: var(--muted);
   padding: 10px 15px;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--type-caption);
   line-height: 1.5;
   cursor: pointer;
 }
@@ -206,7 +206,7 @@
 }
 .kinds .activeKind,
 .kinds button[aria-pressed="true"] {
-  color: #fff;
+  color: var(--cream);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -215,7 +215,7 @@
   border-block: 1px solid var(--line);
 }
 .filters > summary {
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: 11px 4px;
   font-size: 12px;
   color: var(--muted);
@@ -241,14 +241,14 @@
 .filterGrid select {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--cream);
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--type-caption);
 }
 .sectionHeading,
 .resultHeader {
@@ -272,7 +272,7 @@
 .sectionHeading p,
 .allContent p {
   margin: 7px 0 0;
-  font-size: 13px;
+  font-size: var(--type-caption);
   line-height: 1.9;
   color: var(--muted);
 }
@@ -289,8 +289,8 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
+  border-radius: var(--panel-radius);
+  background: var(--cream);
   color: var(--ink);
   overflow: hidden;
   text-decoration: none;
@@ -311,7 +311,7 @@
 .categoryCard p {
   margin: 0 0 16px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--type-caption);
   line-height: 1.9;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -335,7 +335,7 @@
   position: relative;
   min-width: 0;
   aspect-ratio: 3/2;
-  background: #ebebe5;
+  background: var(--study-track);
   overflow: hidden;
 }
 .artwork img {
@@ -347,7 +347,7 @@
   height: 100%;
   min-height: 100px;
   color: var(--accent);
-  background: #ebebe5;
+  background: var(--study-track);
 }
 .categoryArt {
   aspect-ratio: auto;
@@ -365,8 +365,8 @@
 .card {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
+  border-radius: var(--panel-radius);
+  background: var(--cream);
   overflow: hidden;
 }
 .cardLink {
@@ -406,7 +406,7 @@
 .cardGoal {
   margin: 0 0 16px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--type-caption);
   line-height: 1.85;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -423,12 +423,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 44px;
+  min-height: var(--control-height);
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--line);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--type-caption);
   font-weight: 600;
 }
 .categoryCard:hover,
@@ -448,8 +448,8 @@
   gap: 22px;
   padding: 27px 30px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
+  border-radius: var(--panel-radius);
+  background: var(--cream);
   margin: 44px 0 12px;
 }
 .results {
@@ -472,11 +472,11 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: 8px 3px;
   border: 0;
   background: none;
-  color: #1f4d3e;
+  color: var(--accent-hover);
   font: inherit;
   font-size: 12px;
   line-height: 1.6;
@@ -485,12 +485,12 @@
 .empty {
   padding: 38px 24px;
   border: 1px dashed #bdc5dd;
-  border-radius: 16px;
+  border-radius: var(--panel-radius);
   color: var(--muted);
   text-align: center;
-  font-size: 14px;
+  font-size: var(--type-ui);
   line-height: 1.9;
-  background: #fff;
+  background: var(--cream);
 }
 .empty h3 {
   color: var(--ink);
@@ -501,7 +501,7 @@
   margin: 26px 0 38px;
   border: 1px solid #cdd3ed;
   border-radius: 18px;
-  background: #fff;
+  background: var(--cream);
 }
 .previewHeading {
   display: flex;
@@ -536,7 +536,7 @@
   height: 44px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: #fff;
+  background: var(--cream);
   color: var(--muted);
   cursor: pointer;
 }
@@ -561,7 +561,7 @@
 }
 .previewCopy > p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--type-ui);
   line-height: 1.9;
   margin: 0 0 16px;
   word-break: keep-all;
@@ -576,9 +576,9 @@
 .sample > summary,
 .courseLinks > summary,
 .sampleTranslation > summary {
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: 11px 0;
-  color: #1f4d3e;
+  color: var(--accent-hover);
   font-size: 12px;
   line-height: 1.8;
   list-style-position: inside;
@@ -588,7 +588,7 @@
 .castEntry p,
 .sampleTranslation p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--type-caption);
   line-height: 1.9;
   margin: 8px 0 14px;
   word-break: keep-all;
@@ -630,12 +630,12 @@
 .levels button {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: 10px 13px;
   border: 1px solid var(--line);
   border-radius: 9px;
   color: var(--muted);
-  background: #fff;
+  background: var(--cream);
   font: inherit;
   font-size: 12px;
   line-height: 1.5;
@@ -644,7 +644,7 @@
 }
 .levels button[aria-pressed="true"] {
   color: var(--accent);
-  background: #ebf2ee;
+  background: var(--accent-soft);
   border-color: #bac3f4;
   font-weight: 600;
 }
@@ -670,7 +670,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 44px;
+  min-height: var(--control-height);
   padding: 10px 0;
   color: var(--accent);
   font-size: 12px;
@@ -702,9 +702,6 @@
   .page {
     padding: 24px 0 45px;
   }
-  .shell {
-    width: calc(100% - 32px);
-  }
   .heading {
     display: block;
     margin: 28px 0 22px;
@@ -719,7 +716,7 @@
     padding-inline: 15px;
   }
   .searchInput {
-    font-size: 13px;
+    font-size: var(--type-caption);
   }
   .categoryGrid {
     gap: 10px;

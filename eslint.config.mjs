@@ -12,7 +12,18 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party distributions and the minified game build are not authored React sources.
+    "public/**/vendor/three.*js",
+    "public/wallbreak/game.js",
   ]),
+  {
+    // These standalone scripts deliberately support CommonJS under Node.
+    files: [
+      "games/discharge-day/tests/*.js",
+      "public/assets/last-screening/{model,narrative-patch}.js",
+    ],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;

@@ -1,5 +1,19 @@
 import { englishEpisodes } from "./catalog.ts";
-import type { EnglishEpisodeSummary } from "@/components/english/hub";
+import type { EnglishEpisode, EnglishSkill } from "./types.ts";
+
+export type EnglishEpisodeSummary = Pick<
+  EnglishEpisode,
+  | "id"
+  | "title"
+  | "englishTitle"
+  | "genre"
+  | "genreLabel"
+  | "synopsis"
+  | "minutes"
+  | "image"
+  | "imageAlt"
+  | "takeaway"
+> & { skills: EnglishSkill[]; taskCount: number; chapterCount: number };
 
 /** Only catalogue copy crosses the public library's client boundary. */
 export function englishLibrary(): EnglishEpisodeSummary[] {

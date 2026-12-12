@@ -17,7 +17,7 @@
   --title-section: clamp(24px, 2.8vw, 32px);
   --space-section: clamp(44px, 6vw, 72px);
   --control-radius: 6px;
-  --button-radius: 999px;
+  --button-radius: 12px;
   --control-border: #bbc5c0;
   --accent: #286350;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -28,4 +28,32 @@
   --font-noto-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic";
   --font-noto-serif: "Noto Serif KR", "AppleMyungjo", "Batang";
   --font-playfair: "Playfair Display", Georgia;
+  /* Semantic roles shared by the site shell and learning surfaces. */
+  --content-width: 1120px;
+  --page-gutter: 40px;
+  --page-inner: min(100% - var(--page-gutter) * 2, var(--content-width));
+  --type-feature: clamp(28px, 3.6vw, 42px);
+  --type-section: clamp(22px, 2.4vw, 28px);
+  --type-item: 18px;
+  --control-height: 44px;
+  --type-caption: 13px;
+  --type-ui: 14px;
+  --type-reading: 16px;
+  --panel-radius: 16px;
+  --study-ink: #1a1f1c;
+  --study-muted: #5c635e;
+  --study-paper: #f7f6f2;
+  --study-line: #e3e3dc;
+  --study-track: #ebebe5;
+  --study-raised: #fbfaf7;
+  --accent-soft: #ebf2ee;
+  --accent-border: #c9ddd2;
+  --accent-hover: #1f4d3e;
+  --focus-ring: 3px solid var(--accent);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --page-gutter: 18px;
+  }
 }

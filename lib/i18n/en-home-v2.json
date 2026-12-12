@@ -1,4 +1,11 @@
 {
+  "하던 학습은 저장된 난이도로 이어집니다. 학습 중에도 바꿀 수 있습니다.": "Continue at your saved level. You can change it during the activity.",
+  "학습 기록을 불러오지 못했습니다. 체험은 계속할 수 있습니다.": "We couldn't load your progress. You can still try the content.",
+  "오늘 목표를 마쳤습니다. 다음 장면을 시작하거나 여기서 쉬어 가세요.": "You’ve met today’s goal. Start the next scene or take a break.",
+  "오늘의 목표는 활동 세 개입니다. 한 장면씩 시작해 보세요.": "Today’s goal is three activities. Take it one scene at a time.",
+  "배운 표현을 다시 듣고 복습합니다": "Listen again and review the expressions you’ve learned.",
+  "첫 활동을 마치면 진도와 배운 표현이 여기에 쌓입니다.": "After your first activity, you’ll see your progress and expressions here.",
+  "로그인 없이 시작할 수 있습니다. 진도를 저장하려면 먼저 로그인하세요.": "Try the story without signing in. To save your progress, sign in first.",
   "멈춘 곳부터, 가볍게 이어가요": "Pick up where you left off",
   "배운 영어를 다음 장면으로": "Use your English in the next scene",
   "부탁 한마디부터 시작해요": "Start with a simple request",

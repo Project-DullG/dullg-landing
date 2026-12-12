@@ -27,175 +27,82 @@ import {
   Flame,
   MessageCircle,
   Puzzle,
-  Sparkles,
+  ChevronDown,
   ChevronRight,
   NotebookPen,
   RotateCcw,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  englishLevels,
-  type EnglishEpisode,
-  type EnglishLevel,
-  type EnglishProgress,
-  type EnglishSkill,
-} from "@/lib/english/types";
+import { englishLevels, type EnglishLevel } from "@/lib/english/types";
+import type { EnglishEpisodeSummary } from "@/lib/english/library";
 import { getEnglishGrowth } from "@/lib/english/progress";
-import {
-  canChooseEnglishLevel,
-  ENGLISH_SESSION_TIMEOUT_MS,
-  readEnglishSession,
-  type EnglishSessionState,
-} from "@/lib/english/session-ui";
+import { canChooseEnglishLevel } from "@/lib/english/session-ui";
+import { useDisclosure } from "./use-disclosure";
+import { useHubSession } from "./use-hub-session";
 import styles from "./hub.module.css";
 
-export type EnglishEpisodeSummary = Pick<
-  EnglishEpisode,
-  | "id"
-  | "title"
-  | "englishTitle"
-  | "genre"
-  | "genreLabel"
-  | "synopsis"
-  | "minutes"
-  | "image"
-  | "imageAlt"
-  | "takeaway"
-> & { skills: EnglishSkill[]; taskCount: number; chapterCount: number };
+const expressionIndex = allEnglishContent.flatMap((item) => item.expressions);
+const practiceArt = (format: string) => "/assets/english/practice-" + format + "-v2.webp";
+
+const groups = [
+  {
+    kind: "conversation",
+    title: "실전 회화",
+    copy: "여행과 일상에서 주고받는 영어",
+    icon: MessageCircle,
+    count: allEnglishContent.filter(
+      (item) =>
+        item.format === "practice" &&
+        (item as EnglishPracticePack).practiceFormat === "conversation",
+    ).length,
+  },
+  {
+    kind: "sentence",
+    title: "문장과 표현",
+    copy: "내 생각을 한 문장으로 만드는 연습",
+    icon: Puzzle,
+    count: allEnglishContent.filter(
+      (item) =>
+        item.format === "practice" && (item as EnglishPracticePack).practiceFormat === "sentence",
+    ).length,
+  },
+  {
+    kind: "reading",
+    title: "읽기와 이해",
+    copy: "짧은 글의 뜻을 읽고 내 말로 정리하기",
+    icon: BookOpenText,
+    count: allEnglishContent.filter(
+      (item) =>
+        item.format === "practice" && (item as EnglishPracticePack).practiceFormat === "reading",
+    ).length,
+  },
+];
+
 export function EnglishHub({
   episodes,
   home = false,
+  initialLevel,
+  checkSession,
 }: {
   episodes: EnglishEpisodeSummary[];
   home?: boolean;
+  initialLevel: EnglishLevel;
+  checkSession: boolean;
 }) {
   const locale = useLocale();
-  const [now, setNow] = useState(0);
-  const [level, setLevel] = useState<EnglishLevel>("standard");
-  const [progress, setProgress] = useState<EnglishProgress | null>(null);
-  const [account, setAccount] = useState<EnglishSessionState>("loading");
-  const [notice, setNotice] = useState("");
-  const [savingLevel, setSavingLevel] = useState(false);
-  const accountKey = useRef<string | null>(null);
-  const requestNumber = useRef(0);
-  const guestLevel = useRef<EnglishLevel>("standard");
-  const accountState = useRef<EnglishSessionState>("loading");
-  const levelSaving = useRef(false);
-  const refreshAfterSave = useRef(false);
-
-  const refresh = useCallback(async () => {
-    if (levelSaving.current) {
-      refreshAfterSave.current = true;
-      return;
-    }
-    const request = ++requestNumber.current;
-    accountState.current = "loading";
-    setAccount("loading");
-    try {
-      const data = await readEnglishSession();
-      if (request !== requestNumber.current) return;
-      if (!data) {
-        accountKey.current = null;
-        accountState.current = "guest";
-        setProgress(null);
-        setAccount("guest");
-        setLevel(guestLevel.current);
-        return;
-      }
-      accountKey.current = data.accountKey;
-      accountState.current = "ready";
-      setNow(Date.now());
-      setProgress(data.progress);
-      setLevel(data.progress.preferredLevel);
-      setAccount("ready");
-    } catch {
-      if (request !== requestNumber.current) return;
-      accountKey.current = null;
-      accountState.current = "error";
-      setProgress(null);
-      setAccount("error");
-    }
-  }, []);
-
-  const invalidateRequest = useCallback(() => {
-    requestNumber.current++;
-  }, []);
-
-  useEffect(() => {
-    const initialLoad = window.setTimeout(() => {
-      const requested = new URLSearchParams(window.location.search).get("level");
-      if (englishLevels.some((item) => item.id === requested)) {
-        guestLevel.current = requested as EnglishLevel;
-        setLevel(guestLevel.current);
-      }
-      void refresh();
-    }, 0);
-    const clockTick = window.setInterval(() => setNow(Date.now()), 60_000);
-    const visible = () => {
-      if (document.visibilityState === "visible") void refresh();
-    };
-    window.addEventListener("focus", visible);
-    document.addEventListener("visibilitychange", visible);
-    return () => {
-      window.clearTimeout(initialLoad);
-      window.clearInterval(clockTick);
-      invalidateRequest();
-      window.removeEventListener("focus", visible);
-      document.removeEventListener("visibilitychange", visible);
-    };
-  }, [refresh, invalidateRequest]);
-
-  async function chooseLevel(next: EnglishLevel) {
-    if (!canChooseEnglishLevel(accountState.current, levelSaving.current)) return;
-    guestLevel.current = next;
-    setLevel(next);
-    setNotice("");
-    const key = accountKey.current;
-    if (!key || accountState.current !== "ready") return;
-    levelSaving.current = true;
-    setSavingLevel(true);
-    try {
-      const response = await fetch("/api/english/progress", {
-        method: "POST",
-        signal: AbortSignal.timeout(ENGLISH_SESSION_TIMEOUT_MS),
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "level", level: next, accountKey: key }),
-      });
-      if (!response.ok) {
-        setNotice(
-          response.status === 409 || response.status === 401
-            ? "계정이 바뀌었거나 로그인이 만료되어 기록을 다시 확인합니다."
-            : "난이도를 저장하지 못했어요. 잠시 후 다시 선택해 주세요.",
-        );
-        refreshAfterSave.current = true;
-        return;
-      }
-      const data = (await response.json()) as { progress: EnglishProgress };
-      if (accountKey.current === key) setProgress(data.progress);
-    } catch {
-      setNotice("난이도를 저장하지 못했어요. 선택한 난이도로 체험은 계속할 수 있습니다.");
-    } finally {
-      levelSaving.current = false;
-      setSavingLevel(false);
-      if (refreshAfterSave.current) {
-        refreshAfterSave.current = false;
-        void refresh();
-      }
-    }
-  }
-
+  const { ref: levelSettings } = useDisclosure();
+  const { now, level, progress, account, notice, savingLevel, refresh, chooseLevel } =
+    useHubSession(initialLevel, checkSession);
   const ready = account === "ready" && !!progress;
   const growth = ready ? getEnglishGrowth(progress, new Date(now)) : null;
+  const showProgress =
+    !!growth &&
+    !!progress &&
+    (growth.xp > 0 || growth.todayActivities > 0 || progress.activeDates.length > 0);
   const plan = getEnglishHomePlan(ready ? progress : null, level);
   const guide = getEnglishContentGuide(plan.content.id)!;
   const totals = getEnglishContentTotals(ready ? progress : null);
   const week = ready ? getEnglishWeek(progress, new Date(now)) : [];
-  const reviewPlan = getEnglishReviewQueue(
-    ready ? progress : null,
-    allEnglishContent.flatMap((item) => item.expressions),
-    new Date(now),
-  );
-  const practiceArt = (format: string) => "/assets/english/practice-" + format + "-v2.webp";
+  const reviewPlan = getEnglishReviewQueue(ready ? progress : null, expressionIndex, new Date(now));
   const planArt =
     plan.content.format === "practice"
       ? practiceArt(
@@ -213,52 +120,19 @@ export function EnglishHub({
           : plan.reason === "replay"
             ? "다른 난이도로 다시 하기"
             : "처음 읽기 좋은 이야기";
-  const groups = [
-    {
-      kind: "conversation",
-      title: "실전 회화",
-      copy: "여행과 일상에서 주고받는 영어",
-      icon: MessageCircle,
-      count: allEnglishContent.filter(
-        (item) =>
-          item.format === "practice" &&
-          (item as EnglishPracticePack).practiceFormat === "conversation",
-      ).length,
-    },
-    {
-      kind: "sentence",
-      title: "문장과 표현",
-      copy: "내 생각을 한 문장으로 만드는 연습",
-      icon: Puzzle,
-      count: allEnglishContent.filter(
-        (item) =>
-          item.format === "practice" && (item as EnglishPracticePack).practiceFormat === "sentence",
-      ).length,
-    },
-    {
-      kind: "reading",
-      title: "읽기와 이해",
-      copy: "짧은 글의 뜻을 읽고 내 말로 정리하기",
-      icon: BookOpenText,
-      count: allEnglishContent.filter(
-        (item) =>
-          item.format === "practice" && (item as EnglishPracticePack).practiceFormat === "reading",
-      ).length,
-    },
-  ];
   return localizeEnglishTree(
-    <div className={styles.hub}>
+    <div className={styles.hub} data-home={home}>
       <div className={styles.shell}>
-        <StudyNavigation level={level} />
+        {!home && <StudyNavigation level={level} />}
         <header className={styles.welcome}>
-          <div data-hero>
-            <p className={styles.eyebrow}>트위즈덤 영어</p>
+          <p className={styles.eyebrow}>트위즈덤 영어</p>
+          <div className={styles.headline}>
             <h1 id="english-title">이야기 속 단서를 풀며 배우는 영어</h1>
             <p>인물의 말을 듣고 읽은 뒤, 배운 표현으로 내 문장을 씁니다.</p>
           </div>
-          <details className={styles.levelSettings}>
+          <details className={styles.levelSettings} ref={levelSettings}>
             <summary>
-              내 난이도 <strong>{levels.label}</strong>
+              내 난이도 <strong>{levels.label}</strong> <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <fieldset>
               <legend>다음 학습의 난이도</legend>
@@ -278,7 +152,7 @@ export function EnglishHub({
                   </span>
                 </label>
               ))}
-              <p>하던 학습은 저장된 난이도로 이어집니다. 학습 중에도 바꿀 수 있어요.</p>
+              <p>하던 학습은 저장된 난이도로 이어집니다. 학습 중에도 바꿀 수 있습니다.</p>
             </fieldset>
           </details>
         </header>
@@ -289,16 +163,16 @@ export function EnglishHub({
         )}
         {account === "error" && (
           <div className={styles.error} role="alert">
-            <p>학습 기록을 불러오지 못했어요. 체험은 계속할 수 있습니다.</p>
+            <p>학습 기록을 불러오지 못했습니다. 체험은 계속할 수 있습니다.</p>
             <button onClick={() => void refresh()}>기록 다시 확인</button>
           </div>
         )}
-        <div className={styles.dashboard}>
+        <div className={styles.dashboard} data-progress={showProgress}>
           <section className={styles.nextCard} aria-labelledby="next-learning-title">
             <div className={styles.nextCopy}>
               <span className={styles.pill}>{planLabel}</span>
               <h2 id="next-learning-title">{plan.content.title}</h2>
-              <p>{guide.goal.ko}</p>
+              <p>{showProgress ? guide.goal.ko : guide.sample[plan.level].ko}</p>
               <div className={styles.meta}>
                 <span>
                   <Clock size={15} aria-hidden="true" />
@@ -349,88 +223,96 @@ export function EnglishHub({
                 }
                 fill
                 priority
-                sizes="(max-width:700px) 100vw, 450px"
+                sizes={
+                  showProgress
+                    ? "(max-width: 640px) 100vw, 440px"
+                    : "(max-width: 640px) 100vw, (max-width: 1200px) 52vw, 640px"
+                }
               />
             </div>
           </section>
-          <aside className={styles.todayCard} aria-labelledby="journey-title" id="journey">
-            <div className={styles.sectionLabel}>
-              <Sparkles size={17} aria-hidden="true" />
-              <h2 id="journey-title">오늘의 작은 성취</h2>
-            </div>
-            {ready && growth ? (
-              <>
-                <div className={styles.goalNumber}>
-                  <strong>
-                    {Math.min(growth.todayActivities, 3)}
-                    <small> / 3</small>
-                  </strong>
-                  <span>장면 풀이와 표현 복습</span>
-                </div>
-                <progress
-                  value={Math.min(growth.todayActivities, 3)}
-                  max={3}
-                  aria-label="오늘의 학습 목표"
-                />
-                <p>
-                  {growth.todayActivities >= 3
-                    ? "오늘의 목표를 마쳤어요. 더 배우거나 쉬어 가도 좋아요."
-                    : "작은 활동 세 개면 충분해요. 한 장면씩 쌓아가세요."}
-                </p>
-                <div className={styles.week} aria-label="최근 7일 학습 기록">
-                  {week.map((day) => (
-                    <div key={day.day}>
-                      <span
-                        className={day.active ? styles.activeDay : ""}
-                        title={day.day}
-                        role="img"
-                        aria-label={
-                          day.day +
-                          " · " +
-                          translateText(day.active ? "학습한 날" : "쉬어 간 날", locale)
-                        }
-                      >
-                        {day.active ? <Check size={15} aria-hidden="true" /> : "·"}
-                      </span>
-                      <small>
-                        {new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ko-KR", {
-                          weekday: "narrow",
-                          timeZone: "Asia/Seoul",
-                        }).format(new Date(day.day + "T12:00:00Z"))}
-                      </small>
-                    </div>
-                  ))}
-                </div>
-                <div className={styles.growthRow}>
-                  <span>
-                    <Flame size={15} aria-hidden="true" />
-                    {growth.streak}일 연속
-                  </span>
-                  <span>
-                    Lv.{growth.level} · {growth.xp} XP
-                  </span>
-                </div>
-                <Link className={styles.textLink} href="/english/journal">
-                  나의 기록과 배운 표현 <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </>
-            ) : (
-              <div className={styles.guestGoal}>
-                <div className={styles.goalNumber}>
-                  <strong>
-                    0<small> / 3</small>
-                  </strong>
-                  <span>장면 풀이와 표현 복습</span>
-                </div>
-                <progress value={0} max={3} aria-label="오늘의 학습 목표" />
-                <h3>{account === "loading" ? "학습 기록 확인 중" : "오늘의 첫 장면을 열어봐요"}</h3>
-                <p>로그인하면 진도와 배운 표현이 쌓여요. 로그인 없이도 먼저 체험할 수 있습니다.</p>
-                <Link className={styles.secondaryButton} href="/login?next=%2Fenglish">
-                  로그인하고 기록 남기기 <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+          {ready && growth && showProgress ? (
+            <aside className={styles.todayCard} aria-labelledby="journey-title" id="journey">
+              <div className={styles.sectionLabel}>
+                <h2 id="journey-title">오늘의 작은 성취</h2>
               </div>
-            )}
-          </aside>
+              <div className={styles.goalNumber}>
+                <strong>
+                  {Math.min(growth.todayActivities, 3)}
+                  <small> / 3</small>
+                </strong>
+                <span>장면 풀이와 표현 복습</span>
+              </div>
+              <progress
+                value={Math.min(growth.todayActivities, 3)}
+                max={3}
+                aria-label="오늘의 학습 목표"
+              />
+              <p>
+                {growth.todayActivities >= 3
+                  ? "오늘 목표를 마쳤습니다. 다음 장면을 시작하거나 여기서 쉬어 가세요."
+                  : "오늘의 목표는 활동 세 개입니다. 한 장면씩 시작해 보세요."}
+              </p>
+              <div className={styles.week} aria-label="최근 7일 학습 기록">
+                {week.map((day) => (
+                  <div key={day.day}>
+                    <span
+                      className={day.active ? styles.activeDay : ""}
+                      title={day.day}
+                      role="img"
+                      aria-label={
+                        day.day +
+                        " · " +
+                        translateText(day.active ? "학습한 날" : "쉬어 간 날", locale)
+                      }
+                    >
+                      {day.active ? <Check size={15} aria-hidden="true" /> : "·"}
+                    </span>
+                    <small>
+                      {new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ko-KR", {
+                        weekday: "narrow",
+                        timeZone: "Asia/Seoul",
+                      }).format(new Date(day.day + "T12:00:00Z"))}
+                    </small>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.growthRow}>
+                <span>
+                  <Flame size={15} aria-hidden="true" />
+                  {growth.streak}일 연속
+                </span>
+                <span>
+                  Lv.{growth.level} · {growth.xp} XP
+                </span>
+              </div>
+              <Link className={styles.textLink} href="/english/journal">
+                나의 기록과 배운 표현 <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </aside>
+          ) : (
+            <aside className={styles.guestGoal} id="journey" aria-live="polite">
+              {account === "loading" ? (
+                <span>학습 기록 확인 중</span>
+              ) : ready ? (
+                <>
+                  <span>첫 활동을 마치면 진도와 배운 표현이 여기에 쌓입니다.</span>
+                  <Link href="/english/journal">
+                    나의 학습
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </>
+              ) : account === "guest" ? (
+                <>
+                  <span>로그인 없이 시작할 수 있습니다. 진도를 저장하려면 먼저 로그인하세요.</span>
+                  <Link href="/login?next=%2Fenglish">
+                    로그인하고 기록 남기기
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </>
+              ) : null}
+            </aside>
+          )}
         </div>
         <div className={styles.learningTools}>
           <Link
@@ -446,14 +328,14 @@ export function EnglishHub({
                 {ready && reviewPlan.items.length ? "지금 떠올릴 표현" : "내 표현 노트"}
               </strong>
               <p>
-                {ready ? (
+                {showProgress ? (
                   reviewPlan.items.length ? (
                     <>복습할 표현 {reviewPlan.items.length}개</>
                   ) : (
                     <>배운 표현 {totals.expressions}개</>
                   )
                 ) : (
-                  "배운 표현을 다시 듣고 떠올려요"
+                  "배운 표현을 다시 듣고 복습합니다"
                 )}
               </p>
             </div>
@@ -466,7 +348,7 @@ export function EnglishHub({
             <div>
               <strong>차곡차곡 쌓이는 학습</strong>
               <p>
-                {ready ? (
+                {showProgress ? (
                   locale === "en" ? (
                     `${totals.stories} stories · ${totals.practices} practice packs completed`
                   ) : (
@@ -496,41 +378,32 @@ export function EnglishHub({
           <div className={styles.storyGrid} data-stagger>
             {episodes.map((episode) => {
               const episodeGuide = getEnglishContentGuide(episode.id)!;
+              const preview = getEnglishHomePreviewHref(
+                episode.id,
+                ready ? progress : null,
+                level,
+              )!;
               return (
                 <article className={styles.storyCard} key={episode.id}>
-                  <Link
-                    href={getEnglishHomePreviewHref(episode.id, ready ? progress : null, level)!}
-                    className={styles.cardArt}
-                    aria-label={episode.title + " 상세 보기"}
-                  >
+                  <div className={styles.cardArt}>
                     <Image
                       src={episode.image}
                       alt={episode.imageAlt}
                       fill
-                      sizes="(max-width:600px) 100vw, (max-width:950px) 50vw, 350px"
+                      sizes="(max-width: 640px) 85vw, (max-width: 900px) 50vw, 350px"
                     />
                     <span className={styles.genre}>{episode.genreLabel}</span>
-                  </Link>
+                  </div>
                   <div className={styles.cardBody}>
                     <p className={styles.storyMeta}>
                       {episode.chapterCount}장 · 예상 {episode.minutes}분
                     </p>
                     <h3>
-                      <Link
-                        href={
-                          getEnglishHomePreviewHref(episode.id, ready ? progress : null, level)!
-                        }
-                      >
-                        {episode.title}
+                      <Link href={preview} aria-label={episode.title + " 상세 보기"}>
+                        {episode.title} <ArrowRight size={16} aria-hidden="true" />
                       </Link>
                     </h3>
                     <p>{episodeGuide.fit.ko}</p>
-                    <Link
-                      className={styles.textLink}
-                      href={getEnglishHomePreviewHref(episode.id, ready ? progress : null, level)!}
-                    >
-                      이야기 살펴보기 <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
                   </div>
                 </article>
               );
@@ -564,7 +437,7 @@ export function EnglishHub({
                       alt=""
                       width={600}
                       height={400}
-                      sizes="(max-width:650px) 100vw, 350px"
+                      sizes="(max-width: 760px) 30vw, 350px"
                     />
                   </div>
                   <section>
@@ -603,7 +476,7 @@ export function EnglishHub({
                   <p>{course.description.ko}</p>
                   <span className={styles.courseMeta}>
                     {course.units.length}개 콘텐츠
-                    {ready && <> · {start.state.completedUnits}개 완료</>}
+                    {showProgress && <> · {start.state.completedUnits}개 완료</>}
                   </span>
                   <Link
                     href={"/english/courses?course=" + course.id + "&level=" + level}

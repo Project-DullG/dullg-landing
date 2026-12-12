@@ -218,7 +218,7 @@ export function DebateScene({ variant = "academy" }: { variant?: "home" | "acade
             )}
           </p>
           <Link
-            className="button button-dark"
+            className={variant === "home" ? "button button-outline" : "button button-dark"}
             href={variant === "home" ? "/academy" : "/academy/curriculum"}
           >
             {t(variant === "home" ? "영어 미스터리 수업팩 보기" : "4차시 수업 흐름 보기")}

@@ -78,6 +78,73 @@ function events(
   previous.lines = s.blocks.lines;
   previous.lives = s.pinball.lives;
 }
+function GameControl({
+  value,
+  label,
+  hold = false,
+  disabled,
+  action,
+}: {
+  value: Action;
+  label: string;
+  hold?: boolean;
+  disabled: boolean;
+  action: (value: Action, pressed?: boolean, source?: string) => void;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      className={styles.control}
+      onClick={hold ? undefined : () => action(value)}
+      onPointerDown={
+        hold
+          ? (event) => {
+              event.preventDefault();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              action(value, true, `pointer:${event.pointerId}`);
+            }
+          : undefined
+      }
+      onPointerUp={hold ? (event) => action(value, false, `pointer:${event.pointerId}`) : undefined}
+      onPointerCancel={
+        hold ? (event) => action(value, false, `pointer:${event.pointerId}`) : undefined
+      }
+      onLostPointerCapture={
+        hold ? (event) => action(value, false, `pointer:${event.pointerId}`) : undefined
+      }
+      onKeyDown={
+        hold
+          ? (event) => {
+              if (event.key === " " || event.key === "Enter") {
+                event.preventDefault();
+                action(value, true, `button:${value}:${event.key}`);
+              }
+            }
+          : undefined
+      }
+      onKeyUp={
+        hold
+          ? (event) => {
+              if (event.key === " " || event.key === "Enter")
+                action(value, false, `button:${value}:${event.key}`);
+            }
+          : undefined
+      }
+      onBlur={
+        hold
+          ? () => {
+              action(value, false, `button:${value}: `);
+              action(value, false, `button:${value}:Enter`);
+            }
+          : undefined
+      }
+    >
+      {label}
+    </button>
+  );
+}
+
 export function GamePlayer({ kind, title }: { kind: ArcadeGameId; title: string }) {
   const locale = useLocale();
   const t = useText();
@@ -304,63 +371,7 @@ export function GamePlayer({ kind, title }: { kind: ArcadeGameId; title: string 
     if (key === " ")
       return kind === "block-stack" ? "drop" : kind === "bumper-room" ? "launch" : undefined;
   };
-  function control(value: Action, label: string, hold = false) {
-    return (
-      <button
-        type="button"
-        disabled={status !== "running" || countdown > 0}
-        className={styles.control}
-        key={value}
-        onClick={hold ? undefined : () => action(value)}
-        onPointerDown={
-          hold
-            ? (event) => {
-                event.preventDefault();
-                event.currentTarget.setPointerCapture(event.pointerId);
-                action(value, true, `pointer:${event.pointerId}`);
-              }
-            : undefined
-        }
-        onPointerUp={
-          hold ? (event) => action(value, false, `pointer:${event.pointerId}`) : undefined
-        }
-        onPointerCancel={
-          hold ? (event) => action(value, false, `pointer:${event.pointerId}`) : undefined
-        }
-        onLostPointerCapture={
-          hold ? (event) => action(value, false, `pointer:${event.pointerId}`) : undefined
-        }
-        onKeyDown={
-          hold
-            ? (event) => {
-                if (event.key === " " || event.key === "Enter") {
-                  event.preventDefault();
-                  action(value, true, `button:${value}:${event.key}`);
-                }
-              }
-            : undefined
-        }
-        onKeyUp={
-          hold
-            ? (event) => {
-                if (event.key === " " || event.key === "Enter")
-                  action(value, false, `button:${value}:${event.key}`);
-              }
-            : undefined
-        }
-        onBlur={
-          hold
-            ? () => {
-                action(value, false, `button:${value}: `);
-                action(value, false, `button:${value}:Enter`);
-              }
-            : undefined
-        }
-      >
-        {t(label)}
-      </button>
-    );
-  }
+  const controlProps = { disabled: status !== "running" || countdown > 0, action };
   return (
     <section
       ref={player}
@@ -471,7 +482,13 @@ export function GamePlayer({ kind, title }: { kind: ArcadeGameId; title: string 
           }
         }}
       >
-        <canvas lang={locale} ref={canvas} width={720} height={1040} aria-label={t(`${title} 게임 화면`)}>
+        <canvas
+          lang={locale}
+          ref={canvas}
+          width={720}
+          height={1040}
+          aria-label={t(`${title} 게임 화면`)}
+        >
           {t("이 게임은 Canvas를 지원하는 브라우저에서 실행됩니다.")}
         </canvas>
         {t(
@@ -538,24 +555,30 @@ export function GamePlayer({ kind, title }: { kind: ArcadeGameId; title: string 
         )}
       </div>
       <div className={styles.controls} aria-label={t("게임 조작 버튼")}>
-        {t(
-          control(
-            "left",
-            kind === "bumper-room" ? "왼쪽 플리퍼" : "← 이동",
-            kind === "bumper-room",
-          ),
+        <GameControl
+          {...controlProps}
+          value="left"
+          label={t(kind === "bumper-room" ? "왼쪽 플리퍼" : "← 이동")}
+          hold={kind === "bumper-room"}
+        />
+        {kind === "block-stack" && (
+          <GameControl {...controlProps} value="rotate" label={t("회전 ↻")} />
         )}
-        {t(kind === "block-stack" && control("rotate", "회전 ↻"))}
-        {t(
-          control(
-            "right",
-            kind === "bumper-room" ? "오른쪽 플리퍼" : "이동 →",
-            kind === "bumper-room",
-          ),
+        <GameControl
+          {...controlProps}
+          value="right"
+          label={t(kind === "bumper-room" ? "오른쪽 플리퍼" : "이동 →")}
+          hold={kind === "bumper-room"}
+        />
+        {kind === "block-stack" && (
+          <GameControl {...controlProps} value="drop" label={t("바닥으로 ↓")} />
         )}
-        {t(kind === "block-stack" && control("drop", "바닥으로 ↓"))}
-        {t(kind === "block-stack" && control("hold", "블록 보관 · C"))}
-        {t(kind === "bumper-room" && control("launch", "공 발사 ↑"))}
+        {kind === "block-stack" && (
+          <GameControl {...controlProps} value="hold" label={t("블록 보관 · C")} />
+        )}
+        {kind === "bumper-room" && (
+          <GameControl {...controlProps} value="launch" label={t("공 발사 ↑")} />
+        )}
       </div>
       <div className={styles.session}>
         <button type="button" disabled={status !== "running"} onClick={pause}>

@@ -81,3 +81,15 @@ Scene: A later scene at a seedling table in the same sunlit glasshouse. Preserve
 
 서점 최종 보정 프롬프트: Precise edit to correct anatomy only in this bookshop illustration. The young visitor must have exactly TWO arms and TWO hands. Her RIGHT hand presses the wall intercom. Her LEFT hand rests naturally beside two closed books lying flat together on the counter. Remove both the floating held books and the extra hand currently holding the red book. The two books must be on the counter only, with two plain return slips and no readable writing. Keep the same visitor identity, olive raincoat, warm bookstore, evening rain, cinematic lighting, composition and illustration style. No other people. No extra limbs, no new text or labels.
 
+
+## 공통 화면 구현 기준
+
+- `styles/tokens.css`가 본문 폭·바깥 여백·글자 위계·동작 색상의 기준입니다. 공통 본문에는 `width: var(--page-inner)`와 `margin-inline: auto`를 씁니다. 컨테이너 안에 바깥 여백을 한 번 더 주지 않습니다. 본문은 최대 1120px, 양쪽 여백은 기본 40px, 760px 이하 18px입니다.
+- 학습 홈의 페이지 제목은 `--type-feature`와 명조, 섹션 제목은 `--type-section`, 카드 제목은 `--type-item`을 씁니다. 보조 설명에는 `--study-muted`를 씁니다. 시작·이어하기가 첫 화면의 주 동작입니다. 이야기 그림과 제목은 하나의 링크로 묶고 키보드 포커스는 카드 전체에 표시합니다.
+- 사이트 홈(`/`)과 학습 홈(`/english`)은 `LearningEntry`와 `EnglishHub`를 공유합니다. 학습 전용 메뉴는 후자에만 둡니다. 헤더·푸터·학습 메뉴 목적지는 `lib/navigation.ts`에서 관리합니다. 메뉴와 난이도 선택은 Esc, 외부 클릭, 포커스 복귀를 함께 확인합니다.
+- 쿠키 유무는 로딩 화면 힌트에 불과합니다. `useHubSession`에서 API로 확인한 진도만 노출합니다. 현재 진행 중인 활동의 난이도는 다음 학습의 기본 난이도와 구분합니다. 비로그인 선택은 현재 주소에 유지하며 계정에 저장하지 않습니다. 탭 복귀 신호 통합은 `lib/english/refresh-on-return.ts`가 담당합니다.
+- 홈 하단·학습 소개·허브는 각각 `app/home.module.css`, `app/english/about/about.module.css`, `components/english/hub.module.css`에서 관리합니다. 두 플레이어의 공용 조작과 피드백은 `player.module.css` 앞부분에 한 번만 정의하고, 이야기와 집중 연습 전용 규칙은 해당 구간에 둡니다. 번역 경로만 필요하면 `lib/i18n/localized-path`를 사용합니다.
+
+### 변경 후 확인
+
+PowerShell에서 `$env:SITE_BROWSER_SMOKE='1'; $env:PW_CHANNEL='msedge'; npm test`를 실행합니다. 빌드와 한영 경로·단위 시험에 이어 로컬 서버에서만 브라우저 검증이 실행됩니다. `scripts/smoke-learning-hub.mjs`는 320·360·390·768·1280px의 넘침과 첫 버튼 위치, 키보드 이동, 난이도 유지, 신규·이어서 학습·로그아웃을 가상 진도로 검사합니다. 실제 학습자 계정이나 운영 DB를 시험에 사용하지 않습니다. Firestore 에뮬레이터 전용 시험의 건너뜀은 통과 수에 넣지 않습니다.

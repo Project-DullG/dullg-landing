@@ -1,3 +1,4 @@
+import { EpisodeEvidence } from "@/components/episode-evidence";
 import { EpisodeRoomEntry } from "@/components/episode-room-entry";
 import { episodeOrigin } from "@/lib/episode-room";
 import roomStyles from "@/components/episode-room-entry.module.css";
@@ -77,9 +78,12 @@ export default function EpisodePage() {
             )}
           </div>
           {playable ? <EpisodeRoomEntry /> : (
-            <Link className="button button-dark ep-hero-cta" href="/academy#remake-guide-title">
-              {t("시놉시스·룰 설명 영상 보기")}
-            </Link>
+            <div className={roomStyles.resources}>
+              <Link className="button button-dark ep-hero-cta" href="/academy#remake-guide-title">
+                {t("시놉시스·룰 설명 영상 보기")}
+              </Link>
+              <a className={roomStyles.rules} href="#reasoning">{en ? "Try the exercise" : "한 줄 추리 해보기"}</a>
+            </div>
           )}
         </div>
         <div className="ep-hero-visual">
@@ -103,6 +107,7 @@ export default function EpisodePage() {
         </div>
       </section>
 
+      <EpisodeEvidence />
       <EpisodeDeadline />
       <GoingHomeScenes cluesOnly />
       {/* ── SETTING — large floor map ── */}

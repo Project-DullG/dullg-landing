@@ -126,3 +126,10 @@ html body .spread :global(.ep-hero-copy) h1 {font-size:clamp(40px,4.7vw,68px);fo
   .spread ~ :global(.ep-flow) :global(.ep-step) p{margin-bottom:12px;}
 }
 @media (prefers-reduced-motion:reduce){.play,.host,.rules{transition:none;}}
+
+.resources { display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; margin-top:4px; }
+.resources .rules, .resources .workspace { display:inline-flex; align-items:center; min-height:44px; font-size:15px; line-height:1.5; font-weight:500; color:var(--ink); margin:0; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#859299; }
+.resources .workspace { flex-basis:100%; color:var(--sub); }
+.resources a:hover { color:var(--rust); text-decoration-color:currentColor; }
+.resources a:focus-visible { outline:2px solid #215c7b; outline-offset:4px; }
+@media(max-width:460px){.resources{column-gap:16px}.resources .rules,.resources .workspace{font-size:14px;}}

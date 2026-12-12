@@ -20,7 +20,13 @@ export async function EpisodeRoomEntry() {
         </form>}
       </div>
       <div className={styles.help}>{en ? "Use the 8-character room code and a nickname, not your real name." : "방 번호 8자리와 별명만 있으면 돼요."}</div>
-      <Link className={styles.rules} href="/academy#remake-guide-title">{en ? "Watch the rules" : "게임 설명 영상 보기"}</Link>
+      <div className={styles.resources}>
+        <Link className={styles.rules} href="/academy#remake-guide-title" prefetch={false}>{en ? "Watch the rules" : "게임 설명 영상 보기"}</Link>
+        <a className={styles.rules} href="#reasoning">{en ? "Try the exercise" : "한 줄 추리 해보기"}</a>
+        {canOpen && <a className={styles.workspace} href={en ? "/en/episode/review" : "/episode/review"} referrerPolicy="no-referrer">
+          {en ? "Host only · Evidence map (Korean)" : "진행자 전용 · 진실지도와 수업 대조"}
+        </a>}
+      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useText } from "@/lib/i18n/use-text";
+import { useLocale } from "next-intl";
 import { localizeMetadata } from "@/lib/i18n/server";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
@@ -56,6 +57,7 @@ const tools = [
 ];
 export default function AcademyPage() {
   const t = useText();
+  const en = useLocale() === "en";
   return (
     <PageFrame>
       <section className={`shell ${styles.hero}`} aria-labelledby="academy-title">
@@ -131,6 +133,16 @@ export default function AcademyPage() {
       <AcademyReasons />
       <DebateScene />
       <StudentArtifacts />
+      <aside className={`shell ${styles.reasoning}`}>
+        <div>
+          <h2>{en ? "What made you change your mind?" : "어떤 단서가 판단을 바꿨나요?"}</h2>
+          <p>{en ? "Did the keys go missing at 7:10? Read one more line and compare your choices." : "7시 10분, 열쇠가 사라진 걸까요? 기록 한 줄을 더 읽고 처음 판단과 비교해 보세요."}</p>
+        </div>
+        <Link href="/episode#reasoning" prefetch={false}>
+          {en ? "Try the exercise" : "한 줄 추리 해보기"}
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </aside>
       <ClassroomRecord />
       <RemakeGuide />
       <section className={`shell ${styles.details}`} aria-labelledby="academy-details-title">

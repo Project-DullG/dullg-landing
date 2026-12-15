@@ -15,6 +15,7 @@ import styles from "./home.module.css";
 export async function generateMetadata() {
   return localizeMetadata(
     pageMetadata("/", {
+      title: "트위즈덤 | 단서로 토론하는 수업과 추리 게임",
       absoluteTitle: "트위즈덤 | 게임과 이야기로 배우는 곳",
       ogImage: "/assets/og/twisdom-site.png",
     }),
@@ -51,7 +52,7 @@ export default async function Home({ searchParams }: LearningEntryProps) {
               </ul>
             </div>
             <div className={styles.academyActions}>
-              <Link className="button button-dark" href="/academy/pilot">
+              <Link className="button button-dark" href="/academy/pilot#request">
                 무료 검토팩 요청
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>

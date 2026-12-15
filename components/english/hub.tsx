@@ -125,9 +125,21 @@ export function EnglishHub({
       <div className={styles.shell}>
         {!home && <StudyNavigation level={level} />}
         <header className={styles.welcome}>
-          <p className={styles.eyebrow}>트위즈덤 영어</p>
+          <p className={styles.eyebrow}>{home ? "트위즈덤" : "트위즈덤 영어"}</p>
           <div className={styles.headline}>
-            <h1 id="english-title">이야기 속 단서를 풀며 배우는 영어</h1>
+            <h1 id="english-title">
+              {home ? "단서를 두고 토론하는 수업과 함께 푸는 추리 게임" : "이야기 속 단서를 풀며 배우는 영어"}
+            </h1>
+            {home && (
+              <>
+                <nav className="section-jumps" aria-label="트위즈덤 둘러보기">
+                  <Link href="/academy">수업 살펴보기</Link>
+                  <Link href="/works">추리 게임 보기</Link>
+                  <Link href="/contact">교육 협업 문의</Link>
+                </nav>
+                <h2 className={styles.studyTitle}>이야기 속 단서를 풀며 배우는 영어</h2>
+              </>
+            )}
             <p>인물의 말을 듣고 읽은 뒤, 배운 표현으로 내 문장을 씁니다.</p>
           </div>
           <details className={styles.levelSettings} ref={levelSettings}>
@@ -176,10 +188,10 @@ export function EnglishHub({
               <div className={styles.meta}>
                 <span>
                   <Clock size={15} aria-hidden="true" />
-                  예상 {plan.content.minutes}분
+                  {locale === "en" ? `About ${plan.content.minutes} min` : `예상 ${plan.content.minutes}분`}
                 </span>
                 <span>{englishLevels.find((item) => item.id === plan.level)?.label}</span>
-                <span>{plan.total}개 활동</span>
+                <span>{locale === "en" ? `${plan.total} ${plan.total === 1 ? "activity" : "activities"}` : `${plan.total}개 활동`}</span>
               </div>
               {plan.reason === "continue" && (
                 <div className={styles.resumeProgress}>
@@ -396,7 +408,9 @@ export function EnglishHub({
                   </div>
                   <div className={styles.cardBody}>
                     <p className={styles.storyMeta}>
-                      {episode.chapterCount}장 · 예상 {episode.minutes}분
+                      {locale === "en"
+                        ? `${episode.chapterCount} ${episode.chapterCount === 1 ? "chapter" : "chapters"} · about ${episode.minutes} min`
+                        : `${episode.chapterCount}장 · 예상 ${episode.minutes}분`}
                     </p>
                     <h3>
                       <Link href={preview} aria-label={episode.title + " 상세 보기"}>

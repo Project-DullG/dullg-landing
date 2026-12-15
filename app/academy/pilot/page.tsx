@@ -50,6 +50,7 @@ export default function PilotPage() {
           )}
           lead="현재 영어학원용 수업 시제품의 파일럿을 준비하고 있습니다. 무료 검토팩을 먼저 살펴본 뒤 학년·인원·운영 시기와 조건을 확인합니다."
         />
+        <div className="section-jumps"><a href="#request">{t("신청서로 이동")}</a></div>
       </section>
 
       <section className="pilot-checks shell">

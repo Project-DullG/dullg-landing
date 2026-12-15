@@ -12,7 +12,7 @@ export async function EpisodeRoomEntry() {
     <div className={styles.join}>
       <div className={styles.buttons}>
         <a href={origin + "/play"} className={styles.play} referrerPolicy="no-referrer">
-          {en ? "Join a practice room (Korean)" : "온라인 연습방 참여하기"}
+          {en ? "Join with a room code (Korean)" : "방 번호로 참여하기"}
           <span aria-hidden="true" className={styles.arrow}>→</span>
         </a>
         {canOpen && <form method="post" action="/api/episode-room">

@@ -57,7 +57,7 @@ test("the nearest visible section wins on child routes in both languages", () =>
     ["/materials/lesson", "/academy", "/materials"],
     ["/activity/record", "/studio", "/activity"],
     ["/works/story", "/studio", "/works"],
-    ["/mini-projects/play", "/studio"],
+    ["/mini-projects/play", "/studio", "/mini-projects"],
     ["/games/last-screening", "/studio"],
     ["/worksheets", undefined],
     ["/englishish", undefined],

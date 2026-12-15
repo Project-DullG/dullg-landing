@@ -27,8 +27,12 @@ export const studyLogin = {
   href: login.href + "?next=" + encodeURIComponent(english.href),
   label: "영어 학습 로그인 →",
 };
+export const secondaryNavigation: Record<string, NavigationItem[]> = {
+  [studio.href]: [works, projects, activity],
+  [academy.href]: [materials, contact],
+};
 export const mobileNavigation = [
-  ...desktopNavigation,
+  home, english, community, studio, projects, academy, about, journal,
   studyLogin,
   works,
   { ...activity, label: "활동 기록" },

@@ -10,7 +10,7 @@ export function GameFeature({ id, play = false }: { id: FeaturedGameId; play?: b
   const href = play ? game.play.href : game.href;
   const label = t(play ? game.play.label : "게임 살펴보기");
   return (
-    <article className={styles.card}>
+    <article id={id} className={styles.card}>
       <Image
         className={styles.art}
         {...game.image}
@@ -19,7 +19,7 @@ export function GameFeature({ id, play = false }: { id: FeaturedGameId; play?: b
       />
       <div className={styles.body}>
         <span className={styles.tag}>{t(game.tag)}</span>
-        <h2>{t(game.title)}</h2>
+        {play ? <h1>{t(game.title)}</h1> : <h2>{t(game.title)}</h2>}
         {game.paragraphs.map((lines, index) => (
           <p key={index}>
             {lines.map((line, lineIndex) => (
@@ -30,6 +30,7 @@ export function GameFeature({ id, play = false }: { id: FeaturedGameId; play?: b
             ))}
           </p>
         ))}
+        {play && id === "last-screening" && <p>{t("한국어 · 범죄와 사망 묘사 · PC 권장")}</p>}
         {play && game.play.kind === "document" ? (
           <a className={styles.link} href={href}>
             {label} →

@@ -82,7 +82,7 @@ export default function EpisodePage() {
               <Link className="button button-dark ep-hero-cta" href="/academy#remake-guide-title">
                 {t("시놉시스·룰 설명 영상 보기")}
               </Link>
-              <a className={roomStyles.rules} href="#reasoning">{en ? "Try the exercise" : "한 줄 추리 해보기"}</a>
+              <a className={roomStyles.rules} href="#reasoning">{en ? "Solve a mystery solo without a room code" : "방 번호 없이 혼자 추리하기"}</a>
             </div>
           )}
         </div>

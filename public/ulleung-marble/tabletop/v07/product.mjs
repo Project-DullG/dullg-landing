@@ -2,7 +2,7 @@ import {mountJourneyWhenNear} from '/game-delivery/near-journey.mjs';
 import {Game} from './engine.mjs';
 import {TRAVELER_COVERS} from './traveler-cover.mjs';
 import {characterCourse} from './character-courses.mjs';
-import {mountJourneyDemo,mountFoodCompetition} from './product-demo.mjs?v=20260929h';
+import {mountJourneyDemo,mountFoodCompetition} from './product-demo.mjs?v=e5470bb66d22';
 
 // The example runs the real rules in memory; it never accesses the saved game.
 export function makeChoiceExample(data){
@@ -26,7 +26,7 @@ async function init(){
  }
  data.characters.forEach(c=>{
   const button=document.createElement('button');button.dataset.traveler=c.id;
-  button.innerHTML=`<img src="/ulleung-marble/assets/v07/portraits/traveler-${c.id}.jpg" alt="" loading="lazy"><span><b>${escapeHTML(c.name)}</b><small>${styles[c.id]}</small></span>`;
+  button.innerHTML=`<img src="/ulleung-marble/assets/v07/preview/traveler-${c.id}.webp" alt="" loading="lazy"><span><b>${escapeHTML(c.name)}</b><small>${styles[c.id]}</small></span>`;
   button.setAttribute('aria-pressed',String(c.id===0));button.addEventListener('click',()=>showTraveler(c));tabs.append(button);
  });showTraveler(data.characters[0]);
 }

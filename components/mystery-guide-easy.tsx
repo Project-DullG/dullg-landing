@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import Image from "next/image";
 import Link from "@/components/i18n/link";
 import { ArrowRight, Clock, MaskHappy, UsersThree } from "@phosphor-icons/react/dist/ssr";
@@ -36,13 +37,17 @@ const worries = [
  */
 export function MysteryGuideEasy({ children }: { children?: React.ReactNode }) {
   const t = useText();
+  const en = useLocale() === "en";
   return (
     <section className={styles.guide} id="first-time" aria-labelledby="mystery-guide-title">
       <div className={styles.shell}>
         <p className={styles.kicker}>{t("머더미스터리가 처음이신가요")}</p>
         <h2 id="mystery-guide-title">
-          {t("한마디로,")} <span className="pencil-mark">{t("집에서 하는 작은 연극")}</span>
-          {t("입니다")}
+          {t("한마디로,")} {en ? (
+            <>a <span className="pencil-mark">small play</span> you put on at home</>
+          ) : (
+            <><span className="pencil-mark">집에서 하는 작은 연극</span>입니다</>
+          )}
         </h2>
         <div className={styles.plain}>
           <p>{t("이 연극 상자를 열면 사람 수만큼 대본이 들어 있습니다.")}</p>

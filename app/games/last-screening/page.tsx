@@ -1,3 +1,4 @@
+import Link from "@/components/i18n/link";
 import { useLocale } from "next-intl";
 import { PageFrame } from "@/components/site";
 import { GameFeature } from "@/components/game-feature";
@@ -12,7 +13,7 @@ export default function LastScreeningPage() {
   const en = useLocale() === "en";
   return <PageFrame>
     <div className="shell">
-      <h1 style={{ fontSize: 28, paddingTop: 32 }}>{en ? "Echo Detective" : "잔향 탐정"}</h1>
+      <div className="section-jumps"><Link href="/mini-projects">{en ? "Back to web games" : "웹게임 목록으로"}</Link></div>
       <GameFeature id="last-screening" play />
     </div>
     <section className={styles.details}>

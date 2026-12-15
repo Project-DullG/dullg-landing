@@ -32,8 +32,7 @@ export default function CurriculumPage() {
           curriculum.map((item, index) => (
             <article key={item.session} className="detail-row">
               <div className="detail-index">
-                {t(item.session)}
-                <span>0{t(index + 1)} / 04</span>
+                <span>{t(`${index + 1}차시 / 총 4차시`)}</span>
               </div>
               <div>
                 <h2>{t(item.title)}</h2>

@@ -42,7 +42,7 @@ export default function ContactPage() {
               {t("@twisdom_official 바로가기 ↗")}
             </a>
           </div>
-          <Link className="text-link" href="/academy/pilot">
+          <Link className="text-link" href="/academy/pilot#request">
             {t("영어 수업팩 검토 요청")}
             <ArrowRight size={17} weight="bold" aria-hidden="true" />
           </Link>

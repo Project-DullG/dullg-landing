@@ -20,6 +20,7 @@
   padding: clamp(24px, 4vw, 56px);
   align-self: center;
 }
+.body h1,
 .body h2 {
   font-size: clamp(28px, 4vw, 48px);
   margin: 12px 0 20px;

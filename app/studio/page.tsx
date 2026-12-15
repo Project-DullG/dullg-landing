@@ -173,7 +173,7 @@ export default function Studio() {
                   {t("프로젝트 문의")}
                   <ArrowRight size={17} weight="bold" aria-hidden="true" />
                 </Link>
-                <Link href="/academy/pilot">
+                <Link href="/academy/pilot#request">
                   {t("수업팩 검토 요청")}
                   <ArrowRight size={17} weight="bold" aria-hidden="true" />
                 </Link>

@@ -101,6 +101,11 @@ export default function SitemapPage() {
         </div>
       </section>
 
+      <nav className="section-jumps shell" aria-label={t("전체 페이지")}>
+        {pageGroups.map((group) => (
+          <a key={group.number} href={`#group-${group.number}`}>{t(group.title)}</a>
+        ))}
+      </nav>
       <section className="sitemap-quick shell" aria-label={t("추천 탐색 순서")}>
         <strong>{t("처음 방문하셨다면")}</strong>
         <ol>
@@ -133,7 +138,7 @@ export default function SitemapPage() {
             pageGroups.map((group) => {
               const Icon = group.icon;
               return (
-                <article className="sitemap-group" key={group.number}>
+                <article id={`group-${group.number}`} className="sitemap-group" key={group.number}>
                   <header>
                     <span>{t(group.number)}</span>
                     <Icon size={25} weight="duotone" aria-hidden="true" />
@@ -144,15 +149,18 @@ export default function SitemapPage() {
                   </header>
                   <div className="sitemap-link-list">
                     {t(
-                      group.links.map((link) => (
-                        <Link href={link.href} key={link.href}>
+                      group.links.map((link) => {
+                        const Destination = link.href === "/games/ulleung-marble" ? "a" : Link;
+                        return (
+                        <Destination href={link.href} key={link.href}>
                           <span>
                             <strong>{t(link.title)}</strong>
                             <small>{t(link.body)}</small>
                           </span>
                           <ArrowRight size={19} weight="bold" aria-hidden="true" />
-                        </Link>
-                      )),
+                        </Destination>
+                        );
+                      }),
                     )}
                   </div>
                 </article>
@@ -169,7 +177,7 @@ export default function SitemapPage() {
             <h2>{t("자료를 먼저 보고 판단하세요.")}</h2>
             <p>{t("검토용 샘플을 확인한 뒤, 기관에 맞을 때만 파일럿을 논의하시면 됩니다.")}</p>
           </div>
-          <Link className="button button-light" href="/academy/pilot">
+          <Link className="button button-light" href="/academy/pilot#request">
             {t("검토팩 요청")}
             <ArrowRight size={18} weight="bold" aria-hidden="true" />
           </Link>

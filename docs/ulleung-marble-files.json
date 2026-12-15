@@ -2585,6 +2585,11 @@
     "sha256": "76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31"
   },
   {
+    "path": "assets/v07/fonts/NanumMyeongjoBold-product.woff2",
+    "bytes": 171648,
+    "sha256": "f701b072fdb7a92aad5f09943ddd4b00386db50f11757ef7362c9b5bd525c82d"
+  },
+  {
     "path": "assets/v07/fonts/NanumMyeongjoBold.ttf",
     "bytes": 4183592,
     "sha256": "cb47c5d029dd5ee5b8f6fe142c468d670edbe4e9caaad33b91e6ac399e99194a"
@@ -2603,6 +2608,11 @@
     "path": "assets/v07/fonts/OFL-Pretendard.txt",
     "bytes": 4816,
     "sha256": "82e9c8a4b203261f10ddba1296422d64914ff3d4b7bd8a12896d03f0f088d70a"
+  },
+  {
+    "path": "assets/v07/fonts/PretendardVariable-product.woff2",
+    "bytes": 187404,
+    "sha256": "7fe435d72a6ce6b3c889f81e9d22cedfa4a229f9c3b0c8fce06553e6d2ea8362"
   },
   {
     "path": "assets/v07/fonts/PretendardVariable.woff2",
@@ -2975,6 +2985,91 @@
     "sha256": "99f8911360593a8e2a09046ae8e7e27899420112c11de456f5c622c3541882d4"
   },
   {
+    "path": "assets/v07/preview/board-map.webp",
+    "bytes": 199528,
+    "sha256": "ac5b029ad5d3ede78c8c96b5f4dc21bbf45b2c42dd00b3fc4b4ebd756ae57578"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-0.webp",
+    "bytes": 15788,
+    "sha256": "6f686807a6af62551adcaa699f366a62760509697336af84f9de82e73c6c0fff"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-1.webp",
+    "bytes": 14372,
+    "sha256": "b97df080bbbe0c8a8d9fecac380415010038157ca255f25fd8134b202937d12c"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-2.webp",
+    "bytes": 14968,
+    "sha256": "f571fad3883e886ef6f540073d0de18a0340517b6f8e2bbc635986420dd076ff"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-3.webp",
+    "bytes": 16196,
+    "sha256": "9f85796eb153fa9b83728357e440f4bd85e11b9e6d253ba79f5d521d8b675671"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-4.webp",
+    "bytes": 14240,
+    "sha256": "981021182267868dabcb21a8c70631e19bc8399b96a4f16f4c9ec62c14af512d"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-5.webp",
+    "bytes": 14624,
+    "sha256": "9fdda9130e2fcfeb2b9af64c82c6ae71de19c02004db38179d7c7b164969a214"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-6.webp",
+    "bytes": 16856,
+    "sha256": "5eb5a7f0a3f008a098f4eb56f6e59f52be6fea266d5ea081ff7313ee1b1ad44d"
+  },
+  {
+    "path": "assets/v07/preview/book-cover-7.webp",
+    "bytes": 15678,
+    "sha256": "bb01276a0d933f2edbdc62a69fd392dbf206b73fc1b4a935de47af97d4bc75d8"
+  },
+  {
+    "path": "assets/v07/preview/traveler-0.webp",
+    "bytes": 10634,
+    "sha256": "023e2fb04da418a3fcbdfb0179362cac6d4e764fec9d9000571b6740b5bc164f"
+  },
+  {
+    "path": "assets/v07/preview/traveler-1.webp",
+    "bytes": 8792,
+    "sha256": "b206ddaf68a447bb7d0f4665840d033b5c066a14c0dd9a02a2a54ba159aa0d14"
+  },
+  {
+    "path": "assets/v07/preview/traveler-2.webp",
+    "bytes": 9462,
+    "sha256": "6fc8d123c7d4f46fc60b6266235c0d5988a121b2ebff0d2cece6eee3f96de345"
+  },
+  {
+    "path": "assets/v07/preview/traveler-3.webp",
+    "bytes": 9568,
+    "sha256": "365bfd9d77c93b41d36c751771321eac0f3799aab43f4807774972d86fa080b8"
+  },
+  {
+    "path": "assets/v07/preview/traveler-4.webp",
+    "bytes": 8892,
+    "sha256": "de317042667277ae887cce99a6c2198cf44c814ae72505334b5ec2f774d665a6"
+  },
+  {
+    "path": "assets/v07/preview/traveler-5.webp",
+    "bytes": 8820,
+    "sha256": "ce2c3eb9ea62265bb68eefc547a6a48135fdf4e47a96e1fa506180079c871eec"
+  },
+  {
+    "path": "assets/v07/preview/traveler-6.webp",
+    "bytes": 12128,
+    "sha256": "192aab2940acd70c8872b8c8d8bc6e04c14512b451c9dfc9c4ee3090c72f0118"
+  },
+  {
+    "path": "assets/v07/preview/traveler-7.webp",
+    "bytes": 9224,
+    "sha256": "3b08f678be575c4dab3a5eba1163de9fce778b8202e24c2c1779b7166248f9d2"
+  },
+  {
     "path": "assets/v07/product-accessories.webp",
     "bytes": 8680,
     "sha256": "60a73ef3016735466c1d5ea1c724b80a17f7fbc64ec5394293dbad5d082ff1b8"
@@ -3041,8 +3136,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 27014,
-    "sha256": "0cf6d962f2ba36cfaeb972bd47698d8e4808bfc16b2fbd5c55aec0de19ae580b"
+    "bytes": 27106,
+    "sha256": "e87c4c80773d2fc2b85425f3881b44b198f226d7b8e4dc703ffed3c2db375042"
   },
   {
     "path": "race/assets/NanumMyeongjoBold.ttf",
@@ -3526,8 +3621,8 @@
   },
   {
     "path": "tabletop/v07/product-demo.mjs",
-    "bytes": 9844,
-    "sha256": "e1f3cd4ff58f7f6607dc29eca3dca6b21698af324f80c4b90d7c887602a175f9"
+    "bytes": 9890,
+    "sha256": "e5470bb66d22bc79d6a220aea577cf2f9cc98ae3cee8f0028ed4f364cb0e7ac7"
   },
   {
     "path": "tabletop/v07/product-editorial.css",
@@ -3566,13 +3661,13 @@
   },
   {
     "path": "tabletop/v07/product.css",
-    "bytes": 21979,
-    "sha256": "8fb36ed2d2cbdff35ed7199c3b1ef4088712931cd501656c45ba2a7e72eb44cf"
+    "bytes": 22281,
+    "sha256": "4152561fb8d9ff29f33b5ec53ced5e0a98b477997058548d4c97b61ec64ff8b3"
   },
   {
     "path": "tabletop/v07/product.mjs",
-    "bytes": 6163,
-    "sha256": "a2535cfe582093499c0fa8beecf872bdb1202cf8c8d84900d19de69179b10ad2"
+    "bytes": 6165,
+    "sha256": "f5d58fedd0361d154043170b7efc7b46045d59d8a03d0ff50902c77368b6fac7"
   },
   {
     "path": "tabletop/v07/specs.mjs",

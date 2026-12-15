@@ -1,3 +1,4 @@
+import { SampleZoom } from "@/components/sample-zoom";
 import { useText } from "@/lib/i18n/use-text";
 import { SourceLanguageNote } from "@/components/i18n/source-language-note";
 import { localizeMetadata } from "@/lib/i18n/server";
@@ -103,46 +104,55 @@ export default function SamplePage() {
             )}
             lead="최신 인쇄 PDF에서 추출한 실제 페이지입니다. 인물 시트는 각 8쪽, 룰북은 표지 포함 8쪽입니다."
           />
+          <p>{t("첫 라운드에는 선 플레이어가 카드 한 장을 공개하고 두 명을 지목합니다. 두 사람도 한 장씩 공개한 뒤 모두 5분간 토론합니다. 다음 라운드에는 지목받아 공개한 카드 한 장당 한 번씩 지목할 수 있습니다.")}</p>
         </div>
         <div className="gallery-images">
           <figure>
-            <Image
-              src="/assets/academy-remake/intro.webp"
-              alt={t(`${episodeTitle} 규칙서의 사건 도입 페이지`)}
-              width={944}
-              height={1330}
-              sizes="(max-width: 760px) 100vw, 25vw"
-            />
+            <SampleZoom src="/assets/academy-remake/intro.webp" label={t("규칙서 \u00B7 사건 도입")}>
+              <Image
+                src="/assets/academy-remake/intro.webp"
+                alt={t(`${episodeTitle} 규칙서의 사건 도입 페이지`)}
+                width={944}
+                height={1330}
+                sizes="(max-width: 760px) 100vw, 25vw"
+              />
+            </SampleZoom>
             <figcaption>{t("규칙서 \u00B7 사건 도입")}</figcaption>
           </figure>
           <figure>
-            <Image
-              src="/assets/academy-remake/jiwon-cover.webp"
-              alt={t("윤지원 인물 시트 표지")}
-              width={944}
-              height={1330}
-              sizes="(max-width: 760px) 100vw, 25vw"
-            />
+            <SampleZoom src="/assets/academy-remake/jiwon-cover.webp" label={t("인물 시트 · 표지")}>
+              <Image
+                src="/assets/academy-remake/jiwon-cover.webp"
+                alt={t("윤지원 인물 시트 표지")}
+                width={944}
+                height={1330}
+                sizes="(max-width: 760px) 100vw, 25vw"
+              />
+            </SampleZoom>
             <figcaption>{t("인물 시트 · 표지")}</figcaption>
           </figure>
           <figure>
-            <Image
-              src="/assets/academy-remake/rules.webp"
-              alt={t("첫 라운드와 다음 라운드의 지목 규칙")}
-              width={944}
-              height={1330}
-              sizes="(max-width: 760px) 100vw, 25vw"
-            />
+            <SampleZoom src="/assets/academy-remake/rules.webp" label={t("규칙서 \u00B7 진행 흐름")}>
+              <Image
+                src="/assets/academy-remake/rules.webp"
+                alt={t("첫 라운드와 다음 라운드의 지목 규칙")}
+                width={944}
+                height={1330}
+                sizes="(max-width: 760px) 100vw, 25vw"
+              />
+            </SampleZoom>
             <figcaption>{t("규칙서 \u00B7 진행 흐름")}</figcaption>
           </figure>
           <figure>
-            <Image
-              src="/assets/academy-remake/map-page.webp"
-              alt={t("학원 3층 평면도와 범례")}
-              width={944}
-              height={1330}
-              sizes="(max-width: 760px) 100vw, 25vw"
-            />
+            <SampleZoom src="/assets/academy-remake/map-page.webp" label={t("규칙서 \u00B7 3층 평면도")}>
+              <Image
+                src="/assets/academy-remake/map-page.webp"
+                alt={t("학원 3층 평면도와 범례")}
+                width={944}
+                height={1330}
+                sizes="(max-width: 760px) 100vw, 25vw"
+              />
+            </SampleZoom>
             <figcaption>{t("규칙서 \u00B7 3층 평면도")}</figcaption>
           </figure>
         </div>

@@ -1007,3 +1007,20 @@
     scroll-snap-type: none;
   }
 }
+.studyTitle {
+  margin: 16px 0 4px;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+.hub[data-home="true"] .headline h1 {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+@media (max-width: 760px) {
+  .hub[data-home="true"] .headline h1 {
+    font-size: 28px;
+    line-height: 1.28;
+  }
+  .studyTitle { font-size: 16px; margin-top: 8px; }
+}

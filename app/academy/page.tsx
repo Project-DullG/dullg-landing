@@ -80,12 +80,17 @@ export default function AcademyPage() {
             )}
           </p>
           <div className={styles.actions}>
-            <Link className="button button-dark" href="/academy/pilot">
+            <Link className="button button-dark" href="/academy/pilot#request">
               {t("무료 검토팩 요청")}
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link href="/academy/sample">{t("자료 미리보기 →")}</Link>
           </div>
+          <nav className="section-jumps" aria-label={t("수업 살펴보기")}>
+            <Link href="/academy/curriculum">{t("4차시 흐름")}</Link>
+            <a href="#debate">{t("토론 예시")}</a>
+            <Link href="/episode#reasoning" prefetch={false}>{t("한 줄 추리")}</Link>
+          </nav>
           <p className={styles.packNote}>
             {t(
               "무료 검토팩: 1p 소개서 · 4차시 커리큘럼 · 학생용 단서 카드 · 교사용 진행안 샘플 · 운영 체크리스트. 구매나 파일럿 참여 의무는 없습니다.",
@@ -111,7 +116,7 @@ export default function AcademyPage() {
         <div className={styles.packHead}>
           <p className={styles.label}>{t("수업팩 구성")}</p>
           <h2 id="academy-pack-title">{t("한 사건으로 네 번의 수업을 운영하는 데 필요한 것")}</h2>
-          <Link className="button button-dark" href="/academy/pilot">
+          <Link className="button button-dark" href="/academy/pilot#request">
             {t("무료 검토팩 요청")}
             <ArrowRight size={17} aria-hidden="true" />
           </Link>

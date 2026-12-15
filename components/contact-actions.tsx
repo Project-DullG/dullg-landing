@@ -21,7 +21,7 @@ const drafts = [
 /** Opens a mail draft with the fields the studio needs, or copies the address. */
 export function ContactActions() {
   const t = useText();
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const mailto = (subject: string, lines: readonly string[]) =>
     `mailto:${BRAND.email}?subject=${encodeURIComponent(t(subject))}&body=${encodeURIComponent(
       lines.map((line) => t(line)).join("\n") + "\n",
@@ -29,10 +29,9 @@ export function ContactActions() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(BRAND.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setStatus("copied");
     } catch {
-      setCopied(false);
+      setStatus("failed");
     }
   };
   return (
@@ -47,10 +46,14 @@ export function ContactActions() {
           {t(draft.label)}
         </a>
       ))}
-      <button type="button" className="contact-copy" onClick={copy} aria-live="polite">
-        {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-        {t(copied ? "주소를 복사했어요" : "이메일 주소 복사")}
+      <button type="button" className="contact-copy" onClick={copy}>
+        {status === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+        {t("이메일 주소 복사")}
       </button>
+      <span role="status">
+        {status === "copied" && t("주소를 복사했어요")}
+        {status === "failed" && t("복사하지 못했습니다. 위 이메일 주소를 선택해 복사해 주세요.")}
+      </span>
     </div>
   );
 }

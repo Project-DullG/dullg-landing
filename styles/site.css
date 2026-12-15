@@ -445,3 +445,45 @@ html[lang="en"] .nav-links {
 .button-outline:hover {
   background: #f1f4f2;
 }
+.section-jumps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.section-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .section-jumps { column-gap: 14px; }
+}
+.nav-group { display: flex; position: relative; }
+.nav-group button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  width: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.nav-group button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  min-width: 168px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+.nav-submenu a { display: flex; min-height: 44px; padding: 0 8px; }
+.nav-submenu a:hover, .nav-submenu a:focus-visible { background: #f7f5ef; }

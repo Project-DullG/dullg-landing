@@ -233,7 +233,7 @@ const shortcuts = [
       { label: "영어 미스터리 수업팩", href: "/academy" },
       { label: "수업 자료 미리보기", href: "/academy/sample" },
       { label: "4차시 수업 흐름", href: "/academy/curriculum" },
-      { label: "무료 검토팩 요청", href: "/academy/pilot" },
+      { label: "무료 검토팩 요청", href: "/academy/pilot#request" },
     ],
   },
   {

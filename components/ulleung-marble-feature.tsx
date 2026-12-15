@@ -5,7 +5,7 @@ import styles from "./ulleung-marble-feature.module.css";
 export function UlleungMarbleFeature() {
   const en = useLocale() === "en";
   return (
-    <article className={styles.card}>
+    <article id="ulleung-marble" className={styles.card}>
       <a className={styles.picture} href="/games/ulleung-marble" tabIndex={-1} aria-hidden="true">
         <Image src="/ulleung-marble/assets/v07/promo/table-spread.webp" width={1600} height={900} alt="" sizes="(max-width: 760px) 100vw, 55vw" />
       </a>

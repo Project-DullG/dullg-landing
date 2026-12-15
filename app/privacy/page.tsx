@@ -186,19 +186,24 @@ export default function PrivacyPage() {
           <span>{t("2026년 12월 12일")}</span>
           <strong>{t("문의")}</strong>
           <a href={emailHref}>{t(BRAND.email)}</a>
+          <nav className="section-jumps" aria-label={t("개인정보 처리 안내")}>
+            <a href="#privacy-1">{t("수집 항목")}</a>
+            <a href="#privacy-3">{t("보유 기간")}</a>
+            <a href="#privacy-10">{t("문의")}</a>
+          </nav>
         </div>
 
         <div className="privacy-sections">
           {t(
-            getSections(t).map((section) => (
-              <article key={section.title}>
+            getSections(t).map((section, index) => (
+              <article id={`privacy-${index + 1}`} key={section.title}>
                 <h2>{t(section.title)}</h2>
                 {t(section.body)}
               </article>
             )),
           )}
 
-          <article>
+          <article id="privacy-10">
             <h2>{t("10. 문의 및 요청")}</h2>
             <p>
               {t("개인정보 관련 요청은")}
@@ -209,7 +214,7 @@ export default function PrivacyPage() {
         </div>
 
         <div className="privacy-actions">
-          <Link className="button button-dark" href="/academy/pilot">
+          <Link className="button button-dark" href="/academy/pilot#request">
             {t("검토팩 요청으로 돌아가기")}
           </Link>
           <Link href="/contact">{t("일반 문의 보기")}</Link>

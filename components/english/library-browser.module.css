@@ -121,6 +121,8 @@
   overflow-wrap: anywhere;
 }
 .note a {
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
   color: var(--accent-hover);
   text-underline-offset: 3px;
 }

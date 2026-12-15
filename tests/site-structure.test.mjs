@@ -41,7 +41,8 @@ test("academy explains pilot status before its materials and keeps working tools
 
 test("footer groups destinations without duplicate links and desktop nav omits redundant home", async () => {
   const page = await html("index");
-  const nav = page.match(/<div class="nav-links">([\s\S]*?)<\/div>/)?.[1];
+  // Submenus contain nested divs. Stop at the next sibling, not the first closing div.
+  const nav = page.match(/<div class="nav-links">([\s\S]*?)<\/div>\s*<div class="nav-actions">/)?.[1];
   assert.ok(nav);
   assert.doesNotMatch(nav, /href="\/"/);
   assert.match(nav, /브랜드 소개/);

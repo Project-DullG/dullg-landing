@@ -30,7 +30,8 @@ export default function AiOfficeMaterial() {
       <p>{en ? "One supplier sent a document without a date. Another sent nothing. The two need different messages. Read six fictional documents and decide whom to ask, and what." : "날짜를 빼고 보낸 곳과 서류를 보내지 않은 곳. 두 업체에 보낼 안내는 달라야 합니다. 가상 서류 6건을 읽고, 누구에게 무엇을 물어볼지 정해 보세요."}</p>
       <p>{en ? "On Twisdom’s practice platform, you can try logging supplier documents, checking for missing items and preparing to hand the work over to a colleague." : "트위즈덤 실무 플랫폼에서는 협력사 서류를 대장에 옮기고, 빠진 내용을 확인하고, 동료에게 일을 넘기는 과정을 연습합니다."}</p>
       <p><strong>{en ? "About 15 minutes · Chrome or Edge on a computer recommended · Nothing is sent" : "약 15분 · PC용 Chrome 또는 Edge 권장 · 실제 발송 없음"}</strong></p>
-      <div className={styles.downloads}>
+      <p>{en ? "Six fictional PDFs are processed using fixed rules. The basic practice does not call AI or send anything." : "가상 PDF 6건을 정해진 규칙으로 처리합니다. 기본 실습은 AI를 호출하지 않으며 실제 발송도 없습니다."}</p>
+      <div className={styles.practiceLinks}>
         <a href={practiceHref}>{en ? "Start with six documents (in Korean) →" : "서류 6건으로 실습 시작하기 →"}</a>
         <a href="#classes">{en ? "Class schedule and group inquiries" : "수업 일정과 단체 문의"}</a>
       </div>

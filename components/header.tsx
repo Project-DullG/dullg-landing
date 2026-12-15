@@ -1,7 +1,7 @@
 "use client";
 import { useText } from "@/lib/i18n/use-text";
 import { BrandLogo } from "@/components/brand-mark";
-import { ArrowUpRight, List, X } from "@phosphor-icons/react";
+import { ArrowUpRight, CaretDown, List, X } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +12,7 @@ import {
   journal,
   mobileNavigation,
   primaryNavigation,
+  secondaryNavigation,
   studyLogin,
 } from "@/lib/navigation";
 import { BRAND } from "@/lib/site-config";
@@ -22,6 +23,7 @@ export function Header() {
   const pathname = usePathname();
   const desktopCurrent = currentNavigation(pathname, desktopNavigation);
   const mobileCurrent = currentNavigation(pathname, mobileNavigation);
+  const [expanded, setExpanded] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -29,6 +31,7 @@ export function Header() {
   // 경로가 바뀌면 메뉴를 닫는다. (렌더 중 상태 보정 — effect 없이 처리)
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
+    setExpanded(null);
     setIsOpen(false);
   }
   function dismissMenu() {
@@ -101,15 +104,44 @@ export function Header() {
           <div className="nav-links">
             {primaryNavigation
               .filter((link) => link !== home)
-              .map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={!isOpen && desktopCurrent === link.href ? "page" : undefined}
-                >
-                  {t(link.label)}
-                </Link>
-              ))}
+              .map((link) => {
+                const items = secondaryNavigation[link.href];
+                const open = expanded === link.href;
+                const id = `nav-${link.href.slice(1)}`;
+                return (
+                  <div className="nav-group" key={link.href}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (open && event.key === "Escape") {
+                        setExpanded(null);
+                        event.currentTarget.querySelector("button")?.focus();
+                      }
+                    }}
+                  >
+                    <Link href={link.href} aria-current={!isOpen && desktopCurrent === link.href ? "page" : undefined}>
+                      {t(link.label)}
+                    </Link>
+                    {items && (
+                      <>
+                        <button type="button" aria-label={`${t(link.label)} ${t("하위 메뉴")}`}
+                          aria-expanded={open} aria-controls={id}
+                          onClick={() => setExpanded(open ? null : link.href)}>
+                          <CaretDown size={14} aria-hidden="true" />
+                        </button>
+                        <div className="nav-submenu" id={id} hidden={!open}>
+                          {items.map((item) => (
+                            <Link key={item.href} href={item.href} onClick={() => setExpanded(null)}>
+                              {t(item.label)}
+                            </Link>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                );
+              })}
           </div>
 
           <div className="nav-actions">

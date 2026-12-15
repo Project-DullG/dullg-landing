@@ -83,7 +83,7 @@ export function Kicker({ children }: { children: ReactNode }) {
 export function ArrowButton({
   children,
   light = false,
-  href = "/academy/pilot",
+  href = "/academy/pilot#request",
 }: {
   children: ReactNode;
   light?: boolean;

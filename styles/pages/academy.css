@@ -575,6 +575,7 @@
   }
 }
 .apply-form {
+  scroll-margin-top: 88px;
   background: #e5eee7;
   padding: 34px 36px;
   box-shadow: 0 8px 20px rgba(17, 20, 18, 0.07);
@@ -631,7 +632,7 @@
   color: var(--text-muted);
   line-height: 1.5;
 }
-.apply-form label > span,
+.apply-form .field-required,
 .apply-form label > small {
   color: var(--orange-ink);
   font-size: 12px;
@@ -1179,3 +1180,52 @@ html body html body .ep-hero-chips span {
   margin-top: 28px;
   align-self: flex-start;
 }
+.apply-form .consent > span {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #33483e;
+}
+.apply-form .consent a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.apply-form :is(input, select, textarea):focus-visible {
+  outline: 3px solid #1f4d3e;
+  outline-offset: 3px;
+}
+.gallery-images figure > a {
+  display: block;
+  color: var(--accent);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: zoom-in;
+}
+.sample-zoom {
+  padding: 0;
+  border: 0;
+  width: min(96vw, 960px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.sample-zoom::backdrop { background: rgba(17, 20, 18, 0.72); }
+.sample-zoom button {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  padding: 12px 20px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+.gallery-images .sample-zoom img {
+  width: 100%;
+  min-width: 720px;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+body:has(.sample-zoom[open]) { overflow: hidden; }

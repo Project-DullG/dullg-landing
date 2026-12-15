@@ -52,6 +52,12 @@ type CourseMaterial = {
 
 export const courseMaterials: CourseMaterial[] = [
   {
+    title: "AI 업무자동화 실무 · 서류 접수 실습",
+    meta: "온라인 실습 · 약 15분 · 2026년 12월",
+    description: "가상 서류 6건으로 접수 대장과 안내 초안 만들기 · 엑셀 결과 저장",
+    href: "/materials/ai-office",
+  },
+  {
     title: lesson4.title,
     meta: lesson4.meta,
     description: lesson4.description,

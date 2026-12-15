@@ -308,6 +308,14 @@ export const publicRoutes: PublicRoute[] = [
     changeFrequency: "monthly",
   },
   {
+    path: "/materials/ai-office",
+    title: "AI 업무자동화 실무 · 서류 접수 실습",
+    description: "가상 협력사 서류 6건으로 접수 대장과 안내 초안을 만들어 보는 15분 온라인 실습입니다.",
+    group: "resources",
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  {
     path: "/materials/ulleung-high-living-lab",
     title: "울릉고 리빙랩 특강 발표자료",
     description: "발표자료 15쪽을 웹에서 바로 확인합니다.",

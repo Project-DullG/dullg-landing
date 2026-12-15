@@ -29,6 +29,7 @@ test("lists the document intake practice as an education resource without certif
   assert.match(page, /논리 경로 예제/);
   assert.match(page, /단체·기업 수업 문의/);
   assert.doesNotMatch(page, /자격증?|검정|등록\s*예정|합격|인증|취득|공인/);
+  assert.doesNotMatch(page.match(/<main[^]*?<\/main>/)[0], /머더|미스터리|추리 게임|보드게임/);
 
   const english = await readFile(new URL("../.test-output/pages/en/materials/ai-office.html", import.meta.url), "utf8");
   assert.match(english, /Workplace task/);

@@ -54,11 +54,11 @@ export default function AiOfficeMaterial() {
       </ul>
     </section>
     <section>
-      <h2>{en ? "From mystery games to the office: what do the clues tell us?" : "추리 게임처럼, 단서로 어디까지 알 수 있을까요?"}</h2>
-      <p>{en ? "We adapted a murder mystery scenario into a separate, simpler case for a pilot workbook. Its context exercise asks who saw what and when. A worked example then connects two clues to show what we know and what we still need to ask." : "머더미스터리 시나리오를 바탕으로 별도의 쉬운 연습 사건을 담은 시범 워크북을 만들었습니다. ‘맥락 이해 코스’에서 누가 언제 무엇을 봤는지 짚고, ‘논리 경로 예제’에서 단서 두 개를 이어 확인한 사실과 더 물어볼 일을 나눕니다."}</p>
+      <h2>{en ? "How far can two pieces of evidence take you?" : "근거 두 개로 어디까지 알 수 있을까요?"}</h2>
+      <p>{en ? "Our pilot workbook practises reading a work situation step by step. Its context exercise asks who did what and when. A worked example then links two pieces of evidence to separate what we know from what we still need to ask." : "시범 워크북에서는 업무 상황을 차근차근 읽는 연습을 합니다. ‘맥락 이해 코스’에서 누가 언제 무엇을 했는지 짚고, ‘논리 경로 예제’에서 근거 두 개를 이어 확인한 사실과 더 물어볼 일을 나눕니다."}</p>
       <h3>{en ? "Try it with a delivery note" : "서류 접수에 적용해 보기"}</h3>
       <dl>
-        <div><dt>{en ? "Two clues" : "단서 두 개"}</dt><dd>{en ? "A supplier’s delivery note arrived by email today. The delivery date on the note is blank." : "오늘 이메일로 납품서가 도착했습니다. 납품서의 납품일 칸은 비어 있습니다."}</dd></div>
+        <div><dt>{en ? "Two pieces of evidence" : "근거 두 개"}</dt><dd>{en ? "A supplier’s delivery note arrived by email today. The delivery date on the note is blank." : "오늘 이메일로 납품서가 도착했습니다. 납품서의 납품일 칸은 비어 있습니다."}</dd></div>
         <div><dt>{en ? "What we know" : "알 수 있는 것"}</dt><dd>{en ? "We received the document today. That doesn’t mean the goods arrived today." : "오늘은 서류를 받은 날입니다. 물건을 오늘 납품했다고 단정할 수는 없습니다."}</dd></div>
         <div><dt>{en ? "What to ask" : "보낼 문장"}</dt><dd>{en ? "“Thank you for the delivery note. Could you confirm the delivery date?”" : "“납품서는 잘 받았습니다. 납품일만 알려 주시겠어요?”"}</dd></div>
       </dl>

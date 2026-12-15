@@ -23,5 +23,20 @@ test("lists the document intake practice as an education resource without certif
   const page = await readFile(new URL("../.test-output/pages/materials/ai-office.html", import.meta.url), "utf8");
   assert.match(page, /href="\/practice\/ai-office"/);
   assert.match(page, /서류 6건으로 실습 시작하기/);
-  assert.doesNotMatch(page, /자격증|검정|등록 예정|합격/);
+  assert.match(page, /실무 과제/);
+  assert.match(page, /실무 점검/);
+  assert.match(page, /맥락 이해 코스/);
+  assert.match(page, /논리 경로 예제/);
+  assert.match(page, /단체·기업 수업 문의/);
+  assert.doesNotMatch(page, /자격증?|검정|등록\s*예정|합격|인증|취득|공인/);
+
+  const english = await readFile(new URL("../.test-output/pages/en/materials/ai-office.html", import.meta.url), "utf8");
+  assert.match(english, /Workplace task/);
+  assert.match(english, /pilot workbook/);
+  assert.match(english, /Class schedule and group inquiries/);
+  assert.doesNotMatch(english, /\b(?:certification|certified|qualification|accredited|exam|examination)\b/i);
+  for (const html of [page, english]) {
+    assert.match(html, /href="#classes"/);
+    assert.match(html, /<section id="classes"[^>]*>[^]*?href="mailto:[^"]+"/);
+  }
 });

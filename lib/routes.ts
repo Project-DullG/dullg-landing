@@ -310,7 +310,7 @@ export const publicRoutes: PublicRoute[] = [
   {
     path: "/materials/ai-office",
     title: "AI 업무자동화 실무 · 서류 접수 실습",
-    description: "가상 협력사 서류 6건으로 접수 대장과 안내 초안을 만들어 보는 15분 온라인 실습입니다.",
+    description: "가상 협력사 서류 6건으로 15분간 접수 대장과 안내 초안을 만듭니다. 같은 자료를 다시 돌려 중복과 잘못된 독촉이 없는지 확인해 보세요.",
     group: "resources",
     priority: 0.6,
     changeFrequency: "monthly",

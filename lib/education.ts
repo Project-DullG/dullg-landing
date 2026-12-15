@@ -44,6 +44,7 @@ export const curriculum = [
 ] as const;
 
 type CourseMaterial = {
+  kind: "온라인 실습" | "발표 자료" | "강의노트" | "강의·실습 자료";
   title: string;
   meta: string;
   description: string;
@@ -53,36 +54,42 @@ type CourseMaterial = {
 export const courseMaterials: CourseMaterial[] = [
   {
     title: "AI 업무자동화 실무 · 서류 접수 실습",
-    meta: "온라인 실습 · 약 15분 · 2026년 12월",
+    kind: "온라인 실습",
+    meta: "약 15분 · 2026년 12월",
     description: "가상 서류 6건으로 접수 대장과 안내 초안 만들기 · 중복과 잘못된 독촉 점검",
     href: "/materials/ai-office",
   },
   {
     title: lesson4.title,
+    kind: "발표 자료",
     meta: lesson4.meta,
     description: lesson4.description,
     href: lesson4.href,
   },
   {
     title: "울릉고 리빙랩 3차시",
+    kind: "발표 자료",
     meta: "울릉고등학교 · 2026년 9월 19일",
     description: "창업 사례·사업모델·AI 활용·팀 구성 · 발표자료 58쪽",
     href: "/materials/ulleung-high-lesson-2",
   },
   {
     title: "모두의 창업 · 아이디어부터 신청서까지",
+    kind: "강의노트",
     meta: "울릉도 학생 대상 온라인 강의 · 2026년 9월 16일",
     description: "수업 다시보기 강의노트 · 마스터 프롬프트 v2.0 · 신청 매뉴얼",
     href: "/materials/modoo-startup",
   },
   {
     title: "울릉고 리빙랩 특강",
+    kind: "발표 자료",
     meta: "울릉고등학교 · 2026년 9월 5일",
     description: `발표자료 ${ulleungPresentation.slides.length}쪽`,
     href: ulleungPresentation.href,
   },
   {
     title: "울릉군 생태관광 AI 교육",
+    kind: "강의·실습 자료",
     meta: "울릉군 · 2026년 7월 4일 · 울릉고등학교 전산실",
     description: "AI 기초부터 관광 홍보 웹페이지 제작까지 · 수업 자료와 현장 기록",
     href: "/materials/ulleung-ecotourism-ai",

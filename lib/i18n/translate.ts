@@ -21,6 +21,7 @@ import certificateDictionary from "./en-certificates.json" with { type: "json" }
 import debateDictionary from "./en-debate-2611.json" with { type: "json" };
 import teamInquiryDictionary from "./en-inquiry-team.json" with { type: "json" };
 import intakeDictionary from "./en-inquiry-intake.json" with { type: "json" };
+import cardLevelsDictionary from "./en-card-levels.json" with { type: "json" };
 export { localizedPath } from "./localized-path.ts";
 export type Locale = "ko" | "en";
 const decodeText = (text: string) =>
@@ -55,6 +56,7 @@ const messages: Record<string, string> = Object.fromEntries(
     ...debateDictionary,
     ...teamInquiryDictionary,
     ...intakeDictionary,
+    ...cardLevelsDictionary,
   }).map(([key, value]) => [normalizeText(key), value]),
 );
 export function translateText(text: string, locale: string): string {

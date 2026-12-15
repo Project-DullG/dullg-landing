@@ -1,8 +1,9 @@
+import { useLocale } from "next-intl";
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { useText } from "@/lib/i18n/use-text";
-import { activityRecords, formatActivityDate } from "@/lib/activities";
+import { photographedClasses, formatActivityDate } from "@/lib/activities";
 import styles from "./academy-appeal.module.css";
 import { ClassroomPlay } from "./going-home-scenes";
 
@@ -168,7 +169,7 @@ export function StudentArtifacts() {
 /** Classes the team has already run with games and AI, read from the activity log. */
 export function ClassroomRecord() {
   const t = useText();
-  const classes = activityRecords.filter((record) => record.type === "교육" && record.image);
+  const en = useLocale() === "en";
   return (
     <section className={styles.record} aria-labelledby="academy-record-title">
       <div className={styles.shell}>
@@ -176,7 +177,9 @@ export function ClassroomRecord() {
           <div>
             <p className={styles.kicker}>{t("교실에서 먼저")}</p>
             <h2 id="academy-record-title">
-              {t(`게임과 AI로 진행한 학교·지역 수업 ${classes.length}회`)}
+              {en
+                ? `${photographedClasses.length} published class records with photos`
+                : `사진과 함께 공개한 수업 기록 ${photographedClasses.length}건`}
             </h2>
           </div>
           <p className={styles.lead}>
@@ -186,13 +189,13 @@ export function ClassroomRecord() {
           </p>
         </div>
         <ul className={styles.classes} data-stagger>
-          {classes.map((record) => (
+          {photographedClasses.map((record) => (
             <li key={record.href}>
               <Link href={record.href}>
                 <span className={styles.photo}>
                   <Image
-                    src={record.image!.src}
-                    alt={t(record.image!.alt)}
+                    src={record.image.src}
+                    alt={t(record.image.alt)}
                     width={480}
                     height={320}
                     sizes="(max-width: 760px) 50vw, 25vw"

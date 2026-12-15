@@ -27,7 +27,10 @@ export default function MaterialsPage() {
               const content = (
                 <>
                   <span>
-                    <strong>{t(course.title)}</strong>
+                    <span className="course-heading">
+                      <strong>{t(course.title)}</strong>
+                      <small>{t(course.kind)}</small>
+                    </span>
                     <small>{t(course.meta)}</small>
                     <small>{t(course.description)}</small>
                   </span>

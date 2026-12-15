@@ -17,7 +17,7 @@ export function FestivalHighlight() {
       />
       <div>
         <span>
-          <time dateTime={festival.date}>2026.09.12</time> · {t("전시")}
+          <time dateTime={festival.date}>2026.09.12</time> · {t("주목할 전시")}
         </span>
         <h3>{t(festival.title)}</h3>
         <p>{t(festival.body)}</p>

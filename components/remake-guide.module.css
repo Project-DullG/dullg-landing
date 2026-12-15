@@ -97,9 +97,90 @@
   color: var(--text-muted);
   line-height: 1.7;
 }
+.levels {
+  margin: 0 0 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.levels h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+.levels > p {
+  max-width: 760px;
+  line-height: 1.85;
+  color: var(--text-muted);
+  word-break: keep-all;
+  margin: 0 0 24px;
+}
+.levelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.levelGrid article {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: #fff;
+}
+.levelGrid p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+.levelGrid p:last-child {
+  margin-bottom: 0;
+}
+.levelGrid .levelName {
+  font-size: 17px;
+  color: var(--text, #1d2520);
+}
+.levelName b {
+  color: var(--accent);
+  margin-right: 6px;
+}
+.levelGrid .levelWho {
+  font-size: 14px;
+}
+.levelGrid .levelCount {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.levelCount strong {
+  font-size: 24px;
+  color: #263749;
+}
+.levelCount span {
+  font-size: 15px;
+}
+.levelRules {
+  margin: 24px 0 0;
+  padding-left: 20px;
+  max-width: 860px;
+}
+.levelRules li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  word-break: keep-all;
+  margin-bottom: 6px;
+}
 @media (max-width: 760px) {
   .section {
     padding-block: 40px;
+  }
+  .levelGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .levels {
+    margin-bottom: 36px;
   }
   .contents {
     grid-template-columns: 1fr;

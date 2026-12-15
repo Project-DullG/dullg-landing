@@ -124,19 +124,25 @@ export default function WorksPage() {
                       width={1000}
                       height={1000}
                       alt={t(work.alt)}
-                      sizes="(max-width: 600px) 100vw, 240px"
+                      sizes="(max-width: 600px) 104px, (max-width: 900px) 180px, 240px"
                     />
                   </Link>
                 </figure>
                 <div>
-                  <span>{t(getWorkStatus(work))}</span>
-                  <h3>{t(work.title)}</h3>
-                  <b>
-                    {t(work.players)} · {t(work.duration)} · {t(work.platform)}
-                  </b>
+                  <header>
+                    <span>{t(getWorkStatus(work))}</span>
+                    <h3 id={work.slug}>{t(work.title)}</h3>
+                    <b>
+                      {t(work.players)} · {t(work.duration)} <span>{t(work.platform)}</span>
+                    </b>
+                  </header>
                   <p>{t(work.synopsis)}</p>
                   <WorkPurchase slug={work.slug} compact />
-                  <Link href={`/works/${work.slug}`}>
+                  <Link
+                    href={`/works/${work.slug}`}
+                    id={`detail-${work.slug}`}
+                    aria-labelledby={`detail-${work.slug} ${work.slug}`}
+                  >
                     {t("작품 자세히 보기")}
                     <ArrowRight size={16} weight="bold" aria-hidden="true" />
                   </Link>

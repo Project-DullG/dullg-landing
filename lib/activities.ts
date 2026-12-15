@@ -75,6 +75,11 @@ export const activityRecords: ActivityRecord[] = [
   },
 ];
 
+export const photographedClasses = activityRecords.filter(
+  (record): record is ActivityRecord & { image: NonNullable<ActivityRecord["image"]> } =>
+    record.type === "교육" && !!record.image,
+);
+
 const startOf = (r: ActivityRecord) => r.date.split("/")[0];
 export function isUpcoming(record: ActivityRecord, today: Date = new Date()): boolean {
   return startOf(record) > toKstDateString(today);

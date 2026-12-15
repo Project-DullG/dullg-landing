@@ -22,6 +22,23 @@
   gap: 8px;
   min-width: 0;
 }
+.course-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.course-row .course-heading small {
+  color: var(--accent);
+  font-weight: 500;
+}
+.course-row:hover strong,
+.course-row:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .course-row strong {
   font-size: 18px;
   font-weight: 500;

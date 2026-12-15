@@ -486,14 +486,18 @@ export function EnglishHub({
               return (
                 <article className={styles.courseCard} key={course.id}>
                   <span className={styles.courseNumber}>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{course.title.ko}</h3>
+                  <h3 id={`course-${course.id}`}>{course.title.ko}</h3>
                   <p>{course.description.ko}</p>
                   <span className={styles.courseMeta}>
-                    {course.units.length}개 콘텐츠
+                    {locale === "en"
+                      ? `${course.units.length} ${course.units.length === 1 ? "activity" : "activities"}`
+                      : `활동 ${course.units.length}개`}
                     {showProgress && <> · {start.state.completedUnits}개 완료</>}
                   </span>
                   <Link
-                    href={"/english/courses?course=" + course.id + "&level=" + level}
+                    id={`open-${course.id}`}
+                    aria-labelledby={`open-${course.id} course-${course.id}`}
+                    href={"/english/courses?course=" + course.id + "&level=" + level + "#course-start"}
                     className={styles.textLink}
                   >
                     이 코스 살펴보기 <ArrowRight size={16} aria-hidden="true" />

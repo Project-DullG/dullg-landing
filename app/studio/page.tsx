@@ -8,7 +8,7 @@ import { Footer, Header, Kicker } from "@/components/site";
 import { SectionHead } from "@/components/section-head";
 import { educationFacts } from "@/lib/education";
 import { pageMetadata } from "@/lib/metadata";
-import { activityRecords, formatActivityDate } from "@/lib/activities";
+import { photographedClasses, formatActivityDate } from "@/lib/activities";
 import { FestivalHighlight } from "@/components/festival-highlight";
 import activityStyles from "@/components/home-activities.module.css";
 import { HomeMiniProjects } from "@/components/mini-games/home-projects";
@@ -65,7 +65,7 @@ export default function Studio() {
           <div className="brand-section-head">
             <div>
               <Kicker>{t("활동 기록")}</Kicker>
-              <h2 id="home-activity-title">{t("최근 활동")}</h2>
+              <h2 id="home-activity-title">{t("주목할 전시와 최근 수업")}</h2>
             </div>
             <Link href="/activity">
               {t("제작\u00B7활동 기록 전체 보기")}
@@ -75,20 +75,19 @@ export default function Studio() {
           <FestivalHighlight />
           <div className={activityStyles.grid}>
             {t(
-              activityRecords
-                .filter((record) => record.type === "교육" && record.image)
+              photographedClasses
                 .slice(0, 2)
                 .map((record) => (
                   <Link className={activityStyles.item} href={record.href} key={record.href}>
                     <Image
-                      src={record.image!.src}
-                      alt={t(record.image!.alt)}
+                      src={record.image.src}
+                      alt={t(record.image.alt)}
                       width={1448}
                       height={1086}
                       sizes="(max-width: 760px) 100vw, 50vw"
                     />
                     <time dateTime={record.date}>
-                      {t(formatActivityDate(record))} · {t(record.type)}
+                      {t(formatActivityDate(record))} · {t("최근 수업")}
                     </time>
                     <h3>{t(record.title)}</h3>
                     <p>{t(record.body)}</p>

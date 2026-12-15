@@ -1,6 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import Image from "next/image";
 import styles from "./page.module.css";
@@ -20,13 +20,15 @@ export default function ActivityPage() {
         title={t("활동 기록")}
         description="작품을 전시하고 수업을 진행한 현장을 사진과 글로 남깁니다. 펀딩과 수상 소식도 함께 전합니다."
       >
+        <a href="#activity-ledger">{t("날짜별 활동 목록")}</a>
         <Link href="/about#team-history">{t("팀 소개와 입주 이력 →")}</Link>
       </PageIntro>
 
-      <section className={`shell ${styles.ledger}`} aria-label={t("날짜별 활동 목록")}>
+      <section id="activity-ledger" className={`shell ${styles.ledger}`} aria-label={t("날짜별 활동 목록")}>
         <div className="activity-ledger-list" data-stagger>
           {t(
             activityRecords.map((record) => {
+              const Direction = record.href.startsWith("http") ? ArrowUpRight : ArrowRight;
               const upcoming = isUpcoming(record);
               const content = (
                 <>
@@ -62,7 +64,7 @@ export default function ActivityPage() {
                                 ? "활동 내용 보기"
                                 : "수업팩 살펴보기",
                       )}
-                      <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
+                      <Direction size={17} weight="bold" aria-hidden="true" />
                     </span>
                   </div>
                 </>

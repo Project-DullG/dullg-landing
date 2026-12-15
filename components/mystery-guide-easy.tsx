@@ -94,7 +94,11 @@ export function MysteryGuideEasy({ children }: { children?: React.ReactNode }) {
           {steps.map((step, index) => (
             <li key={step.title}>
               <span className={styles.frame}>
-                <StepClip src={base + step.image.replace(".webp", ".mp4")} poster={base + step.image} />
+                <StepClip
+                  src={base + step.image.replace(".webp", ".mp4")}
+                  poster={base + step.image}
+                  label={t(step.title)}
+                />
                 <span className={styles.number}>{index + 1}</span>
               </span>
               <strong>{t(step.title)}</strong>

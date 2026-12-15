@@ -40,7 +40,7 @@
 .portfolio-list article > div {
   min-width: 0;
 }
-.portfolio-list article > div > span {
+.portfolio-list header > span {
   font-size: 14px;
   color: var(--accent);
 }
@@ -57,6 +57,10 @@
   font-size: 14px;
   font-weight: 400;
   color: var(--text-muted);
+}
+.portfolio-list b span {
+  display: block;
+  margin-top: 4px;
 }
 .portfolio-list p {
   max-width: 670px;
@@ -256,11 +260,24 @@
 }
 @media (max-width: 600px) {
   .portfolio-list article {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px 16px;
+    padding-block: 24px;
   }
-  .portfolio-list figure {
-    max-width: 260px;
+  .portfolio-list article > div {
+    display: contents;
+  }
+  .portfolio-list article > div > :not(header) {
+    grid-column: 1 / -1;
+    margin: 0;
+    justify-self: start;
+  }
+  .portfolio-list h3 {
+    font-size: 20px;
+    margin: 4px 0 8px;
+  }
+  .portfolio-list b {
+    line-height: 1.5;
   }
 }
 .work-detail-hero {

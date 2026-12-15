@@ -1,4 +1,5 @@
 .ledger {
+  scroll-margin-top: 88px;
   max-width: 960px;
   padding-bottom: var(--space-section);
 }

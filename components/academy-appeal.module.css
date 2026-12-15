@@ -14,6 +14,7 @@
 }
 .head h2,
 .recordHead h2 {
+  scroll-margin-top: 88px;
   margin: 0;
   font-size: clamp(28px, 3.2vw, 38px);
   font-weight: 600;

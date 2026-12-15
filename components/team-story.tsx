@@ -5,14 +5,13 @@ import { CountUp } from "@/components/count-up";
 import { useText } from "@/lib/i18n/use-text";
 import { works } from "@/lib/works";
 import { fundingProjects } from "@/lib/funding";
-import { activityRecords, formatActivityDate, type ActivityRecord } from "@/lib/activities";
+import { activityRecords, photographedClasses, formatActivityDate, type ActivityRecord } from "@/lib/activities";
 import { miniProjects } from "@/lib/mini-projects";
 import { featuredGames } from "@/lib/featured-games";
 import { didimterResidency, riseAward } from "@/lib/recognition";
 import styles from "./team-story.module.css";
 
 const toNumber = (text: string) => Number(text.replace(/[^\d]/g, ""));
-const classes = activityRecords.filter((record) => record.type === "교육" && record.image);
 
 /** Figures read straight from the site's own records. */
 export function TeamProof() {
@@ -33,16 +32,19 @@ export function TeamProof() {
       note: `모인 금액 합계 ${raised.toLocaleString("ko-KR")}원`,
     },
     {
-      value: classes.length,
-      unit: "회",
-      label: "게임·AI로 진행한 학교·지역 수업",
+      value: photographedClasses.length,
+      unit: "건",
+      label: "사진과 함께 공개한 수업 기록",
+      href: "/academy#academy-record-title",
       note: "울릉고등학교 · 울릉군 · 온라인 강의",
     },
     {
       value: miniProjects.length + 1,
       unit: "개",
       label: "브라우저에서 하는 웹게임",
+      href: "/mini-projects#last-screening",
       note: `퍼즐·아케이드 ${miniProjects.length}종과 추리 게임 잔향 탐정`,
+      scope: "학생 작품과 울릉마블은 제외했습니다.",
     },
   ];
   return (
@@ -59,13 +61,18 @@ export function TeamProof() {
         <dl className={styles.figures} data-stagger>
           {figures.map((figure) => (
             <div key={figure.label}>
-              <dt>{t(figure.label)}</dt>
+              <dt>
+                {figure.href ? <Link href={figure.href}>{t(figure.label)}</Link> : t(figure.label)}
+              </dt>
               <dd>
                 <span className={styles.figure}>
                   <CountUp value={figure.value} />
                   <small>{t(figure.unit)}</small>
                 </span>
-                <span className={styles.note}>{t(figure.note)}</span>
+                <span className={styles.note}>
+                  {t(figure.note)}
+                  {figure.scope && <><br />{t(figure.scope)}</>}
+                </span>
               </dd>
             </div>
           ))}

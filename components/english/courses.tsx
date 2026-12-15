@@ -37,7 +37,7 @@ export function EnglishCourses(
         <header className={styles.heading}>
           <div>
             <p className={styles.eyebrow}>학습 코스</p>
-            <h1>어디서 시작할지 고민된다면</h1>
+            <h1>목표에 맞는 영어 코스 고르기</h1>
             <p>
               목적에 맞는 순서로 이야기와 짧은 연습을 함께 골랐어요. 원하는 활동부터 자유롭게
               시작해도 좋습니다.
@@ -82,18 +82,20 @@ export function EnglishCourses(
             <Link
               key={item.id}
               className={styles.courseTab}
-              href={"/english/courses?course=" + item.id + "&level=" + level}
+              href={"/english/courses?course=" + item.id + "&level=" + level + "#course-start"}
               aria-current={item.id === course.id ? "page" : undefined}
             >
               <small>
-                PATH {String(index + 1).padStart(2, "0")} · {item.units.length}개 콘텐츠
+                {locale === "en"
+                  ? `Course ${index + 1} · ${item.units.length} ${item.units.length === 1 ? "activity" : "activities"}`
+                  : `코스 ${index + 1} · 활동 ${item.units.length}개`}
               </small>
               <strong>{item.title.ko}</strong>
               <small>{item.description.ko}</small>
             </Link>
           ))}
         </nav>
-        <section className={styles.courseHeader} aria-labelledby="course-title">
+        <section id="course-start" className={styles.courseHeader} aria-labelledby="course-title">
           <p className={styles.eyebrow}>다음 차례</p>
           <h2 id="course-title">{course.title.ko}</h2>
           <p>{course.purpose.ko}</p>
@@ -190,9 +192,10 @@ export function EnglishCourses(
                 )}
                 <div>
                   <span className={styles.meta}>
-                    {item.format === "practice" ? "집중 연습" : "이야기"} · 예상 {item.minutes}분
+                    {item.format === "practice" ? "집중 연습" : "이야기"} ·{" "}
+                    {locale === "en" ? `about ${item.minutes} min` : `예상 ${item.minutes}분`}
                   </span>
-                  <h3>{item.title}</h3>
+                  <h3 id={`unit-${item.id}`}>{item.title}</h3>
                   <p>{unit.rationale.ko}</p>
                   {status === "ready" && (
                     <p className={styles.meta}>
@@ -202,6 +205,8 @@ export function EnglishCourses(
                 </div>
                 <Link
                   className={styles.secondary}
+                  id={`start-${item.id}`}
+                  aria-labelledby={`start-${item.id} unit-${item.id} course-title`}
                   href={href(item.id, unit.completed, unit.inProgress)}
                 >
                   {unit.completed ? "다시 연습" : unit.inProgress ? "이어하기" : "시작하기"}{" "}

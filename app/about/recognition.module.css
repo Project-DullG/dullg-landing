@@ -1,81 +1,126 @@
-.section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px 64px;
-  padding-block: 48px;
+.band {
+  background: var(--page);
   border-block: 1px solid var(--line);
 }
-.section h2 {
-  font-size: clamp(24px, 3vw, 36px);
-  line-height: 1.4;
-  margin: 12px 0;
-}
-.section p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #626b65;
-}
-.section dl {
-  margin: 0;
-}
-.section dl div {
+.section {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 16px;
-  padding: 12px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: var(--space-section);
 }
-.section dt {
-  color: #626b65;
+.head {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
 }
-.section dt,
-.section dd {
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 0;
+.head h2 {
+  margin: 12px 0 0;
+  font-size: var(--title-section);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
   word-break: keep-all;
 }
-.section a {
+/* A paper slip per record: date stamp, title, one line, source. */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 20px;
+  border-radius: var(--radius-card);
+  border-top: 2px solid var(--pencil);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
+}
+.stamp {
+  margin: 0;
+  color: var(--orange-ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.card h3 {
+  margin: 10px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+.card > p:not(.stamp) {
+  margin: 0 0 16px;
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.card dl {
+  flex: 1;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.card dl div {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.card dt {
+  color: var(--text-muted);
+}
+.card dt,
+.card dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.card a {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   min-height: 44px;
+  margin-top: 8px;
+  color: var(--accent);
   font-size: 14px;
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+}
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 24px var(--space-section);
+  border-top: 1px solid var(--line);
+}
+.next p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 15px;
+}
+.next > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
 }
 @media (max-width: 760px) {
   .section {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-}
-.related {
-  border-top: 1px solid var(--line);
-  padding-block: 28px var(--space-section);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  justify-content: space-between;
-  gap: 16px 32px;
-}
-.related h2 {
-  margin: 0 0 12px;
-  font-size: 24px;
-}
-.related p {
-  font-size: 16px;
-  margin: 0;
-  color: var(--text-muted);
-}
-.related > div:last-child {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-}
-.related a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  .card {
+    padding: 22px 20px 14px;
+  }
 }

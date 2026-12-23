@@ -76,3 +76,27 @@
     padding: 24px;
   }
 }
+/* Two-up showcase: the picture sits on top and both cards share one height. */
+.stacked {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  margin: 0;
+  border-radius: var(--radius-outer);
+}
+.stacked .art {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.stacked .body {
+  align-self: start;
+  padding: clamp(22px, 2.6vw, 32px);
+}
+.stacked .body h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  margin: 8px 0 14px;
+}
+.stacked .body p {
+  font-size: 15px;
+  line-height: 1.8;
+}

@@ -17,14 +17,14 @@ export function Footer() {
             <BrandLogo width={208} />
           </Link>
           <p>
-            {t("단서를 두고 토론하는 수업과")}
+            {t("함께 푸는 추리 게임과")}
             <br />
-            {t("함께 푸는 추리 게임을 만듭니다.")}
+            {t("단서로 토론하는 영어 수업을 만듭니다.")}
           </p>
         </div>
 
         <div className="site-footer-links">
-          <strong>{t("작품·활동")}</strong>
+          <strong>{t("추리 게임과 스튜디오")}</strong>
           {footerStudio.map((item) => (
             <Link href={item.href} key={item.href}>
               {t(item.label)}
@@ -33,7 +33,7 @@ export function Footer() {
         </div>
 
         <div className="site-footer-links">
-          <strong>{t("영어 학습")}</strong>
+          <strong>{t("수업과 영어 학습")}</strong>
           {footerLearning.map((item) => (
             <Link href={item.href} key={item.href}>
               {t(item.label)}
@@ -49,7 +49,7 @@ export function Footer() {
             {t("인스타그램 @twisdom_official ↗")}
           </a>
           <Link className="site-footer-sample" href={contact.href}>
-            {t("프로젝트 문의 →")}
+            {t("프로젝트·교육 문의 →")}
           </Link>
         </div>
       </div>

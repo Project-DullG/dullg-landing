@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { ArrowRight, ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { CountUp } from "@/components/count-up";
 import { useText } from "@/lib/i18n/use-text";
@@ -7,7 +6,6 @@ import { works } from "@/lib/works";
 import { fundingProjects } from "@/lib/funding";
 import { activityRecords, photographedClasses, formatActivityDate, type ActivityRecord } from "@/lib/activities";
 import { miniProjects } from "@/lib/mini-projects";
-import { featuredGames } from "@/lib/featured-games";
 import { didimterResidency, riseAward } from "@/lib/recognition";
 import styles from "./team-story.module.css";
 
@@ -44,7 +42,7 @@ export function TeamProof() {
       label: "브라우저에서 하는 웹게임",
       href: "/mini-projects#last-screening",
       note: `퍼즐·아케이드 ${miniProjects.length}종과 추리 게임 잔향 탐정`,
-      scope: "학생 작품과 울릉마블은 제외했습니다.",
+      scope: "학생 작품·울릉마블 제외 기준",
     },
   ];
   return (
@@ -87,70 +85,6 @@ export function TeamProof() {
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </p>
-      </div>
-    </section>
-  );
-}
-
-/** The three things the team makes, each with its own picture. */
-export function TeamPillars() {
-  const t = useText();
-  const snake = works.find((work) => work.slug === "snake-carnival")!;
-  const echo = featuredGames["last-screening"];
-  const pillars = [
-    {
-      title: "머더미스터리 제작",
-      body: "인물마다 다른 비밀을 쥐고, 대화로 범인을 찾는 실물 게임을 만듭니다. 기획부터 펀딩과 판매까지 팀이 직접 합니다.",
-      href: "/works",
-      link: "작품과 펀딩 기록",
-      image: { src: snake.image, alt: snake.alt },
-    },
-    {
-      title: "토론 수업",
-      body: "추리 게임을 교실로 가져와, 학생이 단서를 근거로 말하고 쓰게 합니다. 학교와 지역에서 게임·AI 수업을 진행했습니다.",
-      href: "/academy",
-      link: "영어 미스터리 수업팩",
-      image: {
-        src: "/assets/going-home-scenes/classroom-play.webp",
-        alt: "수업 중 단서 카드를 들고 근거를 말하는 학생과 손을 들어 반박하는 학생",
-      },
-    },
-    {
-      title: "웹게임과 영어 학습",
-      body: "브라우저에서 바로 하는 추리·퍼즐 게임과, 이야기 속 단서를 풀며 배우는 영어 학습을 만듭니다.",
-      href: "/mini-projects",
-      link: "웹게임 둘러보기",
-      image: echo.image,
-    },
-  ];
-  return (
-    <section className={styles.pillars} aria-labelledby="team-pillars-title">
-      <div className={styles.shell}>
-        <p className={styles.kicker}>{t("하는 일")}</p>
-        <h2 id="team-pillars-title">{t("트위즈덤이 만드는 세 가지")}</h2>
-        <ul className={styles.pillarList} data-stagger>
-          {pillars.map((pillar) => (
-            <li key={pillar.title}>
-              <Link href={pillar.href}>
-                <span className={styles.pillarImage}>
-                  <Image
-                    src={pillar.image.src}
-                    alt={t(pillar.image.alt)}
-                    width={720}
-                    height={480}
-                    sizes="(max-width: 760px) 100vw, 33vw"
-                  />
-                </span>
-                <h3>{t(pillar.title)}</h3>
-                <p>{t(pillar.body)}</p>
-                <span className={styles.pillarLink}>
-                  {t(pillar.link)}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -233,69 +167,15 @@ const logos = [
   { name: "심볼", file: "twisdom-symbol", tone: "black" },
 ] as const;
 
-const shortcuts = [
-  {
-    who: "학원·학교에서 오셨다면",
-    links: [
-      { label: "영어 미스터리 수업팩", href: "/academy" },
-      { label: "수업 자료 미리보기", href: "/academy/sample" },
-      { label: "4차시 수업 흐름", href: "/academy/curriculum" },
-      { label: "무료 검토팩 요청", href: "/academy/pilot#request" },
-    ],
-  },
-  {
-    who: "행사·기관·언론에서 오셨다면",
-    links: [
-      { label: "제작·활동 기록과 사진", href: "/activity" },
-      { label: "작품과 펀딩 기록", href: "/works" },
-      { label: "수상 기록 (한동대학교 공식 뉴스)", href: riseAward.source },
-      { label: "청년디딤터 입주기업 소개", href: didimterResidency.source },
-    ],
-  },
-  {
-    who: "함께 만들고 싶으시다면",
-    links: [
-      { label: "작품·교육·협업 문의", href: "/contact" },
-      { label: "웹게임", href: "/mini-projects" },
-      { label: "수강생 자료실", href: "/materials" },
-    ],
-  },
-];
-
-/** Where to go next for each kind of visitor, then the official logo files. */
+/** Official logo files for press and event materials. */
 export function PressKit() {
   const t = useText();
   return (
     <section className={styles.kit} id="press-kit" aria-labelledby="press-kit-title">
       <div className={styles.shell}>
-        <p className={styles.kicker}>{t("바로 가기")}</p>
-        <h2 id="press-kit-title">{t("어떤 일로 오셨나요")}</h2>
-        <div className={styles.shortcuts}>
-          {shortcuts.map((group) => (
-            <div key={group.who}>
-              <h3>{t(group.who)}</h3>
-              <ul>
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    {link.href.startsWith("/") ? (
-                      <Link href={link.href}>
-                        {t(link.label)}
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </Link>
-                    ) : (
-                      <a href={link.href} target="_blank" rel="noopener noreferrer">
-                        {t(link.label)}
-                        <ArrowUpRight size={15} aria-hidden="true" />
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
         <div className={styles.logoHead}>
-          <h3>{t("공식 로고")}</h3>
+          <p className={styles.kicker}>{t("언론·행사 자료")}</p>
+          <h2 id="press-kit-title">{t("공식 로고")}</h2>
           <p>{t("기사나 행사 자료에 쓸 수 있습니다. SVG는 인쇄용, PNG는 문서·발표용입니다.")}</p>
         </div>
         <ul className={styles.logos}>

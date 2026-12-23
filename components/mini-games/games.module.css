@@ -18,6 +18,22 @@
 .collection {
   padding-bottom: 80px;
 }
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+  align-items: stretch;
+  margin-block: 16px 56px;
+}
+.showcase > article {
+  box-shadow: var(--shadow-paper);
+}
+@media (max-width: 900px) {
+  .showcase {
+    grid-template-columns: 1fr;
+    margin-bottom: 40px;
+  }
+}
 .group + .group {
   margin-top: 64px;
 }
@@ -422,9 +438,10 @@
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--text-muted);
-  margin-top: 25px;
+  color: var(--orange-ink);
+  margin-top: 20px;
 }
 .seriesMeta span:first-child {
   font-variant-numeric: tabular-nums;

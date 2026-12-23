@@ -56,39 +56,6 @@ export function MysteryGuideEasy({ children }: { children?: React.ReactNode }) {
           <p>{t("이야기를 나누며 범인을 찾아내면 연극이 끝납니다.")}</p>
         </div>
 
-        <h3 className={styles.sub}>{t("상자 안에는 이런 것이 들어 있습니다")}</h3>
-        <figure className={styles.kit}>
-          <span className={styles.frame}>
-            <Image
-              src={base + "kit-contents.webp"}
-              alt={t("탁자 위에 펼쳐 놓은 상자, 대본 네 권, 단서 카드, 진행 안내서, 해설")}
-              width={1400}
-              height={788}
-              sizes="(max-width: 1160px) 100vw, 1120px"
-            />
-            {kitItems.map((item, index) => (
-              <span
-                key={item.label}
-                className={styles.pin}
-                style={{ left: `${item.x}%`, top: `${item.y}%` }}
-                aria-hidden="true"
-              >
-                {index + 1}
-              </span>
-            ))}
-          </span>
-          <ol className={styles.kitList}>
-            {kitItems.map((item, index) => (
-              <li key={item.label}>
-                <span className={styles.pinSmall}>{index + 1}</span>
-                <strong>{t(item.label)}</strong>
-                <span>{t(item.note)}</span>
-              </li>
-            ))}
-          </ol>
-          <figcaption>{t("그림은 예시입니다. 작품마다 들어 있는 것이 조금씩 다릅니다.")}</figcaption>
-        </figure>
-
         <h3 className={styles.sub}>{t("하는 방법은 세 단계입니다")}</h3>
         <ol className={styles.steps} data-stagger>
           {steps.map((step, index) => (
@@ -107,62 +74,93 @@ export function MysteryGuideEasy({ children }: { children?: React.ReactNode }) {
           ))}
         </ol>
 
-        <h3 className={styles.sub}>{t("TV 추리 예능 「크라임씬」을 보셨다면")}</h3>
-        <div className={styles.versus}>
-          <figure>
+        <details className={styles.more}>
+          <summary>{t("상자 구성과 자주 묻는 질문 보기")}</summary>
+          <h3 className={styles.sub}>{t("상자 안에는 이런 것이 들어 있습니다")}</h3>
+          <figure className={styles.kit}>
             <span className={styles.frame}>
               <Image
-                src={base + "crime-scene-zero-netflix.webp"}
-                alt={t("용의자 역할의 한복 차림으로 다른 출연자에게 따져 묻는 크라임씬 출연자")}
-                width={1200}
-                height={800}
-                sizes="(max-width: 760px) 100vw, 45vw"
+                src={base + "kit-contents.webp"}
+                alt={t("탁자 위에 펼쳐 놓은 상자, 대본 네 권, 단서 카드, 진행 안내서, 해설")}
+                width={1400}
+                height={788}
+                sizes="(max-width: 1160px) 100vw, 1120px"
               />
+              {kitItems.map((item, index) => (
+                <span
+                  key={item.label}
+                  className={styles.pin}
+                  style={{ left: `${item.x}%`, top: `${item.y}%` }}
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+              ))}
             </span>
-            <figcaption>
-              <strong>{t("TV에서는")}</strong>
-              <span>{t("출연자들이 용의자가 되어 범인을 찾고")}</span>
-            </figcaption>
+            <ol className={styles.kitList}>
+              {kitItems.map((item, index) => (
+                <li key={item.label}>
+                  <span className={styles.pinSmall}>{index + 1}</span>
+                  <strong>{t(item.label)}</strong>
+                  <span>{t(item.note)}</span>
+                </li>
+              ))}
+            </ol>
+            <figcaption>{t("그림은 예시입니다. 작품마다 들어 있는 것이 조금씩 다릅니다.")}</figcaption>
           </figure>
-          <span className={styles.arrow} aria-hidden="true">
-            <ArrowRight size={32} />
-          </span>
-          <figure>
-            <span className={styles.frame}>
-              <Image
-                src={base + "living-room-play.webp"}
-                alt={t("거실 탁자에 둘러앉아 대본과 단서 카드로 추리 연극을 하는 두 부부")}
-                width={1600}
-                height={900}
-                sizes="(max-width: 760px) 100vw, 45vw"
-              />
+
+          <h3 className={styles.sub}>{t("TV 프로그램 「크라임씬」을 보신 적 있다면")}</h3>
+          <div className={styles.versus}>
+            <figure>
+              <span className={styles.frame}>
+                <Image
+                  src={base + "crime-scene-zero-netflix.webp"}
+                  alt={t("용의자 역할의 한복 차림으로 다른 출연자에게 따져 묻는 크라임씬 출연자")}
+                  width={1200}
+                  height={800}
+                  sizes="(max-width: 760px) 100vw, 45vw"
+                />
+              </span>
+              <figcaption>
+                <strong>{t("TV에서는")}</strong>
+                <span>{t("출연자들이 용의자가 되어 범인을 찾고")}</span>
+              </figcaption>
+            </figure>
+            <span className={styles.arrow} aria-hidden="true">
+              <ArrowRight size={32} />
             </span>
-            <figcaption>
-              <strong>{t("우리 집에서는")}</strong>
-              <span>{t("상자 하나로 내가 출연자가 됩니다")}</span>
-            </figcaption>
-          </figure>
-        </div>
-        <p className={styles.credit}>
-          {t("왼쪽: 넷플릭스 「크라임씬 제로」(2025) 스틸 · 사진 넷플릭스 제공 / 오른쪽: 일러스트")}
-        </p>
+            <figure>
+              <span className={styles.frame}>
+                <Image
+                  src={base + "living-room-play.webp"}
+                  alt={t("거실 탁자에 둘러앉아 대본과 단서 카드로 추리 연극을 하는 두 부부")}
+                  width={1600}
+                  height={900}
+                  sizes="(max-width: 760px) 100vw, 45vw"
+                />
+              </span>
+              <figcaption>
+                <strong>{t("우리 집에서는")}</strong>
+                <span>{t("상자 하나로 내가 출연자가 됩니다")}</span>
+              </figcaption>
+            </figure>
+          </div>
+          <p className={styles.credit}>
+            {t("왼쪽: 넷플릭스 「크라임씬 제로」(2025) 스틸 · 사진 넷플릭스 제공 / 오른쪽: 일러스트")}
+          </p>
 
-        <h3 className={styles.sub}>{t("걱정하지 마세요")}</h3>
-        <ul className={styles.worries} data-stagger>
-          {worries.map(([q, a]) => (
-            <li key={q}>
-              <strong>{t(q)}</strong>
-              <span>{t(a)}</span>
-            </li>
-          ))}
-        </ul>
+          <h3 className={styles.sub}>{t("걱정하지 마세요")}</h3>
+          <ul className={styles.worries} data-stagger>
+            {worries.map(([q, a]) => (
+              <li key={q}>
+                <strong>{t(q)}</strong>
+                <span>{t(a)}</span>
+              </li>
+            ))}
+          </ul>
 
-        {children && (
-          <details className={styles.more}>
-            <summary>{t("더 자세히 알고 싶다면")}</summary>
-            {children}
-          </details>
-        )}
+          {children}
+        </details>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 /* Picture-first guide for readers new to the genre: big type, few words. */
 .guide {
-  padding-block: clamp(64px, 8vw, 96px);
+  padding-block: var(--space-section);
+  margin-top: var(--space-section-sm);
   background: #f7f6f2;
   border-block: 1px solid rgba(17, 20, 18, 0.06);
 }
@@ -192,6 +193,12 @@
 }
 
 /* Three steps */
+.plain + .sub {
+  margin-top: 44px;
+}
+.more > .sub:first-of-type {
+  margin-top: 12px;
+}
 .sub {
   margin: 64px 0 20px;
   font-size: 26px;

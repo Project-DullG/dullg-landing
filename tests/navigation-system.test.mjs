@@ -11,11 +11,14 @@ import {
   studyTools,
   footerLearning,
   footerStudio,
+  secondaryNavigation,
+  reviewPack,
   studyLogin,
 } from "../lib/navigation.ts";
 
 test("every learning entry for My learning uses the journal, including mobile and English", () => {
-  for (const menu of [desktopNavigation, mobileNavigation, studyLinks, footerLearning]) {
+  // On desktop, My learning sits in the English learning submenu.
+  for (const menu of [secondaryNavigation["/english"], mobileNavigation, studyLinks, footerLearning]) {
     const entries = menu.filter((item) => item.label === "나의 학습");
     assert.deepEqual(
       entries.map((item) => item.href),
@@ -47,18 +50,20 @@ test("menu destinations are distinct and translated, and resolve back to themsel
 test("the nearest visible section wins on child routes in both languages", () => {
   for (const [path, desktop, mobile = desktop] of [
     ["/", "/"],
-    ["/english/community/post", "/english/community"],
+    ["/english/community/post", "/english", "/english/community"],
     ["/english/community-extra", "/english"],
-    ["/english/journal/day", "/english/journal"],
+    ["/english/journal/day", "/english", "/english/journal"],
     ["/english/review", "/english"],
     ["/speaking/study", "/english"],
     ["/academy/sample", "/academy"],
     ["/episode", "/academy"],
     ["/materials/lesson", "/academy", "/materials"],
-    ["/activity/record", "/studio", "/activity"],
-    ["/works/story", "/studio", "/works"],
-    ["/mini-projects/play", "/studio", "/mini-projects"],
-    ["/games/last-screening", "/studio"],
+    ["/activity/record", "/works", "/activity"],
+    ["/works/story", "/works"],
+    ["/mini-projects/play", "/works", "/mini-projects"],
+    ["/studio", "/works", "/studio"],
+    ["/games/last-screening", "/works"],
+    ["/academy/pilot", "/academy", reviewPack.href],
     ["/worksheets", undefined],
     ["/englishish", undefined],
   ]) {

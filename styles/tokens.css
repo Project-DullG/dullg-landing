@@ -5,7 +5,7 @@
   --ink: #111412;
   --cream: #fff;
   --surface: #f6f7f5;
-  --text-muted: #626762;
+  --text-muted: #585f5a;
   --orange: #c96645;
   --line: rgba(17, 20, 18, 0.14);
   --page: #f8f6f0;
@@ -23,8 +23,9 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --pencil: #c96645;
   /* Orange for text: --orange/--pencil fall below 4.5:1 on white at body sizes. */
-  --orange-ink: #b3542f;
-  --font-mono: "DM Mono", ui-monospace, monospace;
+  --orange-ink: #a84b28;
+  --font-mono:
+    "DM Mono", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, monospace;
   --font-noto-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic";
   --font-noto-serif: "Noto Serif KR", "AppleMyungjo", "Batang";
   --font-playfair: "Playfair Display", Georgia;
@@ -50,6 +51,22 @@
   --accent-border: #c9ddd2;
   --accent-hover: #1f4d3e;
   --focus-ring: 3px solid var(--accent);
+  /* Paper and ink ramp: chrome stays flat, objects on the desk get the depth. */
+  --ink-secondary: #373d39;
+  --paper-desk: #efeae0;
+  --paper-card: #fffdf8;
+  --line-strong: rgba(17, 20, 18, 0.24);
+  --orange-soft: #f7e9e3;
+  --title-display: clamp(32px, 4.3vw, 52px);
+  --type-lead: clamp(16px, 1.3vw, 18px);
+  --shadow-chrome: 0 1px 2px rgba(17, 20, 18, 0.05), 0 8px 20px rgba(17, 20, 18, 0.04);
+  --shadow-paper: 0 1px 2px rgba(17, 20, 18, 0.07), 0 10px 24px rgba(17, 20, 18, 0.08);
+  --shadow-object: 0 4px 10px rgba(17, 20, 18, 0.1), 0 20px 42px rgba(17, 20, 18, 0.16);
+  --radius-outer: 16px;
+  --radius-card: 12px;
+  --radius-paper: 8px;
+  --space-section-sm: clamp(40px, 5vw, 60px);
+  --space-section-lg: clamp(64px, 8.5vw, 108px);
 }
 
 @media (max-width: 760px) {

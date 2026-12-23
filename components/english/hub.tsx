@@ -121,28 +121,28 @@ export function EnglishHub({
             ? "다른 난이도로 다시 하기"
             : "처음 읽기 좋은 이야기";
   return localizeEnglishTree(
-    <div className={styles.hub} data-home={home}>
+    <div className={styles.hub} data-home={home} id={home ? "english-entry" : undefined}>
       <div className={styles.shell}>
         {!home && <StudyNavigation level={level} />}
         <header className={styles.welcome}>
-          <p className={styles.eyebrow}>{home ? "트위즈덤" : "트위즈덤 영어"}</p>
+          <p className={styles.eyebrow}>{home ? "무료 영어 학습" : "트위즈덤 영어"}</p>
           <div className={styles.headline}>
-            <h1 id="english-title">
-              {home ? "단서를 두고 토론하는 수업과 함께 푸는 추리 게임" : "이야기 속 단서를 풀며 배우는 영어"}
-            </h1>
-            {home && (
-              <>
-                <nav className="section-jumps" aria-label="트위즈덤 둘러보기">
-                  <Link href="/academy">수업 살펴보기</Link>
-                  <Link href="/works">추리 게임 보기</Link>
-                  <Link href="/contact">교육 협업 문의</Link>
-                </nav>
-                <h2 className={styles.studyTitle}>이야기 속 단서를 풀며 배우는 영어</h2>
-              </>
+            {home ? (
+              <h2 id="english-title">이야기 속 단서를 풀며 배우는 영어</h2>
+            ) : (
+              <h1 id="english-title">이야기 속 단서를 풀며 배우는 영어</h1>
             )}
-            <p>인물의 말을 듣고 읽은 뒤, 배운 표현으로 내 문장을 씁니다.</p>
+            <p>
+              인물의 말을 듣고 읽은 뒤, 배운 표현으로 내 문장을 씁니다.
+              {home && " 로그인 없이 바로 시작할 수 있습니다."}
+            </p>
           </div>
-          <details className={styles.levelSettings} ref={levelSettings}>
+          {home && (
+            <Link className={`${styles.textLink} ${styles.allLink}`} href="/english">
+              영어 학습 전체 보기 <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+          <details className={styles.levelSettings} ref={levelSettings} hidden={home}>
             <summary>
               내 난이도 <strong>{levels.label}</strong> <ChevronDown size={16} aria-hidden="true" />
             </summary>
@@ -326,6 +326,8 @@ export function EnglishHub({
             </aside>
           )}
         </div>
+        {!home && (
+          <>
         <div className={styles.learningTools}>
           <Link
             href={
@@ -522,13 +524,13 @@ export function EnglishHub({
         <p className={styles.recordNote}>
           XP와 레벨은 연습 기록입니다. 난이도는 내가 편한 수준으로 고르면 됩니다.
         </p>
-        {!home && (
           <p className={styles.studioLink}>
             추리 게임과 퍼즐도 즐기고 싶다면{" "}
-            <Link href="/studio">
-              작품·활동 <ArrowUpRight size={15} aria-hidden="true" />
+            <Link href="/works">
+              추리 게임 <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
+          </>
         )}
       </div>
     </div>,

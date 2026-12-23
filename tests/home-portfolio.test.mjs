@@ -29,10 +29,10 @@ test("studio preserves the featured work, related works, and original production
     assert.ok(!featured.includes(other.title));
   }
   const sectionIds = [
-    "brand-works-title",
     "home-activity-title",
-    "brand-education-title",
+    "brand-works-title",
     "home-mini-title",
+    "brand-education-title",
     "apply",
   ];
   const positions = sectionIds.map((id) => page.indexOf(`id="${id}"`));
@@ -51,7 +51,7 @@ test("studio keeps existing education descriptions without merging the two cours
     assert.match(page, new RegExp(`dateTime="${record.date}"`, "i"));
     assert.ok(page.includes(`href="${record.href}"`));
   }
-  assert.match(page, /집에가고 싶어! · 영어 미스터리 수업팩/);
+  assert.match(page, /집에 가고 싶어! · 영어 미스터리 수업팩/);
 });
 
 test("production process lives on about, while home retains company and education paths", async () => {
@@ -76,7 +76,7 @@ test("mini portfolio groups eight puzzle games and four arcade games without dup
   const page = await html("mini-projects");
   for (const [id, title, count] of [
     ["puzzle-games", "퍼즐·카드 게임", 8],
-    ["arcade-games", "아케이드 게임", 4],
+    ["arcade-games", "짧은 미니 게임", 4],
   ]) {
     const section = page.match(
       new RegExp(`<section[^>]*aria-labelledby="${id}"[\\s\\S]*?</section>`),

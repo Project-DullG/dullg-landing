@@ -7,9 +7,9 @@ export const episodeFullTitle = `${episodeTitle} — ${episodeSubtitle}`;
 
 export const educationFacts = [
   ["4차시", "어휘부터 영어 사건 보고서까지"],
-  ["초6~중1", "첫 파일럿 검토 기준"],
+  ["초6~중1", "권장 학년 · 첫 시범 운영 기준"],
   ["4~16명", "4명씩 1팀 · 1~4팀 운영안"],
-  ["30분 이내", "첫 수업 준비 목표"],
+  ["30분 이내", "교사 수업 준비 시간 목표"],
 ] as const;
 
 export const curriculum = [

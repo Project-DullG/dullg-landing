@@ -106,24 +106,10 @@ html body .spread :global(.ep-hero-copy) h1 {font-size:clamp(40px,4.7vw,68px);fo
   .spread:lang(en) :global(.ep-hero-chips) span:last-child {flex-basis:100%;margin:0;padding:0;border:0;}
   .spread:lang(en) :global(.ep-hero-chips) {row-gap:4px;}
   .spread:lang(en) .play {gap:8px;font-size:15px;padding-inline:8px;}
-}
-/* 작품 소개의 하단 본문과 수업 순서도 같은 글자 대비를 유지한다. */
-.spread ~ :global(.ep-cast) :global(.ep-cast-info) p,
-.spread ~ :global(.ep-flow) :global(.ep-step) p {color:#344955;font-size:16px;line-height:1.7;letter-spacing:0;overflow-wrap:anywhere;}
-.spread ~ :global(.ep-cast) :global(.ep-cast-index),
-.spread ~ :global(.ep-flow) :global(.ep-output) {color:#475963;font-size:14px;line-height:1.5;letter-spacing:0;font-family:inherit;white-space:normal;}
+}
 .spread ~ :global(.ep-cast) :global(.ep-cast-card),
-.spread ~ :global(.ep-cast) :global(.ep-cast-img) img {transform:none;transition:none;}
-.spread ~ :global(.ep-flow) :global(.ep-step) {min-width:0;overflow-wrap:anywhere;}
-.spread ~ :global(.ep-flow) :global(.ep-step-head) {flex-wrap:wrap;gap:8px;}
-.spread ~ :global(.ep-flow) :global(.ep-step-num){font-size:24px;color:#243a4b;letter-spacing:0;font-variant-numeric:tabular-nums;}
-.spread ~ :global(.ep-flow) :global(.ep-step-label){font-family:inherit;font-size:15px;font-weight:500;line-height:1.5;letter-spacing:0;color:#913721;}
-.spread ~ :global(.ep-flow) :global(.ep-step) h3 {font-size:19px;line-height:1.4;font-weight:600;letter-spacing:0;}
-@media (max-width:640px){
-  .spread ~ :global(.ep-flow) :global(.ep-steps){grid-template-columns:minmax(0,1fr);gap:8px;}
-  .spread ~ :global(.ep-flow) :global(.ep-step){padding:20px;}
-  .spread ~ :global(.ep-flow) :global(.ep-step-head){margin-bottom:12px;}
-  .spread ~ :global(.ep-flow) :global(.ep-step) p{margin-bottom:12px;}
+.spread ~ :global(.ep-cast) :global(.ep-cast-img) img {transform:none;transition:none;}
+@media (max-width:640px){
 }
 @media (prefers-reduced-motion:reduce){.play,.host,.rules{transition:none;}}
 

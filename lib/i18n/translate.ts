@@ -22,6 +22,10 @@ import debateDictionary from "./en-debate-2611.json" with { type: "json" };
 import teamInquiryDictionary from "./en-inquiry-team.json" with { type: "json" };
 import intakeDictionary from "./en-inquiry-intake.json" with { type: "json" };
 import cardLevelsDictionary from "./en-card-levels.json" with { type: "json" };
+import polishHomeDictionary from "./en-polish-home.json" with { type: "json" };
+import polishAcademyDictionary from "./en-polish-academy.json" with { type: "json" };
+import polishWorksDictionary from "./en-polish-works.json" with { type: "json" };
+import polishPagesDictionary from "./en-polish-pages.json" with { type: "json" };
 export { localizedPath } from "./localized-path.ts";
 export type Locale = "ko" | "en";
 const decodeText = (text: string) =>
@@ -57,6 +61,10 @@ const messages: Record<string, string> = Object.fromEntries(
     ...teamInquiryDictionary,
     ...intakeDictionary,
     ...cardLevelsDictionary,
+    ...polishHomeDictionary,
+    ...polishAcademyDictionary,
+    ...polishWorksDictionary,
+    ...polishPagesDictionary,
   }).map(([key, value]) => [normalizeText(key), value]),
 );
 export function translateText(text: string, locale: string): string {

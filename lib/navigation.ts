@@ -6,42 +6,65 @@ export type NavigationItem = {
 export const home = { href: "/", label: "홈" };
 const english = { href: "/english", label: "영어 학습" };
 const community = { href: "/english/community", label: "학습 커뮤니티" };
-const studio = { href: "/studio", label: "작품·활동" };
-const academy = { href: "/academy", label: "수업·교육 협업" };
-const about = { href: "/about", label: "브랜드 소개" };
-const activity = { href: "/activity", label: "제작·활동 기록" };
-const works = { href: "/works", label: "작품과 펀딩" };
+const works = { href: "/works", label: "추리 게임" };
 const projects = { href: "/mini-projects", label: "웹게임" };
+const activity = { href: "/activity", label: "제작·활동 기록" };
+const studio = { href: "/studio", label: "제작·협업 안내" };
+const academy = { href: "/academy", label: "영어 수업팩" };
+const sample = { href: "/academy/sample", label: "수업 자료 미리보기" };
+const episode = { href: "/episode", label: "수업용 에피소드" };
 const materials = { href: "/materials", label: "수강생 자료실" };
+const about = { href: "/about", label: "트위즈덤 소개" };
 const speaking = { href: "/speaking", label: "TOEIC Speaking · 기존 과정" };
 const login = { href: "/login", label: "학원 관리 로그인" };
 export const contact = { href: "/contact", label: "문의하기" };
 export const journal = { href: "/english/journal", label: "나의 학습" };
+/** The one action the header keeps in view: an academy asking for the free review pack. */
+export const reviewPack = { href: "/academy/pilot#request", label: "무료 검토팩 요청" };
 const review = { href: "/english/review", label: "표현 복습" };
 const design = { href: "/english/about", label: "학습 설계" };
 
-export const primaryNavigation = [home, english, community, studio, academy, about];
+// What the studio makes comes first; the self-study app follows.
+export const primaryNavigation = [home, works, academy, english, about, contact];
 export const studioNavigation = [about, activity, contact];
-export const desktopNavigation = [...primaryNavigation, journal];
+export const desktopNavigation = primaryNavigation;
 export const studyLogin = {
   href: login.href + "?next=" + encodeURIComponent(english.href),
   label: "영어 학습 로그인 →",
 };
 export const secondaryNavigation: Record<string, NavigationItem[]> = {
-  [studio.href]: [works, projects, activity],
-  [academy.href]: [materials, contact],
+  [works.href]: [projects, activity, studio],
+  [academy.href]: [sample, episode, materials],
+  [english.href]: [community, journal],
 };
 export const mobileNavigation = [
-  home, english, community, studio, projects, academy, about, journal,
-  studyLogin,
+  home,
   works,
-  { ...activity, label: "활동 기록" },
+  projects,
+  academy,
   materials,
-  { ...contact, label: "교육·제작 협업 문의" },
+  english,
+  community,
+  journal,
+  { ...activity, label: "활동 기록" },
+  studio,
+  about,
+  { ...contact, label: "프로젝트·교육 문의" },
+  reviewPack,
+  studyLogin,
 ];
-export const footerStudio = [studio, projects, works, activity, about, academy, materials, login];
-export const footerLearning = [english, community, journal, review, design, speaking];
-
+export const footerStudio = [works, projects, activity, studio, about];
+export const footerLearning = [
+  academy,
+  materials,
+  login,
+  english,
+  community,
+  journal,
+  review,
+  design,
+  speaking,
+];
 export const studyLinks = [
   { ...english, label: "학습 홈", icon: "home" },
   { href: "/english/library", label: "콘텐츠 찾기", icon: "search" },
@@ -65,12 +88,12 @@ function normalizePath(path: string) {
 }
 
 const sections = [
-  { item: studio, roots: [projects.href, works.href, activity.href, "/games"] },
+  { item: works, roots: [projects.href, activity.href, studio.href, "/games"] },
   { item: academy, roots: ["/episode", materials.href] },
   { item: english, roots: [speaking.href] },
 ];
 
-// Prefer the nearest visible link (e.g. Activity on mobile, Studio on desktop).
+// Prefer the nearest visible link (e.g. Activity on mobile, Mystery games on desktop).
 export function currentNavigation(pathname: string, items: readonly NavigationItem[]) {
   const path = normalizePath(pathname);
   const within = (root: string) => path === root || path.startsWith(root + "/");

@@ -5,9 +5,12 @@ const html = (path) =>
   readFile(new URL(`../.test-output/pages/${path}.html`, import.meta.url), "utf8");
 test("mini portfolio gives series context without invented release dates or repeated sales copy", async () => {
   const index = await html("mini-projects");
-  assert.match(index, /2026년 2월 시작/);
-  assert.match(index, /두 달에 한 편/);
-  assert.match(index, /이야기 속 사건을 조사하거나 퍼즐·카드·아케이드 게임을 골라/);
+  assert.match(index, /브라우저 바로 실행/);
+  assert.doesNotMatch(index, /무료 공개/);
+  assert.match(index, /설치 없이 브라우저에서 바로 해보는 추리·퍼즐 웹게임입니다/);
+  assert.doesNotMatch(index, /2026년 2월 시작|두 달에 한 편/);
+  assert.ok(index.indexOf('id="last-screening"') < index.indexOf('id="ulleung-marble"'));
+  assert.ok(index.indexOf('id="arcade-games"') < index.indexOf('id="student-games-title"'));
   assert.doesNotMatch(index, /2026년 9월 공개|설치·로그인 없이|계속 개발 중/);
   for (const slug of ["block-stack", "bumper-room", "lane-shift"])
     assert.match(index, new RegExp(`href="/mini-projects/${slug}"`));

@@ -77,6 +77,7 @@ export default async function WorkDetailPage({ params }: Props) {
                 <dd>{t(work.platform)}</dd>
               </div>
             </dl>
+            <p className="work-detail-lead">{t(work.synopsis)}</p>
             <WorkPurchase slug={work.slug} />
             {work.fundingId && !getWorkRetailer(work.slug) && (
               <p className="work-detail-closed">
@@ -100,7 +101,7 @@ export default async function WorkDetailPage({ params }: Props) {
               width={1000}
               height={1000}
               alt={t(work.alt)}
-              sizes="(max-width: 760px) 100vw, 40vw"
+              sizes="(max-width: 760px) 92vw, 44vw"
               priority
             />
           </figure>
@@ -110,17 +111,6 @@ export default async function WorkDetailPage({ params }: Props) {
         <WorkTrailer slug={work.slug} />
 
         <div id="work-content" className="work-content-anchor">
-          {t(
-            !work.officialIntroduction && (
-              <section className="work-detail-story shell" aria-labelledby="work-story-title">
-                <div>
-                  <Kicker>{t("줄거리")}</Kicker>
-                  <h2 id="work-story-title">{t("사건의 시작")}</h2>
-                </div>
-                <p>{t(work.synopsis)}</p>
-              </section>
-            ),
-          )}
 
           {t(
             work.officialIntroduction ? (

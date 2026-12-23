@@ -143,3 +143,17 @@ main a:hover > svg[aria-hidden="true"] {
   transform-origin: left;
   pointer-events: none;
 }
+
+/* Where the browser can drive it, the progress line follows the scroll without script. */
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    transform: scaleX(0);
+    animation: read-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes read-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}

@@ -9,9 +9,9 @@ import {
   currentNavigation,
   desktopNavigation,
   home,
-  journal,
   mobileNavigation,
   primaryNavigation,
+  reviewPack,
   secondaryNavigation,
   studyLogin,
 } from "@/lib/navigation";
@@ -132,7 +132,12 @@ export function Header() {
                         </button>
                         <div className="nav-submenu" id={id} hidden={!open}>
                           {items.map((item) => (
-                            <Link key={item.href} href={item.href} onClick={() => setExpanded(null)}>
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              aria-current={pathname.replace(/^\/en(?=\/|$)/, "") === item.href ? "page" : undefined}
+                              onClick={() => setExpanded(null)}
+                            >
                               {t(item.label)}
                             </Link>
                           ))}
@@ -145,12 +150,8 @@ export function Header() {
           </div>
 
           <div className="nav-actions">
-            <Link
-              className="nav-cta"
-              href={journal.href}
-              aria-current={!isOpen && desktopCurrent === journal.href ? "page" : undefined}
-            >
-              {t(journal.label)}
+            <Link className="nav-cta" href={reviewPack.href}>
+              {t(reviewPack.label)}
               <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
             </Link>
           </div>
@@ -183,7 +184,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className={
-                  link === journal
+                  link === reviewPack
                     ? "mobile-navigation-cta"
                     : link === studyLogin
                       ? "mobile-navigation-login"
@@ -193,7 +194,7 @@ export function Header() {
                 onClick={dismissMenu}
               >
                 {t(link.label)}
-                {link === journal && <ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
+                {link === reviewPack && <ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
               </Link>
             ))}
           </div>

@@ -30,13 +30,16 @@ test("about retains real team history and process without repeating full portfol
 
 test("academy explains pilot status before its materials and keeps working tools", async () => {
   const page = await html("academy");
-  assert.ok(page.indexOf("파일럿 준비 중") < page.indexOf('id="academy-details-title"'));
-  assert.match(page, /게임은 4명이 한 팀이며, 수준별 워크북과 4차시 운영안은 첫 파일럿에서 함께 점검합니다/);
+  assert.ok(page.indexOf("시범 운영 준비 중") < page.indexOf('id="academy-details-title"'));
+  assert.match(page, /게임은 4명이 한 팀이며, 수준별 워크북과 4차시 운영안은 첫 시범 운영에서 함께 점검합니다/);
   assert.match(page, /id="tools"/);
   assert.match(page, /class="dash-preview"/);
   assert.match(page, /href="\/demo"/);
   assert.match(page, /href="\/login"/);
   assert.doesNotMatch(page, /href="#tools"|academy-overview-pilot/);
+  assert.equal((page.match(/class="button button-dark"/g) || []).length, 1);
+  assert.match(page, /id="split-clue"/);
+  assert.match(page, /id="remake-guide-title"/);
 });
 
 test("footer groups destinations without duplicate links and desktop nav omits redundant home", async () => {
@@ -45,7 +48,7 @@ test("footer groups destinations without duplicate links and desktop nav omits r
   const nav = page.match(/<div class="nav-links">([\s\S]*?)<\/div>\s*<div class="nav-actions">/)?.[1];
   assert.ok(nav);
   assert.doesNotMatch(nav, /href="\/"/);
-  assert.match(nav, /브랜드 소개/);
+  assert.match(nav, /트위즈덤 소개/);
   const footer = page.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1];
   assert.ok(footer);
   const hrefs = [...footer.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);

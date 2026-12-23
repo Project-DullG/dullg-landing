@@ -32,9 +32,9 @@ test("renaming the brand does not change contact details, hosting, or historical
 });
 
 test("navigation names describe destinations under the new brand", () => {
-  assert.equal(primaryNavigation.find((item) => item.href === "/studio")?.label, "작품·활동");
+  assert.equal(primaryNavigation.find((item) => item.href === "/works")?.label, "추리 게임");
   for (const navigation of [primaryNavigation, studioNavigation]) {
-    assert.equal(navigation.find((item) => item.href === "/about")?.label, "브랜드 소개");
+    assert.equal(navigation.find((item) => item.href === "/about")?.label, "트위즈덤 소개");
     assert.ok(navigation.every((item) => !/공방 소개|공방 둘러보기|공방 게임/.test(item.label)));
   }
 });

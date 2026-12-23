@@ -1,0 +1,382 @@
+/* "The clue is split four ways."
+   Default: a plain four-step layout that reads top to bottom.
+   Roomy screens with motion allowed: the board holds still while the track
+   scrolls, and the steps arrive in order. Only opacity, transform and
+   stroke-dashoffset move. */
+.section {
+  padding-block: var(--space-section-lg) var(--space-section);
+  background: var(--cream);
+}
+.shell {
+  width: var(--page-inner);
+  margin-inline: auto;
+  min-width: 0;
+}
+.head {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+.kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: var(--type-ui);
+  font-weight: 600;
+}
+.head h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-noto-serif), serif;
+  font-size: var(--title-page);
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: -0.04em;
+}
+.lead {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--type-lead);
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+.track {
+  position: relative;
+}
+.board {
+  position: relative;
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: var(--radius-outer);
+  background: var(--paper-desk);
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-secondary);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+.steps span {
+  margin-right: 6px;
+  color: var(--orange-ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+}
+.scene {
+  margin: 0;
+}
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-paper);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-object);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stamp {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--paper-card);
+  color: var(--orange-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.scene figcaption {
+  margin-top: 12px;
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.scene figcaption strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.seats {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.seat {
+  padding: 16px;
+  border-radius: var(--radius-paper);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper-desk);
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.who strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.who small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.line {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.report {
+  padding: 14px 16px;
+  border-radius: var(--radius-paper);
+  border-top: 2px solid var(--pencil);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
+}
+.report span {
+  color: var(--orange-ink);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+.report p {
+  margin: 6px 0 0;
+  font-family: var(--font-playfair), serif;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.report i {
+  font-style: normal;
+  color: var(--text-muted);
+}
+.note {
+  max-width: 720px;
+  margin: 16px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.7;
+}
+.marks {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 400px) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 18px clamp(20px, 4vw, 56px);
+    align-items: center;
+  }
+  .scene {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .report {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+  .seats {
+    display: contents;
+  }
+  .seat1 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .seat2 {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .seat3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .seat4 {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+@keyframes clue-in {
+  from {
+    opacity: 0.22;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes clue-say {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes clue-mark {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll-driven version. */
+@media (min-width: 761px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track {
+      height: 200vh;
+      view-timeline-name: --split-clue;
+      view-timeline-axis: block;
+    }
+    .sticky {
+      position: sticky;
+      top: calc(var(--header-h) + 14px);
+    }
+    .seat,
+    .report {
+      animation: clue-in linear both;
+      animation-timeline: --split-clue;
+    }
+    .line {
+      animation: clue-say linear both;
+      animation-timeline: --split-clue;
+    }
+    .mark2,
+    .mark3,
+    .mark4 {
+      animation: clue-mark linear both;
+      animation-timeline: --split-clue;
+    }
+    .seat1 {
+      animation-range: contain 8% contain 15%;
+    }
+    .seat2 {
+      animation-range: contain 12% contain 19%;
+    }
+    .seat3 {
+      animation-range: contain 16% contain 23%;
+    }
+    .seat4 {
+      animation-range: contain 20% contain 27%;
+    }
+    .mark2 {
+      animation-range: contain 8% contain 15%;
+    }
+    .seat1 .line,
+    .mark3 {
+      animation-range: contain 36% contain 44%;
+    }
+    .seat2 .line {
+      animation-range: contain 46% contain 54%;
+    }
+    .seat3 .line {
+      animation-range: contain 56% contain 64%;
+    }
+    .seat4 .line {
+      animation-range: contain 66% contain 74%;
+    }
+    .report,
+    .mark4 {
+      animation-range: contain 80% contain 89%;
+    }
+  }
+}
+
+/* IntersectionObserver fallback: the script sets data-enhanced and data-step. */
+.section[data-enhanced="io"] .track {
+  height: 200vh;
+}
+.section[data-enhanced="io"] .sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 14px);
+}
+.section[data-enhanced="io"] .marks {
+  display: grid;
+  grid-template-rows: 0.8fr 1fr 1.4fr 1fr;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.section[data-enhanced="io"] :is(.seat, .report, .line) {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 360ms var(--ease-out);
+}
+.section[data-enhanced="io"] :is(.mark2, .mark3, .mark4) {
+  opacity: 0.4;
+  transition: opacity 240ms var(--ease-out);
+}
+.section[data-enhanced="io"]:is([data-step="2"], [data-step="3"], [data-step="4"]) :is(.seat, .mark2),
+.section[data-enhanced="io"]:is([data-step="3"], [data-step="4"]) :is(.line, .mark3),
+.section[data-enhanced="io"][data-step="4"] :is(.report, .mark4) {
+  opacity: 1;
+  transform: none;
+}
+.section[data-enhanced="io"] :is(.seat2, .seat2 .line) {
+  transition-delay: 90ms;
+}
+.section[data-enhanced="io"] :is(.seat3, .seat3 .line) {
+  transition-delay: 180ms;
+}
+.section[data-enhanced="io"] :is(.seat4, .seat4 .line) {
+  transition-delay: 270ms;
+}
+
+@media print {
+  .track {
+    height: auto !important;
+  }
+  .sticky {
+    position: static !important;
+  }
+}

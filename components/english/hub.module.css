@@ -1007,12 +1007,6 @@
     scroll-snap-type: none;
   }
 }
-.studyTitle {
-  margin: 16px 0 4px;
-  font-size: 18px;
-  line-height: 1.5;
-  letter-spacing: -0.03em;
-}
 .hub[data-home="true"] .headline h1 {
   text-wrap: balance;
   word-break: keep-all;
@@ -1022,5 +1016,38 @@
     font-size: 28px;
     line-height: 1.28;
   }
-  .studyTitle { font-size: 16px; margin-top: 8px; }
+}
+
+/* On the home page this is one section among several: a heading, the next lesson, a way in. */
+.hub[data-home="true"] {
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--study-line);
+}
+.hub[data-home="true"] .welcome {
+  align-items: end;
+  margin: 0 0 24px;
+  padding-top: 0;
+}
+.hub[data-home="true"] .headline h2 {
+  margin: 6px 0 8px;
+  font-family: var(--font-noto-serif), serif;
+  font-size: var(--title-section);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+}
+.hub[data-home="true"] .headline p {
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.allLink {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
+}
+@media (max-width: 760px) {
+  .allLink {
+    grid-area: auto;
+  }
 }

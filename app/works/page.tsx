@@ -13,7 +13,7 @@ import { MysteryGuideDetails } from "@/components/mystery-guide";
 import { MysteryGuideEasy } from "@/components/mystery-guide-easy";
 import { pageMetadata } from "@/lib/metadata";
 import { currentWorks, getWorkStatus, publishedWorks } from "@/lib/works";
-import { StudentGameShowcase } from "@/components/student-game-showcase";
+import { WorkBoxShelf } from "@/components/work-box-shelf";
 export async function generateMetadata() {
   return localizeMetadata(pageMetadata("/works", { title: "작품과 펀딩", ogImage: "/assets/og/twisdom-site.png" }));
 }
@@ -28,17 +28,46 @@ export default function WorksPage() {
     getFundingProject("projectdg1"),
     ...(live ? [] : [currentFunding]),
   ];
+  const shelf = publishedWorks();
+  const physical = shelf.filter((work) => work.platform === "실물 보드게임").length;
+  const raised = fundingArchive.reduce((sum, p) => sum + toNumber(p.amount), 0);
   return (
     <PageFrame>
       <PageIntro
         title={t("머더미스터리 작품")}
-        description="여럿이 둘러앉아 대본을 나눠 읽고 범인을 찾는 추리 연극 상자입니다. 작품마다 인원과 시간, 줄거리를 확인하세요."
+        description="각자 인물이 되어 대본을 읽고 범인을 찾는 추리 게임입니다. 인원, 시간, 줄거리를 한눈에 비교할 수 있습니다."
       >
         <a href="#first-time">{t("처음이신가요?")}</a>
+        <a href="#work-shelf-title">{t("작품 선반")}</a>
         <a href="#work-list-title">{t("작품 목록")}</a>
         <a href="#funding-archive-title">{t("펀딩 기록")}</a>
       </PageIntro>
 
+      <section className="works-summary shell" aria-label={t("머더미스터리 펀딩 기록")}>
+        <dl>
+          <div>
+            <dt>{t("공개한 머더미스터리")}</dt>
+            <dd>{t(`실물 보드게임 ${physical}편 · 앱 수록 ${shelf.length - physical}편`)}</dd>
+          </div>
+          <div>
+            <dt>{t("텀블벅 머더미스터리 펀딩")}</dt>
+            <dd>{t(`${fundingArchive.length}회 모두 성공`)}</dd>
+          </div>
+          <div>
+            <dt>{t("머더미스터리 펀딩 기록")}</dt>
+            <dd>
+              <a href="#funding-archive-title">
+                {t(`모인 금액 합계 ${raised.toLocaleString("ko-KR")}원`)}
+                <ArrowRight size={16} weight="bold" aria-hidden="true" />
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <MysteryGuideEasy>
+        <MysteryGuideDetails />
+      </MysteryGuideEasy>
       {t(
         live && (
           <section className="live-funding" aria-labelledby="live-funding-title">
@@ -111,7 +140,10 @@ export default function WorksPage() {
         ),
       )}
 
-      <section className="work-ledger shell" aria-labelledby="work-list-title">
+      <WorkBoxShelf />
+
+      <section className="work-ledger" aria-labelledby="work-list-title">
+        <div className="shell">
         <SectionHead className="work-ledger-head" id="work-list-title" title={t("작품 목록")} />
         <div className="portfolio-list" data-stagger>
           {t(
@@ -124,7 +156,7 @@ export default function WorksPage() {
                       width={1000}
                       height={1000}
                       alt={t(work.alt)}
-                      sizes="(max-width: 600px) 104px, (max-width: 900px) 180px, 240px"
+                      sizes="(max-width: 600px) 104px, 132px"
                     />
                   </Link>
                 </figure>
@@ -151,13 +183,8 @@ export default function WorksPage() {
             )),
           )}
         </div>
+        </div>
       </section>
-
-      <MysteryGuideEasy>
-        <MysteryGuideDetails />
-      </MysteryGuideEasy>
-
-      <StudentGameShowcase />
 
       <section className="funding-archive shell" aria-labelledby="funding-archive-title">
         {/* keeps a grid-item box; see SectionHead */}
@@ -174,11 +201,11 @@ export default function WorksPage() {
           <div>
             <dt>{t("모인 금액 합계")}</dt>
             <dd>
-              <CountUp value={fundingArchive.reduce((sum, p) => sum + toNumber(p.amount), 0)} suffix="원" />
+              <CountUp value={raised} suffix="원" />
             </dd>
           </div>
           <div>
-            <dt>{t("펀딩별 후원자 합계")}</dt>
+            <dt>{t("펀딩 참여 합계 (중복 포함)")}</dt>
             <dd>
               <CountUp value={fundingArchive.reduce((sum, p) => sum + toNumber(p.backers), 0)} suffix="명" />
             </dd>

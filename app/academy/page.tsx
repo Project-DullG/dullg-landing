@@ -1,7 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
-import { useLocale } from "next-intl";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { DashboardPreview } from "@/components/dashboard-preview";
 import { PageFrame } from "@/components/site";
@@ -10,7 +9,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { RemakeGuide } from "@/components/remake-guide";
 import { DebateScene } from "@/components/debate-scene";
 import { HeroStack } from "@/components/hero-stack";
-import { GoingHomeScenes } from "@/components/going-home-scenes";
+import { SplitClueScroll } from "@/components/split-clue-scroll";
+import { AcademyFold } from "@/components/academy-fold";
 import { AcademyReasons, ClassroomRecord, StudentArtifacts } from "@/components/academy-appeal";
 import styles from "./overview.module.css";
 export async function generateMetadata() {
@@ -28,7 +28,7 @@ const pathways = [
     href: "/academy/sample",
   },
   { title: "수업용 에피소드", body: "첫 사건의 배경과 등장인물", href: "/episode" },
-  { title: "파일럿 운영 안내", body: "진행 절차·운영 조건·검토팩 요청", href: "/academy/pilot" },
+  { title: "시범 운영 안내", body: "진행 절차·운영 조건·검토팩 요청", href: "/academy/pilot" },
 ];
 const pack = [
   {
@@ -45,24 +45,24 @@ const pack = [
   },
   {
     name: "교실용 진행 화면",
-    body: "같은 와이파이에서 학생 휴대폰으로 라운드를 진행하는 화면입니다. 검토팩에는 들어가지 않으며, 첫 파일럿에서 교실 운영을 시험합니다.",
+    body: "같은 와이파이에서 학생 휴대폰으로 라운드를 진행하는 화면입니다. 검토팩에는 들어가지 않으며, 첫 시범 운영에서 교실 운영을 시험합니다.",
     status: "준비 중",
   },
 ];
+const reviewPack = ["1p 소개서", "4차시 커리큘럼", "학생용 단서 카드", "교사용 진행안 샘플", "운영 체크리스트"];
 const tools = [
   ["학원생과 반", "학생 정보를 등록하고 반에 배정합니다."],
   ["성적과 참여도", "시험·차시별 점수, 참여도와 메모를 남깁니다."],
-  ["리포트", "미스터리 수업 기록의 반별 평균을 한눈에 봅니다."],
+  ["반별 요약", "미스터리 수업 기록의 반별 평균을 한눈에 봅니다."],
   ["학생 본인 조회", "연결된 학생은 자기 성적을 확인합니다."],
 ];
 export default function AcademyPage() {
   const t = useText();
-  const en = useLocale() === "en";
   return (
     <PageFrame>
       <section className={`shell ${styles.hero}`} aria-labelledby="academy-title">
         <div data-hero>
-          <p className={styles.status}>{t("파일럿 준비 중")}</p>
+          <p className={styles.status}>{t("시범 운영 준비 중 · 무료 검토팩 요청 받는 중")}</p>
           <h1 id="academy-title">
             {t("영어 단서를 읽고")}
             <br />
@@ -71,31 +71,44 @@ export default function AcademyPage() {
           <p className={styles.workTitle}>{t(episodeTitle)}</p>
           <p className={styles.lead}>
             {t(
-              "네 학생 중 한 명을 맡아 영어 단서를 읽고 서로 질문합니다. 카드 내용을 근거로 친구의 추리를 따지고, 마지막에는 자기 판단과 근거를 영어로 정리합니다.",
+              "학생 4명이 한 팀이 되어 영어 단서 카드를 나눠 읽고 토론으로 사건을 풉니다. 마지막 4차시에는 각자 찾은 근거로 영어 사건 보고서를 씁니다.",
             )}
           </p>
-          <p className={styles.notice}>
-            {t(
-              "인물 시트·한영 단서 카드·안내 영상을 미리 볼 수 있습니다. 게임은 4명이 한 팀이며, 수준별 워크북과 4차시 운영안은 첫 파일럿에서 함께 점검합니다.",
-            )}
-          </p>
+          <ul className={styles.chips} aria-label={t("수업 대상과 구성")}>
+            <li>{t("초6~중1")}</li>
+            <li>{t("4명 1팀")}</li>
+            <li>{t("4차시")}</li>
+            <li>{t("수준별 워크북 Level 1~3")}</li>
+          </ul>
           <div className={styles.actions}>
             <Link className="button button-dark" href="/academy/pilot#request">
               {t("무료 검토팩 요청")}
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <Link href="/academy/sample">{t("자료 미리보기 →")}</Link>
+            <Link href="/academy/sample">
+              {t("수업 자료 미리보기")}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
+          <div className={styles.review}>
+            <p>{t("무료 검토팩에 들어 있는 것")}</p>
+            <ul>
+              {reviewPack.map((item) => (
+                <li key={item}>{t(item)}</li>
+              ))}
+            </ul>
+            <small>{t("구매나 시범 운영 참여 의무는 없습니다.")}</small>
+          </div>
+          <p className={styles.notice}>
+            {t(
+              "인물 시트·한영 단서 카드·안내 영상을 미리 볼 수 있습니다. 게임은 4명이 한 팀이며, 수준별 워크북과 4차시 운영안은 첫 시범 운영에서 함께 점검합니다.",
+            )}
+          </p>
           <nav className="section-jumps" aria-label={t("수업 살펴보기")}>
             <Link href="/academy/curriculum">{t("4차시 흐름")}</Link>
             <a href="#debate">{t("토론 예시")}</a>
             <Link href="/episode#reasoning" prefetch={false}>{t("한 줄 추리")}</Link>
           </nav>
-          <p className={styles.packNote}>
-            {t(
-              "무료 검토팩: 1p 소개서 · 4차시 커리큘럼 · 학생용 단서 카드 · 교사용 진행안 샘플 · 운영 체크리스트. 구매나 파일럿 참여 의무는 없습니다.",
-            )}
-          </p>
         </div>
         <HeroStack
           coverAlt={t(`${episodeFullTitle} 규칙서 표지`)}
@@ -116,9 +129,12 @@ export default function AcademyPage() {
         <div className={styles.packHead}>
           <p className={styles.label}>{t("수업팩 구성")}</p>
           <h2 id="academy-pack-title">{t("한 사건으로 네 번의 수업을 운영하는 데 필요한 것")}</h2>
-          <Link className="button button-dark" href="/academy/pilot#request">
-            {t("무료 검토팩 요청")}
-            <ArrowRight size={17} aria-hidden="true" />
+          <p className={styles.packLead}>
+            {t("교사 한 명이 30분 안에 준비해 진행하는 것을 목표로 묶었습니다.")}
+          </p>
+          <Link className={styles.packLink} href="/academy/sample">
+            {t("수업 자료 미리보기")}
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
         <ol className={styles.packList} data-stagger>
@@ -134,22 +150,10 @@ export default function AcademyPage() {
           ))}
         </ol>
       </section>
-      <GoingHomeScenes />
-      <AcademyReasons />
+      <SplitClueScroll />
       <DebateScene />
       <StudentArtifacts />
-      <aside className={`shell ${styles.reasoning}`}>
-        <div>
-          <h2>{en ? "What made you change your mind?" : "어떤 단서가 판단을 바꿨나요?"}</h2>
-          <p>{en ? "Did the keys go missing at 7:10? Read one more line and compare your choices." : "7시 10분, 열쇠가 사라진 걸까요? 기록 한 줄을 더 읽고 처음 판단과 비교해 보세요."}</p>
-        </div>
-        <Link href="/episode#reasoning" prefetch={false}>
-          {en ? "Try the exercise" : "한 줄 추리 해보기"}
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-      </aside>
       <ClassroomRecord />
-      <RemakeGuide />
       <section className={`shell ${styles.details}`} aria-labelledby="academy-details-title">
         <h2 id="academy-details-title">{t("수업 자료와 4차시 운영안")}</h2>
         <div className={styles.paths} data-stagger>
@@ -166,36 +170,71 @@ export default function AcademyPage() {
           )}
         </div>
       </section>
+      <div className={styles.more}>
+        <AcademyFold
+          className={styles.fold}
+          summary={
+            <span className={`shell ${styles.foldSummary}`}>
+              <span>
+                <strong>{t("왜 추리 게임으로 가르치나요 · 원작 게임 안내")}</strong>
+                <small>{t("수업 원리, 안내 영상 2편, 영어 수준별 카드 구성")}</small>
+              </span>
+              <CaretDown size={20} aria-hidden="true" />
+            </span>
+          }
+        >
+          <AcademyReasons />
+          <RemakeGuide />
+          <p className={`shell ${styles.foldNext}`}>
+            <Link href="/episode">
+              {t("사건의 배경과 사라진 두 열쇠는 에피소드 01에서 봅니다")}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </p>
+        </AcademyFold>
+      </div>
       <section className={styles.tools} id="tools" aria-labelledby="academy-tools-title">
-        <div className={`shell ${styles.toolsGrid}`}>
-          <div>
-            <p className={styles.label}>{t("학원 관리 도구")}</p>
-            <h2 id="academy-tools-title">{t("학원생\u00B7반\u00B7성적 관리")}</h2>
-            <p className={styles.lead}>
-              {t(
-                "학생 등록부터 성적 조회까지 예시 화면에서 살펴보세요. 체험 화면은 가상 학생 데이터를 사용합니다.",
-              )}
-            </p>
-            <dl className={styles.toolList}>
-              {t(
-                tools.map(([title, body]) => (
-                  <div key={title}>
-                    <dt>{t(title)}</dt>
-                    <dd>{t(body)}</dd>
-                  </div>
-                )),
-              )}
-            </dl>
-            <div className={styles.actions}>
-              <Link className="button button-dark" href="/demo">
-                {t("학원 관리 체험")}
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <Link href="/login">{t("학원 관리 로그인 →")}</Link>
+        <AcademyFold
+          className={styles.fold}
+          summary={
+            <span className={`shell ${styles.foldSummary}`}>
+              <span>
+                <strong id="academy-tools-title">{t("학원생\u00B7반\u00B7성적 관리")}</strong>
+                <small>{t("수업팩과 따로 시험 중인 학원 관리 도구입니다. 예시 화면을 펼쳐 봅니다.")}</small>
+              </span>
+              <CaretDown size={20} aria-hidden="true" />
+            </span>
+          }
+        >
+          <div className={`shell ${styles.toolsGrid}`}>
+            <div>
+              <p className={styles.label}>{t("학원 관리 도구")}</p>
+              <p className={styles.lead}>
+                {t(
+                  "학생 등록부터 성적 조회까지 예시 화면에서 살펴보세요. 체험 화면은 가상 학생 데이터를 사용합니다.",
+                )}
+              </p>
+              <dl className={styles.toolList}>
+                {t(
+                  tools.map(([title, body]) => (
+                    <div key={title}>
+                      <dt>{t(title)}</dt>
+                      <dd>{t(body)}</dd>
+                    </div>
+                  )),
+                )}
+              </dl>
+              <div className={styles.actions}>
+                <Link className="button button-outline" href="/demo">
+                  {t("학원 관리 체험")}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <Link href="/login">{t("학원 관리 로그인 →")}</Link>
+              </div>
             </div>
+            <DashboardPreview />
           </div>
-          <DashboardPreview />
-        </div>
+        </AcademyFold>
       </section>
     </PageFrame>
   );

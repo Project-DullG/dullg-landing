@@ -3,49 +3,58 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 16px;
+  margin-top: 4px;
+  color: var(--accent);
   font-size: 14px;
   font-weight: 600;
 }
 .about-brand {
-  padding: 0 0 var(--space-section);
+  padding: var(--space-section) 0;
   display: grid;
-  grid-template-columns: minmax(280px, 0.72fr) 1.28fr;
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
 }
 .about-brand figure {
-  margin: 0;
+  margin: 8px 0 0;
 }
 .about-brand figure img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3/5;
   display: block;
   object-fit: cover;
   object-position: top;
+  border-radius: var(--radius-paper);
   background: #142344;
+  box-shadow: var(--shadow-paper);
 }
 .about-brand figcaption {
-  margin-top: 10px;
+  margin-top: 12px;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: keep-all;
 }
 .about-brand h2 {
-  margin: 14px 0 22px;
-  font-size: var(--title-section);
-  line-height: 1.2;
-  letter-spacing: -0.055em;
+  margin: 14px 0 24px;
+  font-family: var(--font-noto-serif), serif;
+  font-size: var(--title-page);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
 }
 .about-brand > div > p {
-  max-width: 590px;
-  margin: 0 0 32px;
-  color: #686d69;
-  font-size: 16px;
+  max-width: 640px;
+  margin: 0 0 20px;
+  color: var(--ink-secondary);
+  font-size: var(--type-lead);
   line-height: 1.8;
   word-break: keep-all;
 }
 .about-brand dl {
-  margin: 0;
+  max-width: 640px;
+  margin: 24px 0 0;
   border-top: 1px solid #1a1c1a;
 }
 .about-brand dl div {
@@ -53,26 +62,23 @@
   display: grid;
   grid-template-columns: 100px 1fr;
   gap: 16px;
-  border-bottom: 1px solid #e2e5e1;
-  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
 }
 .about-brand dt {
   color: var(--text-muted);
 }
 .about-brand dd {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
+  word-break: keep-all;
 }
 @media (max-width: 760px) {
   .about-brand {
-    padding-bottom: 72px;
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
   .about-brand figure {
-    width: min(82%, 320px);
-  }
-  .about-brand h2 {
-    font-size: var(--title-section);
+    width: min(52%, 200px);
   }
 }

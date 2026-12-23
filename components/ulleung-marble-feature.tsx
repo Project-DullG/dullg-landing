@@ -2,12 +2,12 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import styles from "./ulleung-marble-feature.module.css";
 
-export function UlleungMarbleFeature() {
+export function UlleungMarbleFeature({ stacked = false }: { stacked?: boolean }) {
   const en = useLocale() === "en";
   return (
-    <article id="ulleung-marble" className={styles.card}>
+    <article id="ulleung-marble" className={stacked ? `${styles.card} ${styles.stacked}` : styles.card}>
       <a className={styles.picture} href="/games/ulleung-marble" tabIndex={-1} aria-hidden="true">
-        <Image src="/ulleung-marble/assets/v07/promo/table-spread.webp" width={1600} height={900} alt="" sizes="(max-width: 760px) 100vw, 55vw" />
+        <Image src="/ulleung-marble/assets/v07/promo/table-spread.webp" width={1600} height={900} alt="" sizes={stacked ? "(max-width: 900px) 100vw, 560px" : "(max-width: 760px) 100vw, 55vw"} />
       </a>
       <div className={styles.body}>
         <p className={styles.tag}>{en ? "TRAVEL BOARD GAME · 4–8 PLAYERS · KOREAN" : "울릉도·독도 여행 보드게임 · 4–8명"}</p>

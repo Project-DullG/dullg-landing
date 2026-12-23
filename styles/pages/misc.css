@@ -362,48 +362,80 @@
   }
 }
 .contact-main {
-  padding: 80px 0;
-  border-top: 1px solid var(--line);
+  padding: 8px 0 var(--space-section);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
 }
 .contact-email-block {
-  padding-right: 40px;
-  border-right: 1px solid var(--line);
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
 }
 .contact-email-link {
   display: block;
-  font-size: clamp(22px, 3vw, 38px);
+  font-size: clamp(22px, 3vw, 36px);
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #1e5c5c;
-  margin: 16px 0 20px;
-  line-height: 1.1;
+  color: var(--accent);
+  margin: 12px 0 8px;
+  line-height: 1.2;
   word-break: break-all;
   text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: rgba(30, 92, 92, 0.3);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: rgba(40, 99, 80, 0.3);
 }
 .contact-email-link:hover {
-  text-decoration-color: #1e5c5c;
+  text-decoration-color: var(--accent);
 }
 .contact-email-block p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: rgba(17, 20, 18, 0.62);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
   margin: 0;
   word-break: keep-all;
 }
-.contact-what-to-include h2 {
-  font-size: clamp(22px, 2.5vw, 34px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
-  margin: 12px 0 28px;
+/* The right column is a preview of the mail to write. */
+.contact-letter {
+  padding: 28px 28px 24px;
+  border-top: 2px solid var(--pencil);
+  border-radius: var(--radius-card);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-paper);
 }
-.contact-what-to-include h2 span {
-  color: #1e5c5c;
+.contact-letter h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.45;
+  margin: 0 0 18px;
+  word-break: keep-all;
+}
+.contact-letter-head {
+  margin: 0 0 4px;
+  border-block: 1px solid var(--line);
+}
+.contact-letter-head div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+}
+.contact-letter-head div + div {
+  border-top: 1px solid var(--line);
+}
+.contact-letter-head dt {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.contact-letter-head dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 .contact-items {
   list-style: none;
@@ -411,39 +443,58 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
 }
 .contact-items li {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line-strong);
 }
 .contact-items li:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 .contact-items li b {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .contact-items li span {
-  font-size: 13px;
-  color: rgba(17, 20, 18, 0.64);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  word-break: keep-all;
+}
+.contact-pack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 20px 0 0;
+  padding: 8px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--page);
+  font-size: 15px;
+  word-break: keep-all;
+}
+.contact-pack a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 700;
 }
 @media (max-width: 760px) {
   .contact-main {
     grid-template-columns: 1fr;
-    gap: 50px;
-    padding: 60px 0;
+    gap: 36px;
   }
-  .contact-email-block {
-    padding-right: 0;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 50px;
+  .contact-letter {
+    padding: 22px 20px 20px;
   }
 }
 .privacy-hero h1 {
@@ -464,17 +515,12 @@ html body .sitemap-hero h1 {
   font-size: clamp(40px, 4.6vw, 56px);
   line-height: 1.16;
 }
-html body .contact-main {
-  border-top: 1px solid #171917;
-}
-html body .contact-email-link {
-  color: #344c41;
-}
-.contact-response {
-  margin: 8px 0 20px;
+.contact-email-block .contact-response {
+  margin: 0 0 4px;
   font-size: 14px;
   color: var(--text-muted);
 }
+
 @media (max-width: 760px) {
   .contact-email-link {
     min-height: 44px;
@@ -544,4 +590,8 @@ html body .section-kicker {
 .contact-social p {
   margin: 4px 0 6px;
   font-size: 15px;
+}
+.contact-social .text-link {
+  color: var(--accent);
+  font-weight: 600;
 }

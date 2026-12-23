@@ -52,7 +52,7 @@ export default function EpisodePage() {
   return (
     <PageFrame>
       {/* ── HERO — split with case file cover ── */}
-      <section lang={en ? "en" : "ko"} className={playable ? `ep-hero-split shell ${roomStyles.spread}` : "ep-hero-split shell"}>
+      <section lang={en ? "en" : "ko"} className={playable ? `ep-hero-split shell ${roomStyles.spread}` : "ep-hero-split ep-hero-file shell"}>
         <div className="ep-hero-copy">
           <SectionHead
             as="h1"
@@ -79,9 +79,9 @@ export default function EpisodePage() {
           </div>
           {playable ? <EpisodeRoomEntry /> : (
             <div className={roomStyles.resources}>
-              <Link className="button button-dark ep-hero-cta" href="/academy#remake-guide-title">
-                {t("시놉시스·룰 설명 영상 보기")}
-              </Link>
+              <a className="button button-outline ep-hero-cta" href="#episode-trailer">
+                {t("게임 소개 영상 보기")}
+              </a>
               <a className={roomStyles.rules} href="#reasoning">{en ? "Solve a mystery solo without a room code" : "방 번호 없이 혼자 추리하기"}</a>
             </div>
           )}
@@ -95,14 +95,24 @@ export default function EpisodePage() {
               <figcaption>{cast.map((student) => <span key={student.num}>{t(student.name)}</span>)}</figcaption>
             </figure>
           ) : (
-          <Image
-            src="/assets/academy-remake/cover.webp"
-            alt={t(`${episodeTitle} 규칙서 표지`)}
-            width={944}
-            height={1330}
-            sizes="(max-width: 760px) 82vw, 38vw"
-            priority
-          />
+            <ul className="ep-hero-files" aria-label={t("재시험을 치르러 온 네 학생")}>
+              {cast.map((student) => (
+                <li key={student.num}>
+                  <Image
+                    src={student.image}
+                    alt=""
+                    width={500}
+                    height={500}
+                    sizes="(max-width: 760px) 42vw, 210px"
+                    priority
+                  />
+                  <span>
+                    <b>{student.num}</b>
+                    {t(student.name)}
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </section>
@@ -116,9 +126,9 @@ export default function EpisodePage() {
           <div className="ep-setting-copy">
             <Kicker>{t("사건이 시작된 장소")}</Kicker>
             <h2>
-              {t("네 사람이 있던")}
+              {t("사건이 벌어진")}
               <br />
-              <span>{t("학원 3층입니다.")}</span>
+              <span>{t("학원 3층")}</span>
             </h2>
             <p>
               {t(
@@ -152,13 +162,7 @@ export default function EpisodePage() {
         <SectionHead
           className="ep-cast-head"
           kicker="재시험을 치르러 온 네 학생"
-          title={t(
-            <>
-              {t("열쇠를 찾아야 하는")}
-              <br />
-              <em>{t("네 사람입니다.")}</em>
-            </>,
-          )}
+          title={t("열쇠를 찾아야 하는 네 학생")}
         />
         <div className="ep-cast-grid">
           {t(
@@ -185,37 +189,20 @@ export default function EpisodePage() {
 
       <EpisodeRounds />
 
-      {/* ── LESSON FLOW ── */}
-      <section className="ep-flow shell">
-        <SectionHead
-          className="ep-flow-head"
-          kicker="네 번의 수업으로 푸는 사건"
-          title={t(
-            <>
-              {t("한 차시에")}
-              <br />
-              <em>{t("한 단계씩 풉니다.")}</em>
-            </>,
-          )}
-        />
-        <div className="ep-steps">
-          {t(
-            curriculum.map((item) => (
-              <div className="ep-step" key={item.session}>
-                <div className="ep-step-head">
-                  <b className="ep-step-num">{t(item.session)}</b>
-                  <span className="ep-step-label">{t(item.label)}</span>
-                </div>
-                <h3>{t(item.title)}</h3>
-                <p>{t(item.body)}</p>
-                <span className="ep-output">
-                  {t("결과물 \u00B7")}
-                  {t(item.output)}
-                </span>
-              </div>
-            )),
-          )}
-        </div>
+      {/* ── LESSON FLOW — one line, details live on the curriculum page ── */}
+      <section className="ep-flow ep-flow-line shell" aria-labelledby="episode-flow-title">
+        <h2 id="episode-flow-title">{t("네 번의 수업으로 풉니다")}</h2>
+        <ol>
+          {curriculum.map((item) => (
+            <li key={item.session}>
+              <b>{item.session}</b>
+              {t(item.title)}
+            </li>
+          ))}
+        </ol>
+        <Link className="text-link" href="/academy/curriculum">
+          {t("4차시 수업 흐름 보기")}
+        </Link>
       </section>
 
       <section className={`shell ${trailerStyles.section}`} aria-labelledby="episode-trailer-heading">
@@ -230,9 +217,9 @@ export default function EpisodePage() {
             kicker="실제 제작 자료 확인"
             title={t(
               <>
-                {t("자료를 먼저")}
+                {t("단서 카드와 진행안을")}
                 <br />
-                <span>{t("직접 확인하세요.")}</span>
+                <span>{t("먼저 받아 보세요")}</span>
               </>,
             )}
             lead="단서 카드와 교사용 진행안, 결과물 예시를 시제품으로 묶어 보내드립니다. 현재 검토용 샘플은 무료입니다."
@@ -241,7 +228,7 @@ export default function EpisodePage() {
         <div className="ep-cta-actions">
           <ArrowButton>{t("무료 검토팩 요청")}</ArrowButton>
           <Link className="text-link" href="/academy/sample">
-            {t("자료 미리 보기 →")}
+            {t("수업 자료 미리보기")}
           </Link>
         </div>
       </section>

@@ -4,18 +4,27 @@ import Link from "@/components/i18n/link";
 import { useText } from "@/lib/i18n/use-text";
 import { featuredGames, type FeaturedGameId } from "@/lib/featured-games";
 import styles from "./game-feature.module.css";
-export function GameFeature({ id, play = false }: { id: FeaturedGameId; play?: boolean }) {
+export function GameFeature({
+  id,
+  play = false,
+  stacked = false,
+}: {
+  id: FeaturedGameId;
+  play?: boolean;
+  /** Picture on top, for a two-up showcase. */
+  stacked?: boolean;
+}) {
   const t = useText();
   const game = featuredGames[id];
   const href = play ? game.play.href : game.href;
   const label = t(play ? game.play.label : "게임 살펴보기");
   return (
-    <article id={id} className={styles.card}>
+    <article id={id} className={stacked ? `${styles.card} ${styles.stacked}` : styles.card}>
       <Image
         className={styles.art}
         {...game.image}
         alt={t(game.image.alt)}
-        sizes="(max-width:700px) 100vw, 55vw"
+        sizes={stacked ? "(max-width: 900px) 100vw, 560px" : "(max-width:700px) 100vw, 55vw"}
       />
       <div className={styles.body}>
         <span className={styles.tag}>{t(game.tag)}</span>

@@ -22,7 +22,7 @@ export default function MiniProjectsPage() {
     },
     {
       id: "arcade-games",
-      title: "아케이드 게임",
+      title: "짧은 미니 게임",
       projects: miniProjects.filter((p) => isArcadeGame(p.slug) || p.category === "arcade"),
     },
   ];
@@ -30,24 +30,24 @@ export default function MiniProjectsPage() {
     <PageFrame>
       <PageIntro
         title={t("웹게임 · 미니 프로젝트")}
-        description="트위즈덤이 만든 웹게임입니다. 이야기 속 사건을 조사하거나 퍼즐·카드·아케이드 게임을 골라 플레이해 보세요."
+        description="설치 없이 브라우저에서 바로 해보는 추리·퍼즐 웹게임입니다."
       >
         <span className={styles.seriesMeta}>
-          <span>{t("2026년 2월 시작")}</span>
-          <span>{t("두 달에 한 편 제작 목표")}</span>
+          <span>{t("브라우저 바로 실행")}</span>
         </span>
       </PageIntro>
       <nav className="shell section-jumps" aria-label={t("웹게임")}>
-        <a href="#student-games-title">{t("학생 작품")}</a>
-        <a href="#ulleung-marble">{t("울릉마블")}</a>
         <a href="#last-screening">{t("잔향 탐정")}</a>
-        <a href="#puzzle-games">{t("퍼즐")}</a>
-        <a href="#arcade-games">{t("아케이드")}</a>
+        <a href="#ulleung-marble">{t("울릉마블")}</a>
+        <a href="#puzzle-games">{t("퍼즐·카드")}</a>
+        <a href="#arcade-games">{t("미니 게임")}</a>
+        <a href="#student-games-title">{t("학생 작품")}</a>
       </nav>
-      <StudentGameShowcase />
+      <section className={`shell ${styles.showcase}`} aria-label={t("대표 웹게임")}>
+        <GameFeature id="last-screening" stacked />
+        <UlleungMarbleFeature stacked />
+      </section>
       <div className={`shell ${styles.collection}`}>
-        <UlleungMarbleFeature />
-        <GameFeature id="last-screening" />
         {t(
           groups.map((group) => (
             <section className={styles.group} aria-labelledby={group.id} key={group.id}>
@@ -63,6 +63,7 @@ export default function MiniProjectsPage() {
           )),
         )}
       </div>
+      <StudentGameShowcase />
     </PageFrame>
   );
 }

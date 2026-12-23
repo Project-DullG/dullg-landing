@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 
-test("the restored course preview keeps its two-column image layout", async () => {
+test("the studio course band keeps its rulebook cover in a fixed grid column", async () => {
   const css = await readFile("styles/pages/home.css", "utf8");
   assert.match(
     css,
-    /\.brand-education-cards\s*\{[^}]*display: grid;[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
+    /\.brand-education-band\s*\{[^}]*display: grid;[^}]*grid-template-columns: 112px minmax\(0, 1fr\) auto;/,
   );
-  assert.match(css, /\.brand-education-cards img\s*\{[^}]*width: 100%;[^}]*height: auto;/);
+  assert.match(css, /\.brand-education-band > img\s*\{[^}]*width: 100%;[^}]*height: auto;/);
 });
 
 test("English home and studio preserve the films, course, and retired-content boundaries", async () => {

@@ -191,9 +191,6 @@ html[lang="en"] .nav-links {
 .button-light:hover {
   background: #e9eeeb;
 }
-.button span {
-  margin-left: 8px;
-}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -478,12 +475,60 @@ html[lang="en"] .nav-links {
 .nav-group button[aria-expanded="true"] svg { transform: rotate(180deg); }
 .nav-submenu {
   position: absolute;
-  top: 100%;
+  top: calc(100% - 6px);
   left: -16px;
-  min-width: 168px;
+  min-width: 184px;
   background: white;
   border: 1px solid var(--line);
-  padding: 8px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-paper);
+  padding: 6px;
+  color: var(--ink-secondary);
+  animation: menu-drop 180ms var(--ease-out) backwards;
 }
-.nav-submenu a { display: flex; min-height: 44px; padding: 0 8px; }
+.nav-submenu a { display: flex; min-height: 44px; padding: 0 10px; border-radius: 6px; }
+.nav-submenu a[aria-current="page"]::after { content: none; }
 .nav-submenu a:hover, .nav-submenu a:focus-visible { background: #f7f5ef; }
+
+/* Menus open with a short drop instead of snapping in. */
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (hover: hover) and (min-width: 1201px) {
+  .nav-group:hover > .nav-submenu[hidden] {
+    display: block;
+  }
+}
+@media (max-width: 1200px) {
+  .mobile-navigation.is-open {
+    box-shadow: var(--shadow-paper);
+    animation: menu-drop 200ms var(--ease-out) backwards;
+  }
+  .mobile-navigation-backdrop {
+    animation: menu-fade 200ms var(--ease-out) backwards;
+  }
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.button:active {
+  transform: scale(0.985);
+}
+.text-link,
+.section-jumps a {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: rgba(40, 99, 80, 0.42);
+}
+.text-link:hover,
+.section-jumps a:hover {
+  text-decoration-color: var(--accent);
+}

@@ -98,10 +98,12 @@ test('기본 테이블은 물리 구성품만 다루고 기존 안내형 진행�
 
 test('전체 작품 페이지와 학생 작품 모음에서 세 게임 소개와 테이블로 이어진다', () => {
   const works = read(join(root, 'app/works/page.tsx'));
+  const webGames = read(join(root, 'app/mini-projects/page.tsx'));
   const showcase = read(join(root, 'components/student-game-showcase.tsx'));
   const collection = read(join(gamesRoot, 'index.html'));
   const catalog = read(join(root, 'lib/student-games.ts'));
-  assert.match(works, /<StudentGameShowcase\s*\/>/);
+  assert.match(webGames, /<StudentGameShowcase\s*\/>/);
+  assert.doesNotMatch(works, /StudentGameShowcase/);
   assert.match(showcase, /studentGames\.map\(/);
   assert.deepEqual([...catalog.matchAll(/\bslug:\s*["']([^"']+)["']/g)].map(match => match[1]), slugs);
   for (const page of ['index.html', 'table.html']) {

@@ -595,3 +595,11 @@ html body .section-kicker {
   color: var(--accent);
   font-weight: 600;
 }
+
+.contact-art {
+  display: block;
+  width: 230px;
+  height: auto;
+  margin-top: 28px;
+  mix-blend-mode: multiply;
+}

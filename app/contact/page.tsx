@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
@@ -47,6 +48,14 @@ export default function ContactPage() {
               {t("@twisdom_official 바로가기 ↗")}
             </a>
           </div>
+          <Image
+            className="contact-art"
+            src="/assets/site-art/contact-letter.webp"
+            alt=""
+            width={768}
+            height={681}
+            sizes="230px"
+          />
         </div>
 
         <div className="contact-what-to-include">

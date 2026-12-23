@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useText } from "@/lib/i18n/use-text";
 import { BrandLogo } from "@/components/brand-mark";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
@@ -11,6 +12,15 @@ export function Footer() {
   const t = useText();
   return (
     <footer className="site-footer">
+      <div className="site-footer-night" aria-hidden="true">
+        <Image
+          src="/assets/site-art/footer-night.webp"
+          alt=""
+          width={2000}
+          height={667}
+          sizes="100vw"
+        />
+      </div>
       <div className="shell site-footer-grid">
         <div className="site-footer-brand">
           <Link className="brand" href={home.href} aria-label={t(`${BRAND.name} 홈`)}>

@@ -8,7 +8,9 @@
   align-items: center;
   padding: 30px 28px 28px 22px;
   border-radius: 20px;
-  background: var(--paper-desk);
+  background:
+    url("/assets/site-art/desk-top.webp") center / cover no-repeat,
+    var(--paper-desk);
   box-shadow: inset 0 0 0 1px rgba(17, 20, 18, 0.07);
 }
 

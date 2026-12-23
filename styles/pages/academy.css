@@ -1166,7 +1166,7 @@ body:has(.sample-zoom[open]) { overflow: hidden; }
   grid-template-columns: minmax(0, 1fr) clamp(300px, 38vw, 440px);
   gap: clamp(32px, 6vw, 80px);
   border-bottom: 0;
-  background: var(--page);
+  background: var(--page-surface);
   box-shadow: 0 0 0 100vmax var(--page);
   clip-path: inset(0 -100vmax);
 }

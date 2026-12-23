@@ -158,11 +158,11 @@ export default async function Home({ searchParams }: LearningEntryProps) {
         <section className={styles.academyBand} aria-labelledby="home-academy-title">
           <div className={`${styles.shell} ${styles.academyInner}`}>
             <Image
-              src="/assets/academy-remake/cover.webp"
-              alt="수업용 추리 게임 「집에 가고 싶어!」 규칙서 표지"
-              width={240}
-              height={320}
-              sizes="(max-width: 760px) 96px, 150px"
+              src="/assets/going-home-scenes/classroom-play.webp"
+              alt="수업 중 단서 카드를 들고 근거를 말하는 학생과 손을 들어 반박하는 학생"
+              width={1600}
+              height={900}
+              sizes="(max-width: 600px) 92vw, 320px"
             />
             <div className={styles.academyCopy}>
               <p className={styles.eyebrow}>영어학원·교육기관 대상 · 무료 사전 검토</p>
@@ -365,6 +365,14 @@ export default async function Home({ searchParams }: LearningEntryProps) {
                 답변드립니다.
               </p>
             </div>
+            <Image
+              className={styles.contactArt}
+              src="/assets/site-art/contact-letter.webp"
+              alt=""
+              width={768}
+              height={681}
+              sizes="200px"
+            />
             <div className={styles.contactActions}>
               <Link className="button button-outline" href="/contact">
                 프로젝트·교육 문의

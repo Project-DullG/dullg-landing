@@ -240,8 +240,28 @@ html[lang="en"] .nav-links {
   line-height: 1.8;
   color: var(--text-muted);
 }
+.site-footer-night {
+  position: relative;
+  height: clamp(170px, 19vw, 300px);
+  margin-bottom: 36px;
+  overflow: hidden;
+}
+.site-footer-night img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+}
+.site-footer-night::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(rgba(23, 26, 24, 0), #171a18);
+}
 .site-footer {
-  padding: 48px 0 20px;
+  padding: 0 0 20px;
   background: #171a18;
   color: #f7f9f7;
 }

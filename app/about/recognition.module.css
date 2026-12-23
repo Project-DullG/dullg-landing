@@ -1,5 +1,5 @@
 .band {
-  background: var(--page);
+  background: var(--page-surface);
   border-block: 1px solid var(--line);
 }
 .section {

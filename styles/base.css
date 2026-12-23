@@ -7,7 +7,7 @@ html {
 body {
   overflow-x: clip;
   margin: 0;
-  background: var(--cream);
+  background: var(--cream-surface);
   color: var(--ink);
   font-family: var(--font-noto-sans), sans-serif;
   font-size: 16px;

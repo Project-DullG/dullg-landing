@@ -24,6 +24,10 @@
   --pencil: #c96645;
   /* Orange for text: --orange/--pencil fall below 4.5:1 on white at body sizes. */
   --orange-ink: #a84b28;
+  --paper-grain: url("/assets/site-art/paper-grain.webp");
+  --page-surface: var(--paper-grain) 0 0 / 440px auto, var(--page);
+  --cream-surface: var(--paper-grain) 0 0 / 440px auto, var(--cream);
+  --desk-surface: var(--paper-grain) 0 0 / 440px auto, var(--paper-desk);
   --font-mono:
     "DM Mono", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, monospace;
   --font-noto-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic";

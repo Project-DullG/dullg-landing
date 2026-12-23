@@ -82,3 +82,22 @@
     width: min(52%, 200px);
   }
 }
+/* A clue card being turned over, beside the page title on wide screens. */
+.about-intro-wrap {
+  position: relative;
+}
+.about-intro-art {
+  position: absolute;
+  top: 50%;
+  right: calc((100% - var(--page-inner)) / 2);
+  width: clamp(280px, 27vw, 380px);
+  height: auto;
+  transform: translateY(-46%);
+  pointer-events: none;
+  mask-image: linear-gradient(to right, #000 78%, transparent);
+}
+@media (max-width: 1100px) {
+  .about-intro-art {
+    display: none;
+  }
+}

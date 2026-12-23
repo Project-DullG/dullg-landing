@@ -19,7 +19,18 @@ export default function AboutPage() {
   const t = useText();
   return (
     <PageFrame>
-      <PageIntro title={t("트위즈덤 소개")} description={t(BRAND.description)} />
+      <div className="about-intro-wrap">
+        <PageIntro title={t("트위즈덤 소개")} description={t(BRAND.description)} />
+        <Image
+          className="about-intro-art"
+          src="/assets/site-art/twist-card.webp"
+          alt=""
+          width={820}
+          height={428}
+          sizes="360px"
+          priority
+        />
+      </div>
 
       <TeamProof />
 

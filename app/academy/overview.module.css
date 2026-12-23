@@ -307,7 +307,7 @@
   padding: 16px 18px;
   border-radius: var(--radius-paper);
   border-top: 2px solid var(--pencil);
-  background: var(--page);
+  background: var(--page-surface);
 }
 .review > p {
   margin: 0 0 10px;
@@ -357,7 +357,7 @@
 /* Folded reference blocks: opened by the reader or by an address that points inside. */
 .more {
   border-top: 1px solid var(--line);
-  background: var(--page);
+  background: var(--page-surface);
 }
 .fold > summary {
   display: block;

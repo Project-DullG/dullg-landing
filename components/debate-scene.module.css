@@ -7,7 +7,7 @@
   --muted: #5f6460;
   --hair: rgba(17, 20, 18, 0.1);
   padding-block: clamp(64px, 8vw, 96px);
-  background: var(--page);
+  background: var(--page-surface);
   border-block: 1px solid var(--hair);
 }
 .home {

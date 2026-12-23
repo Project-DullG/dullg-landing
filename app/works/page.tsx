@@ -43,6 +43,17 @@ export default function WorksPage() {
         <a href="#funding-archive-title">{t("펀딩 기록")}</a>
       </PageIntro>
 
+      <figure className="works-banner shell" aria-hidden="true">
+        <Image
+          src="/assets/site-art/mystery-table.webp"
+          alt=""
+          width={1680}
+          height={946}
+          sizes="(max-width: 1200px) 100vw, 1120px"
+          priority
+        />
+      </figure>
+
       <section className="works-summary shell" aria-label={t("머더미스터리 펀딩 기록")}>
         <dl>
           <div>

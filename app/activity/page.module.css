@@ -43,7 +43,7 @@
   align-items: center;
   padding: 20px;
   border-radius: var(--radius-outer);
-  background: var(--page);
+  background: var(--page-surface);
   border: 1px solid var(--line);
 }
 .coverPhoto {

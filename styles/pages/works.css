@@ -647,3 +647,17 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* The table set for a mystery night, above the summary. */
+.works-banner {
+  margin-block: 0 28px;
+}
+.works-banner img {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 27vw, 330px);
+  object-fit: cover;
+  object-position: center 52%;
+  border-radius: var(--radius-outer);
+  box-shadow: var(--shadow-paper);
+}

@@ -50,7 +50,7 @@ export default function ContactPage() {
           </div>
           <Image
             className="contact-art"
-            src="/assets/site-art/contact-letter.webp"
+            src="/assets/site-art/contact-letter-clean.webp"
             alt=""
             width={768}
             height={681}

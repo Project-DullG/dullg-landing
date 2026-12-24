@@ -67,8 +67,15 @@ const paths = [
 export default async function Home({ searchParams }: LearningEntryProps) {
   const locale = await getLocale();
   const echo = featuredGames["last-screening"];
-  const shelf = publishedWorks();
-  const box = homeFeaturedWorks[0] ?? works[0];
+  const published = publishedWorks();
+  const shelf = [
+    ...published.filter((work) => work.slug === "snake-carnival"),
+    ...published.filter(
+      (work) => work.slug !== "snake-carnival" && work.platform === "실물 보드게임",
+    ),
+    ...published.filter((work) => work.platform !== "실물 보드게임"),
+  ];
+  const boxes = homeFeaturedWorks.slice(0, 2);
   const physical = works.filter((work) => work.platform === "실물 보드게임").length;
   const raised = fundingProjects.reduce(
     (sum, project) => sum + Number(project.amount.replace(/\D/g, "")),
@@ -83,16 +90,15 @@ export default async function Home({ searchParams }: LearningEntryProps) {
         <section className={styles.hero} aria-labelledby="home-title">
           <div className={`${styles.shell} ${styles.heroInner}`}>
             <div className={styles.heroCopy} data-hero>
-              <p className={styles.heroEyebrow}>추리 게임 · 영어 수업 스튜디오</p>
+              <p className={styles.heroEyebrow}>추리 보드게임과 영어 토론 수업팩</p>
               <h1 id="home-title">
-                함께 푸는 추리 게임,
+                상자를 열면
                 <br />
-                <span className="pencil-mark">단서로 토론하는</span>{" "}
-                <span className={styles.h1Tail}>영어 수업</span>
+                <span className="pencil-mark">사건이 시작됩니다</span>
               </h1>
               <p className={styles.heroLead}>
-                대본을 나눠 읽고 범인을 찾는 머더미스터리와, 영어 단서를 읽고 근거를 말하는 4차시
-                수업팩을 만듭니다.
+                대본을 나눠 읽고 범인을 찾는 머더미스터리와 영어 단서로 토론하는 4차시 수업팩을
+                만듭니다.
               </p>
               <div className={styles.heroActions}>
                 <Link className="button button-dark" href="/academy">
@@ -104,96 +110,29 @@ export default async function Home({ searchParams }: LearningEntryProps) {
                   <ArrowRight size={18} weight="bold" aria-hidden="true" />
                 </Link>
               </div>
-              <dl className={styles.heroProof}>
-                <div>
-                  <dd>
-                    {works.length}
-                    <small>편</small>
-                  </dd>
-                  <dt>직접 만든 머더미스터리</dt>
-                </div>
-                <div>
-                  <dd>
-                    {fundingProjects.length}
-                    <small>회</small>
-                  </dd>
-                  <dt>텀블벅 펀딩, 모두 목표 달성</dt>
-                </div>
-                <div>
-                  <dd>
-                    {photographedClasses.length}
-                    <small>건</small>
-                  </dd>
-                  <dt>사진과 함께 공개한 수업 기록</dt>
-                </div>
-              </dl>
             </div>
-            <EvidenceDesk box={{ image: box.image, title: box.title }} />
-          </div>
-        </section>
-
-        <section className={styles.paths} aria-labelledby="home-paths-title">
-          <div className={styles.shell}>
-            <h2 id="home-paths-title">어떤 일로 오셨나요</h2>
-            <ul className={styles.pathList}>
-              {paths.map(({ href, icon: Icon, who, what, go }) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <Icon size={22} aria-hidden="true" />
-                    <strong>{who}</strong>
-                    <span>{what}</span>
-                    <em>
-                      {go}
-                      <ArrowRight size={16} weight="bold" aria-hidden="true" />
-                    </em>
-                  </Link>
-                </li>
+            <div className={styles.boxes}>
+              {boxes.map((box) => (
+                <Link key={box.slug} href={`/works/${box.slug}`}>
+                  <Image
+                    src={box.image}
+                    alt={box.alt}
+                    width={1000}
+                    height={1000}
+                    sizes="(max-width: 700px) 68vw, 460px"
+                    priority
+                  />
+                </Link>
               ))}
-            </ul>
-          </div>
-        </section>
-
-        <DebateScene variant="home" />
-
-        <section className={styles.academyBand} aria-labelledby="home-academy-title">
-          <div className={`${styles.shell} ${styles.academyInner}`}>
-            <Image
-              src="/assets/going-home-scenes/classroom-play.webp"
-              alt="수업 중 단서 카드를 들고 근거를 말하는 학생과 손을 들어 반박하는 학생"
-              width={1600}
-              height={900}
-              sizes="(max-width: 600px) 92vw, 320px"
-            />
-            <div className={styles.academyCopy}>
-              <p className={styles.eyebrow}>영어학원·교육기관 대상 · 무료 사전 검토</p>
-              <h2 id="home-academy-title">
-                「집에 가고 싶어!」 수업팩, 무료 검토팩으로 먼저 확인합니다
-              </h2>
-              <ul>
-                <li>초6~중1</li>
-                <li>4명 1팀</li>
-                <li>4차시</li>
-                <li>수준별 워크북 Level 1~3</li>
-              </ul>
-            </div>
-            <div className={styles.academyActions}>
-              <Link className="button button-dark" href="/academy/pilot#request">
-                무료 검토팩 요청
-                <ArrowRight size={18} weight="bold" aria-hidden="true" />
-              </Link>
-              <Link href="/academy/sample">
-                수업 자료 미리보기
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
             </div>
           </div>
+          <EvidenceDesk />
         </section>
 
         <section className={styles.works} aria-labelledby="home-works-title">
           <div className={styles.shell}>
             <div className={styles.sectionHead}>
               <div>
-                <p className={styles.eyebrow}>머더미스터리 · 웹게임</p>
                 <h2 id="home-works-title">대본을 나눠 읽고 범인을 찾는 추리 게임</h2>
               </div>
               <p>
@@ -202,22 +141,30 @@ export default async function Home({ searchParams }: LearningEntryProps) {
               </p>
             </div>
             <ul className={styles.shelf} aria-label="공개한 머더미스터리 작품" data-stagger>
-              {shelf.map((work) => (
-                <li key={work.slug}>
+              {shelf.map((work, index) => (
+                <li
+                  key={work.slug}
+                  data-platform={work.platform === "실물 보드게임" ? "box" : "app"}
+                >
                   <Link href={`/works/${work.slug}`}>
                     <span className={styles.cover}>
                       <Image
                         src={work.image}
                         alt={work.alt}
-                        width={320}
-                        height={320}
-                        sizes="(max-width: 760px) 132px, 150px"
+                        width={1000}
+                        height={1000}
+                        sizes={
+                          index === 0
+                            ? "(max-width: 860px) 100vw, 448px"
+                            : "(max-width: 860px) 50vw, 232px"
+                        }
                       />
                     </span>
                     <strong>{work.title}</strong>
                     <small>
                       {work.players} · {work.duration}
                     </small>
+                    {index === 0 && <p>{work.synopsis}</p>}
                   </Link>
                 </li>
               ))}
@@ -269,10 +216,64 @@ export default async function Home({ searchParams }: LearningEntryProps) {
           </div>
         </section>
 
+        <DebateScene variant="home" />
+
+        <section className={styles.academyBand} aria-labelledby="home-academy-title">
+          <div className={`${styles.shell} ${styles.academyInner}`}>
+            <Image
+              src="/assets/going-home-scenes/classroom-play.webp"
+              alt="수업 중 단서 카드를 들고 근거를 말하는 학생과 손을 들어 반박하는 학생"
+              width={1600}
+              height={900}
+              sizes="(max-width: 600px) 92vw, 320px"
+            />
+            <div className={styles.academyCopy}>
+              <p className={styles.eyebrow}>영어학원·교육기관 대상 · 무료 사전 검토</p>
+              <h2 id="home-academy-title">「집에 가고 싶어!」 수업팩을 먼저 살펴보세요</h2>
+              <ul>
+                <li>초6~중1</li>
+                <li>4명 1팀</li>
+                <li>4차시</li>
+                <li>수준별 워크북 Level 1~3</li>
+              </ul>
+            </div>
+            <div className={styles.academyActions}>
+              <Link className="button button-dark" href="/academy/pilot#request">
+                무료 검토팩 요청
+                <ArrowRight size={18} weight="bold" aria-hidden="true" />
+              </Link>
+              <Link href="/academy/sample">
+                수업 자료 미리보기
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.paths} aria-labelledby="home-paths-title">
+          <div className={styles.shell}>
+            <h2 id="home-paths-title">어떤 일로 오셨나요</h2>
+            <ul className={styles.pathList}>
+              {paths.map(({ href, icon: Icon, who, what, go }) => (
+                <li key={href}>
+                  <Link href={href}>
+                    <Icon size={22} aria-hidden="true" />
+                    <strong>{who}</strong>
+                    <span>{what}</span>
+                    <em>
+                      {go}
+                      <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                    </em>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className={styles.trust} aria-labelledby="home-trust-title">
           <div className={`${styles.shell} ${styles.trustInner}`}>
             <div className={styles.trustCopy}>
-              <p className={styles.eyebrow}>만들고 가르쳐 본 기록</p>
               <h2 id="home-trust-title">
                 직접 만들어 내놓고,
                 <br />
@@ -367,7 +368,7 @@ export default async function Home({ searchParams }: LearningEntryProps) {
             </div>
             <Image
               className={styles.contactArt}
-              src="/assets/site-art/contact-letter.webp"
+              src="/assets/site-art/contact-letter-clean.webp"
               alt=""
               width={768}
               height={681}

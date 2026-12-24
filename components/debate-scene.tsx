@@ -81,7 +81,7 @@ export function DebateScene({ variant = "academy" }: { variant?: "home" | "acade
             {t(variant === "home" ? "학원·학교용 영어 미스터리 수업" : "토론 수업")}
           </p>
           <h2 id={`${variant}-debate-title`}>
-            <span className="pencil-mark">{t("토론하며")}</span> {t("키우는")}
+            {t("토론하며")} {t("키우는")}
             <br />
             {t("창의력·문해력·추론력·사고력")}
           </h2>

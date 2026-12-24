@@ -11,7 +11,8 @@
   border-block: 1px solid var(--hair);
 }
 .home {
-  background: #f8f6f0;
+  --desk: #dce7e2;
+  background: var(--case-pale);
 }
 .shell {
   width: var(--page-inner);
@@ -92,7 +93,9 @@
   grid-row: span 2;
   padding-top: 2px;
   color: var(--muted);
-  font: 400 13px/1.6 var(--font-mono), monospace;
+  font:
+    400 13px/1.6 var(--font-mono),
+    monospace;
   font-variant-numeric: tabular-nums;
 }
 .skill[aria-pressed="true"] .skillIndex {
@@ -355,6 +358,7 @@
     transform: none;
   }
   .skill {
+    align-content: start;
     padding: 12px;
     grid-template-columns: 1fr;
   }

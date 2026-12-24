@@ -81,6 +81,12 @@ main a:hover > svg[aria-hidden="true"] {
   animation: none;
   clip-path: inset(0 100% 0 0);
 }
+/* Long English phrases must wrap on small phones instead of widening the page. */
+@media (max-width: 480px) {
+  .pencil-mark:lang(en) {
+    white-space: normal;
+  }
+}
 @keyframes pencil-draw {
   from {
     clip-path: inset(0 100% 0 0);

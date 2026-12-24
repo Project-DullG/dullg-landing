@@ -1030,9 +1030,8 @@
 }
 .hub[data-home="true"] .headline h2 {
   margin: 6px 0 8px;
-  font-family: var(--font-noto-serif), serif;
   font-size: var(--title-section);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.04em;
   word-break: keep-all;

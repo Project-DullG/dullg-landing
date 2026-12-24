@@ -11,94 +11,73 @@
   line-height: 1.6;
 }
 
-/* 1. Hero: what the studio makes, and one clue card to turn over. */
 .hero {
-  background: var(--page-surface);
-  border-bottom: 1px solid var(--line);
-  padding-block: clamp(36px, 5vw, 68px) clamp(40px, 5.5vw, 72px);
+  background: var(--case-pale);
   overflow: clip;
 }
 .heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 548px);
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: 46% 54%;
   align-items: center;
+  padding-block: 24px;
 }
 .heroEyebrow {
-  margin: 0 0 16px;
   color: var(--accent);
-  font-size: var(--type-ui);
-  font-weight: 700;
-  line-height: 1.6;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
 }
 .heroCopy h1 {
-  margin: 0 0 20px;
-  font-family: var(--font-noto-serif), serif;
-  font-size: clamp(30px, 3.4vw, 44px);
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.045em;
-  word-break: keep-all;
+  font-size: clamp(38px, 4.65vw, 64px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.055em;
 }
 .heroCopy h1:lang(en) {
-  font-size: clamp(28px, 2.9vw, 38px);
-  letter-spacing: -0.02em;
-}
-.h1Tail {
-  white-space: nowrap;
+  font-size: clamp(26px, 3.7vw, 50px);
 }
 .heroLead {
-  max-width: 30em;
-  margin: 0 0 28px;
+  max-width: 26em;
+  margin: 24px 0 28px;
   color: var(--ink-secondary);
   font-size: var(--type-lead);
-  line-height: 1.8;
+  line-height: 1.75;
   word-break: keep-all;
 }
 .heroActions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 32px;
 }
-.heroProof {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 20px;
-  margin: 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--line-strong);
+.boxes {
+  position: relative;
+  aspect-ratio: 1.3;
 }
-.heroProof > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+.boxes a {
+  position: absolute;
+  display: block;
+  width: 50%;
+  top: 2%;
+  left: 2%;
+  height: 96%;
 }
-.heroProof dd {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+.boxes a + a {
+  left: 53%;
+  width: 44%;
+  height: 84%;
+  top: 9%;
 }
-.heroProof dd small {
-  margin-left: 2px;
-  font-family: var(--font-noto-sans), sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.boxes img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(0 16px 12px rgb(16 27 40 / 0.16));
 }
-.heroProof dt {
-  color: var(--text-muted);
-  font-size: var(--type-caption);
-  line-height: 1.5;
-  word-break: keep-all;
+.boxes a:hover img {
+  filter: drop-shadow(0 16px 12px rgb(16 27 40 / 0.24));
 }
 
-/* 2. Four doors: each visitor finds their own way within one screen. */
+/* Visitor directory */
 .paths {
   padding-block: var(--space-section-sm);
   background: var(--cream);
@@ -166,9 +145,9 @@
 
 /* 4. The lesson pack band. */
 .academyBand {
-  padding-block: 44px;
-  background: var(--accent-soft);
-  border-block: 1px solid rgba(17, 20, 18, 0.1);
+  padding-block: 56px;
+  background: var(--accent);
+  color: #fff;
 }
 .academyInner {
   display: grid;
@@ -182,10 +161,6 @@
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border: 6px solid #fff;
-  border-radius: 4px;
-  box-shadow: var(--shadow-object);
-  transform: rotate(-2deg);
 }
 .academyCopy h2 {
   margin: 6px 0 16px;
@@ -198,19 +173,33 @@
 .academyCopy ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .academyCopy li {
-  padding: 4px 10px;
-  border: 1px solid rgba(40, 99, 80, 0.3);
-  border-radius: 4px;
-  color: var(--accent);
-  font-size: var(--type-ui);
-  font-weight: 500;
-  background: var(--cream);
+  font-size: 16px;
+}
+.academyBand .eyebrow {
+  color: #d3e6dc;
+}
+.academyCopy h2:lang(ko) {
+  text-indent: -0.45em;
+}
+.academyBand .academyActions a:first-child {
+  border-color: #fff;
+  background: #fff;
+  color: var(--accent-hover);
+}
+.academyBand .academyActions a:first-child:hover {
+  background: var(--accent-soft);
+}
+.academyBand .academyActions a:not(:first-child) {
+  color: #fff;
+}
+.academyBand a:focus-visible {
+  outline-color: #fff;
 }
 .academyActions {
   display: flex;
@@ -229,61 +218,49 @@
   color: var(--accent);
 }
 
-/* 5. Mystery games: a shelf of boxes, then two ways in. */
+/* Mystery games: a shelf of boxes, then two ways in. */
 .works {
   padding-block: var(--space-section);
   background: var(--cream);
 }
 .sectionHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26em);
-  gap: 16px 48px;
-  align-items: end;
   margin-bottom: 32px;
+  max-width: 52em;
 }
 .sectionHead h2,
 .trustCopy h2 {
-  margin: 6px 0 0;
-  font-family: var(--font-noto-serif), serif;
-  font-size: var(--title-section);
+  font-size: var(--type-feature);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   letter-spacing: -0.04em;
-  word-break: keep-all;
 }
-.sectionHead > p {
-  margin: 0;
+.sectionHead > p,
+.shelf p {
+  margin-top: 12px;
   color: var(--ink-secondary);
-  font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.75;
   word-break: keep-all;
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0 14px;
-  margin: 0 0 36px;
-  padding: 0;
+  grid-template-columns: minmax(0, 2.15fr) repeat(3, minmax(0, 1fr));
+  gap: 32px 20px;
+  margin: 0 0 48px;
   list-style: none;
 }
-.shelf a {
-  display: flex;
-  flex-direction: column;
+.shelf li:first-child {
+  grid-row: span 2;
+  margin-right: 12px;
   min-width: 0;
-  padding-top: 14px;
+}
+.shelf a {
+  display: block;
 }
 .cover {
   display: block;
   overflow: hidden;
   aspect-ratio: 1;
-  border-radius: 3px;
-  background: var(--paper-desk);
-  box-shadow:
-    -3px 0 0 rgba(17, 20, 18, 0.22),
-    var(--shadow-paper);
-  transition:
-    transform 260ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
+  background: var(--case-pale);
 }
 .cover img {
   display: block;
@@ -291,31 +268,29 @@
   height: 100%;
   object-fit: cover;
 }
-.shelf a:hover .cover,
-.shelf a:focus-visible .cover {
-  transform: translateY(-10px);
-  box-shadow:
-    -3px 0 0 rgba(17, 20, 18, 0.22),
-    var(--shadow-object);
+.shelf li:nth-child(n + 4)[data-platform="box"] img {
+  transform: translateY(-9%) scale(1.32);
 }
-.shelf a:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 4px;
+.shelf a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .shelf strong {
-  margin-top: 14px;
-  font-size: 15px;
+  display: block;
+  margin-top: 12px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.03em;
   word-break: keep-all;
 }
+.shelf li:first-child strong {
+  font-size: 26px;
+}
 .shelf small {
-  margin-top: 2px;
-  color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
-  line-height: 1.5;
+  color: var(--text-muted);
 }
 .worksCards {
   display: grid;
@@ -325,10 +300,8 @@
 .firstCard {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-outer);
-  background: var(--page);
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
 }
 .firstCard > img {
   width: 100%;
@@ -336,9 +309,13 @@
   min-height: 220px;
   object-fit: cover;
 }
+/* The title sits right of centre in this still; keep it inside the crop. */
+.firstCard + .firstCard > img {
+  object-position: 88% 50%;
+}
 .firstCard > div {
   align-self: center;
-  padding: 26px 26px 18px;
+  padding-left: 24px;
 }
 .firstCard span {
   color: var(--accent);
@@ -377,7 +354,7 @@
 /* 6. Proof: figures on the left, two classroom prints on the right. */
 .trust {
   padding-block: var(--space-section);
-  background: var(--desk-surface);
+  background: var(--case-pale);
   border-block: 1px solid var(--line);
 }
 .trustInner {
@@ -461,32 +438,17 @@
 }
 .prints {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  justify-items: start;
-  padding: clamp(20px, 3vw, 36px) clamp(16px, 2.6vw, 32px) clamp(24px, 3.2vw, 40px);
-  border-radius: var(--radius-outer);
-  background: url("/assets/site-art/desk-wood.webp") 0 0 / 420px auto;
-  box-shadow: inset 0 0 0 1px rgba(17, 20, 18, 0.08);
+  gap: 20px;
 }
 .prints figure {
-  width: min(100%, 340px);
+  width: 100%;
   margin: 0;
-  padding: 8px 8px 10px;
-  background: #fff;
-  box-shadow: var(--shadow-object);
-  transform: rotate(-1.6deg);
-}
-.prints figure + figure {
-  justify-self: end;
-  margin-top: 14px;
-  transform: rotate(1.4deg);
 }
 .prints img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
 }
 .prints figcaption {
@@ -500,7 +462,7 @@
   line-height: 1.5;
 }
 .prints time {
-  color: var(--orange-ink);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-weight: 500;
 }
@@ -546,13 +508,17 @@
   gap: 4px;
 }
 
+@media (min-width: 1041px) and (max-height: 820px) {
+  .heroInner {
+    padding-block: 0;
+  }
+}
 @media (max-width: 1040px) {
   .heroInner {
-    grid-template-columns: minmax(0, 1fr);
+    padding-block: 44px;
   }
-  .heroInner > :last-child {
-    width: min(100%, 592px);
-    margin-inline: auto;
+  .heroActions a {
+    padding-inline: 14px;
   }
   .pathList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -593,45 +559,53 @@
     align-items: center;
     gap: 8px 24px;
   }
-  /* The shelf becomes one row that scrolls sideways inside its own box. */
   .shelf {
-    grid-template-columns: repeat(7, 132px);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-    margin-inline: calc(var(--page-gutter) * -1);
-    padding: 0 var(--page-gutter) 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
   }
-  .shelf li {
-    scroll-snap-align: start;
+  .shelf li:first-child {
+    grid-row: auto;
+    grid-column: 1/-1;
+    margin: 0;
   }
-  .prints {
-    justify-items: center;
+  .shelf li:first-child .cover {
+    aspect-ratio: 1.2;
   }
-  .prints figure + figure {
-    justify-self: center;
-    margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px 16px;
+  }
+  .heroCopy h1:lang(en) {
+    font-size: clamp(24px, 8.5vw, 44px);
+  }
+  .heroEyebrow {
+    text-wrap: balance;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .heroCopy h1 {
+    font-size: clamp(34px, 10.2vw, 48px);
+  }
+  .heroLead {
+    margin: 20px 0;
+  }
+  .heroActions {
+    gap: 8px;
+  }
+  .heroActions a {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+  }
+  .boxes {
+    margin: 8px auto 0;
+    width: min(100%, 440px);
   }
 }
 @media (max-width: 600px) {
-  .heroActions > a {
-    flex: 1 1 100%;
-  }
-  .h1Tail {
-    display: block;
-  }
   .academyInner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .academyInner > img {
-    max-width: 320px;
-  }
-  .heroProof {
-    gap: 0 12px;
-  }
-  .heroProof dd {
-    font-size: 26px;
+    grid-template-columns: 1fr;
   }
   .pathList {
     grid-template-columns: minmax(0, 1fr);
@@ -660,15 +634,9 @@
     min-height: 0;
   }
   .firstCard > div {
-    padding: 20px 20px 12px;
+    padding: 20px 0 0;
   }
   .figures b {
     font-size: 28px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shelf a:hover .cover,
-  .shelf a:focus-visible .cover {
-    transform: none;
   }
 }

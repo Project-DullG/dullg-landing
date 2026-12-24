@@ -11,7 +11,7 @@
   --rx: 0deg;
   --ry: 0deg;
   perspective: 900px;
-  padding: 24px 32px 8px;
+  padding: 20px 18% 8px;
 }
 .stack {
   position: relative;

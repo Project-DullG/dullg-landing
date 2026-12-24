@@ -15,7 +15,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { currentWorks, getWorkStatus, publishedWorks } from "@/lib/works";
 import { WorkBoxShelf } from "@/components/work-box-shelf";
 export async function generateMetadata() {
-  return localizeMetadata(pageMetadata("/works", { title: "작품과 펀딩", ogImage: "/assets/og/twisdom-site.png" }));
+  return localizeMetadata(
+    pageMetadata("/works", { title: "작품과 펀딩", ogImage: "/assets/og/twisdom-site.png" }),
+  );
 }
 export const revalidate = 3600;
 const toNumber = (text: string) => Number(text.replace(/[^\d]/g, ""));
@@ -33,26 +35,34 @@ export default function WorksPage() {
   const raised = fundingArchive.reduce((sum, p) => sum + toNumber(p.amount), 0);
   return (
     <PageFrame>
-      <PageIntro
-        title={t("머더미스터리 작품")}
-        description="각자 인물이 되어 대본을 읽고 범인을 찾는 추리 게임입니다. 인원, 시간, 줄거리를 한눈에 비교할 수 있습니다."
-      >
-        <a href="#first-time">{t("처음이신가요?")}</a>
-        <a href="#work-shelf-title">{t("작품 선반")}</a>
-        <a href="#work-list-title">{t("작품 목록")}</a>
-        <a href="#funding-archive-title">{t("펀딩 기록")}</a>
-      </PageIntro>
+      <div className="works-opening">
+        <PageIntro
+          title={t("머더미스터리 작품")}
+          description="각자 인물이 되어 대본을 읽고 범인을 찾는 추리 게임입니다. 인원, 시간, 줄거리를 한눈에 비교할 수 있습니다."
+        >
+          <a href="#first-time">{t("처음이신가요?")}</a>
+          <a href="#work-shelf-title">{t("작품 선반")}</a>
+          <a href="#work-list-title">{t("작품 목록")}</a>
+          <a href="#funding-archive-title">{t("펀딩 기록")}</a>
+        </PageIntro>
 
-      <figure className="works-banner shell" aria-hidden="true">
-        <Image
-          src="/assets/site-art/mystery-table.webp"
-          alt=""
-          width={1680}
-          height={946}
-          sizes="(max-width: 1200px) 100vw, 1120px"
-          priority
-        />
-      </figure>
+        <figure className="works-banner" aria-hidden="true">
+          {shelf
+            .filter((work) => work.platform === "실물 보드게임")
+            .slice(-3)
+            .map((work) => (
+              <Image
+                key={work.slug}
+                src={work.image}
+                alt=""
+                width={1000}
+                height={1000}
+                sizes="(max-width: 760px) 44vw, 300px"
+                priority
+              />
+            ))}
+        </figure>
+      </div>
 
       <section className="works-summary shell" aria-label={t("머더미스터리 펀딩 기록")}>
         <dl>
@@ -155,45 +165,45 @@ export default function WorksPage() {
 
       <section className="work-ledger" aria-labelledby="work-list-title">
         <div className="shell">
-        <SectionHead className="work-ledger-head" id="work-list-title" title={t("작품 목록")} />
-        <div className="portfolio-list" data-stagger>
-          {t(
-            publishedWorks().map((work) => (
-              <article key={work.slug}>
-                <figure>
-                  <Link href={`/works/${work.slug}`} aria-label={t(`${work.title} 상세 보기`)}>
-                    <Image
-                      src={work.image}
-                      width={1000}
-                      height={1000}
-                      alt={t(work.alt)}
-                      sizes="(max-width: 600px) 104px, 132px"
-                    />
-                  </Link>
-                </figure>
-                <div>
-                  <header>
-                    <span>{t(getWorkStatus(work))}</span>
-                    <h3 id={work.slug}>{t(work.title)}</h3>
-                    <b>
-                      {t(work.players)} · {t(work.duration)} <span>{t(work.platform)}</span>
-                    </b>
-                  </header>
-                  <p>{t(work.synopsis)}</p>
-                  <WorkPurchase slug={work.slug} compact />
-                  <Link
-                    href={`/works/${work.slug}`}
-                    id={`detail-${work.slug}`}
-                    aria-labelledby={`detail-${work.slug} ${work.slug}`}
-                  >
-                    {t("작품 자세히 보기")}
-                    <ArrowRight size={16} weight="bold" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            )),
-          )}
-        </div>
+          <SectionHead className="work-ledger-head" id="work-list-title" title={t("작품 목록")} />
+          <div className="portfolio-list" data-stagger>
+            {t(
+              publishedWorks().map((work) => (
+                <article key={work.slug}>
+                  <figure>
+                    <Link href={`/works/${work.slug}`} aria-label={t(`${work.title} 상세 보기`)}>
+                      <Image
+                        src={work.image}
+                        width={1000}
+                        height={1000}
+                        alt={t(work.alt)}
+                        sizes="(max-width: 600px) 104px, 132px"
+                      />
+                    </Link>
+                  </figure>
+                  <div>
+                    <header>
+                      <span>{t(getWorkStatus(work))}</span>
+                      <h3 id={work.slug}>{t(work.title)}</h3>
+                      <b>
+                        {t(work.players)} · {t(work.duration)} <span>{t(work.platform)}</span>
+                      </b>
+                    </header>
+                    <p>{t(work.synopsis)}</p>
+                    <WorkPurchase slug={work.slug} compact />
+                    <Link
+                      href={`/works/${work.slug}`}
+                      id={`detail-${work.slug}`}
+                      aria-labelledby={`detail-${work.slug} ${work.slug}`}
+                    >
+                      {t("작품 자세히 보기")}
+                      <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              )),
+            )}
+          </div>
         </div>
       </section>
 
@@ -218,7 +228,10 @@ export default function WorksPage() {
           <div>
             <dt>{t("펀딩 참여 합계 (중복 포함)")}</dt>
             <dd>
-              <CountUp value={fundingArchive.reduce((sum, p) => sum + toNumber(p.backers), 0)} suffix="명" />
+              <CountUp
+                value={fundingArchive.reduce((sum, p) => sum + toNumber(p.backers), 0)}
+                suffix="명"
+              />
             </dd>
           </div>
         </dl>

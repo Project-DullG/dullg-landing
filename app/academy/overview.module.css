@@ -1,23 +1,23 @@
 .hero {
-  padding-block: var(--space-section) 40px;
+  padding-block: 48px;
+  background: var(--case-pale);
+  box-shadow: 0 0 0 100vmax var(--case-pale);
+  clip-path: inset(0 -100vmax);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 40%);
   gap: clamp(32px, 6vw, 88px);
   align-items: center;
 }
 .status {
   display: inline-block;
   margin: 0 0 16px;
-  padding: 4px 10px;
-  border: 1px solid #bed0c4;
-  border-radius: 4px;
+  font-weight: 600;
   color: var(--accent);
   font-size: 14px;
 }
 .hero h1 {
   margin: 0 0 20px;
-  font-family: var(--font-noto-serif), serif;
-  font-size: var(--title-display);
+  font-size: clamp(30px, 3.6vw, 50px);
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.045em;
@@ -210,7 +210,7 @@
 .workTitle {
   font-size: 20px;
   font-weight: 700;
-  color: var(--orange-ink);
+  color: var(--case-ink);
   letter-spacing: -0.025em;
   margin: 0 0 20px;
 }
@@ -290,10 +290,7 @@
   list-style: none;
 }
 .chips li {
-  padding: 4px 10px;
-  border: 1px solid var(--accent-border);
-  border-radius: 4px;
-  background: var(--accent-soft);
+  padding-right: 8px;
   color: var(--accent);
   font-size: var(--type-ui);
   font-weight: 500;
@@ -304,10 +301,8 @@
 .review {
   max-width: 570px;
   margin-top: 24px;
-  padding: 16px 18px;
-  border-radius: var(--radius-paper);
-  border-top: 2px solid var(--pencil);
-  background: var(--page-surface);
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
 }
 .review > p {
   margin: 0 0 10px;
@@ -323,10 +318,7 @@
   list-style: none;
 }
 .review li {
-  padding: 3px 10px;
-  border-radius: 4px;
-  background: var(--paper-card);
-  box-shadow: inset 0 0 0 1px var(--line);
+  padding-right: 8px;
   color: var(--ink-secondary);
   font-size: 15px;
 }

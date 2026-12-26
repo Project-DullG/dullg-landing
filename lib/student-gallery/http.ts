@@ -1,3 +1,4 @@
+import { publicRequestHost, publicRequestUrl } from "../hosting.ts";
 import {
   GalleryError,
   validateGalleryInput,
@@ -54,8 +55,8 @@ export function createGalleryHandlers(dependencies: Dependencies) {
         if (
           !galleryOriginAllowed(
             request.headers.get("origin"),
-            request.url,
-            request.headers.get("host"),
+            publicRequestUrl(request),
+            publicRequestHost(request),
           )
         )
           throw new GalleryError("현재 사이트에서 다시 시도해 주세요.", 403);

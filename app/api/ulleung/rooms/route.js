@@ -1,5 +1,6 @@
 import {createHash, randomInt} from 'node:crypto';
 import {getAdminDb} from '@/lib/firebase/admin';
+import {publicRequestUrl,trustedClientIp} from '@/lib/hosting';
 import data from '@/public/ulleung-marble/tabletop/v07/data.json';
 import {newRoom,joinRoom,actRoom,roomView,RoomError} from '@/lib/ulleung-marble/room-core.mjs';
 export const runtime='nodejs';
@@ -37,13 +38,13 @@ export async function GET(request){
 export async function POST(request){
  try{
   const origin=request.headers.get('origin');
-  if(origin&&origin!==new URL(request.url).origin)throw new RoomError('같은 사이트에서 접속해 주세요.',403);
+  if(origin&&origin!==new URL(publicRequestUrl(request)).origin)throw new RoomError('같은 사이트에서 접속해 주세요.',403);
   if(Number(request.headers.get('content-length'))>8192)throw new RoomError('요청이 너무 큽니다.',413);
   const raw=await request.text();if(raw.length>8192)throw new RoomError('요청이 너무 큽니다.',413);
   let body;try{body=JSON.parse(raw);}catch{throw new RoomError('요청을 읽을 수 없습니다.');}
   const identity=credential(request),code=codeOf(body.code),db=getAdminDb(),ref=db.collection(COLLECTION).doc(code);
   if(['create','join'].includes(body.type)){
-   const ip=request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'local';
+   const ip=trustedClientIp(request)||'local';
    const slot=Math.floor(Date.now()/600000),rate=db.collection('ulleung_marble_limits_v1').doc(hash(ip+':'+slot));
    await db.runTransaction(async tx=>{const snap=await tx.get(rate),count=snap.data()?.count||0;if(count>=60)throw new RoomError('참가 요청이 많습니다. 잠시 후 다시 시도해 주세요.',429);tx.set(rate,{count:count+1,expiresAt:new Date(Date.now()+3600000)});});
   }

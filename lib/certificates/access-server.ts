@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { isIP } from "node:net";
 import { getAdminDb } from "@/lib/firebase/admin";
+import { publicRequestUrl, trustedClientIp } from "@/lib/hosting";
 import {
   ATTEMPT_WINDOW_MS,
   attemptKey,
@@ -33,7 +33,7 @@ export async function getCertificateAccess(): Promise<boolean> {
 }
 
 export function sameOrigin(request: Request) {
-  return request.headers.get("origin") === new URL(request.url).origin;
+  return request.headers.get("origin") === new URL(publicRequestUrl(request)).origin;
 }
 
 export class CertificateRequestError extends Error {
@@ -81,12 +81,8 @@ export async function readJsonObject(request: Request): Promise<Record<string, u
 
 function clientAddress(request: Request) {
   // Only trust the deployment proxy, not caller-supplied forwarding headers on other hosts.
-  // Vercel overwrites this header: https://vercel.com/docs/headers/request-headers#x-forwarded-for
-  if (process.env.VERCEL === "1") {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    if (!ip || !isIP(ip)) throw new Error("요청 주소를 확인하지 못했습니다.");
-    return ip.toLowerCase();
-  }
+  const ip = trustedClientIp(request);
+  if (ip) return ip;
   if (process.env.NODE_ENV === "production") throw new Error("인증 요청 프록시 설정을 확인하세요.");
   return "127.0.0.1";
 }

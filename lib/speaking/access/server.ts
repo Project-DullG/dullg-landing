@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { createHash } from "node:crypto";
 import { verifySession } from "@/lib/firebase/auth";
 import { getAdminDb } from "@/lib/firebase/admin";
+import { publicRequestUrl } from "@/lib/hosting";
 import { validAccessConfig, verifyAccess, nextAttempts, studySessionKey } from "./token";
 
 export const ACCESS_COOKIE = "speaking_access";
@@ -35,7 +36,7 @@ export async function speakingAccess() {
   };
 }
 export function sameOrigin(request: Request) {
-  return request.headers.get("origin") === new URL(request.url).origin;
+  return request.headers.get("origin") === new URL(publicRequestUrl(request)).origin;
 }
 export async function consumeCodeAttempt(uid: string) {
   const db = getAdminDb();

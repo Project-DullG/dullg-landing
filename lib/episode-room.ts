@@ -1,4 +1,5 @@
 import { verifySession } from "@/lib/firebase/auth";
+import { publicRequestHost, publicRequestUrl } from "@/lib/hosting";
 
 // Server only. Missing configuration never enables hosting or exposes student data.
 export function episodeOrigin(): string | null {
@@ -25,9 +26,9 @@ export async function openEpisodeRoom(request: Request): Promise<Response> {
   const headers = { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" };
   const fail = (status: number, body: string) => new Response(body, {status, headers:{...headers, "Content-Type": "text/plain; charset=utf-8"}});
   if (!origin) return fail(404, "지금은 온라인 연습방을 운영하지 않아요.");
-  const host = request.headers.get("host");
+  const host = publicRequestHost(request);
   const ref = request.headers.get("origin");
-  const site = new URL(request.url);
+  const site = new URL(publicRequestUrl(request));
   if (request.method !== "POST" || !host || ref !== `${site.protocol}//${host}` || (request.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") {
     return fail(403, "트위즈덤에서 다시 열어 주세요.");
   }

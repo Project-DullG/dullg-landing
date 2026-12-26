@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Firestore } from "firebase-admin/firestore";
+import { onFirebaseHosting, publicRequestHost, publicRequestUrl } from "./hosting.ts";
 import { checkInquiry, type Inquiry } from "./inquiry.ts";
 import { SITE_URL } from "./site.ts";
 import { BRAND } from "./site-config.ts";
@@ -53,7 +54,13 @@ export async function saveInquiry(
 }
 
 export async function receiveInquiry(request: Request, deps: Dependencies) {
-  if (!deps.originAllowed(request.headers.get("origin"), request.url, request.headers.get("host")))
+  if (
+    !deps.originAllowed(
+      request.headers.get("origin"),
+      publicRequestUrl(request),
+      publicRequestHost(request),
+    )
+  )
     return reply(403, { ok: false, message: "현재 사이트에서 다시 시도해 주세요." });
   let body: Record<string, unknown>;
   try {
@@ -113,6 +120,8 @@ type NoticeEnvironment = {
   NODE_ENV?: string;
   VERCEL?: string;
   VERCEL_ENV?: string;
+  K_SERVICE?: string;
+  FIREBASE_CONFIG?: string;
   FIRESTORE_EMULATOR_HOST?: string;
   NODE_TEST_CONTEXT?: string;
 };
@@ -125,8 +134,7 @@ export function scheduleInquiryNotice(
 ) {
   if (
     env.NODE_ENV !== "production" ||
-    env.VERCEL !== "1" ||
-    env.VERCEL_ENV !== "production" ||
+    !((env.VERCEL === "1" && env.VERCEL_ENV === "production") || onFirebaseHosting({ ...env })) ||
     env.FIRESTORE_EMULATOR_HOST ||
     env.NODE_TEST_CONTEXT
   )

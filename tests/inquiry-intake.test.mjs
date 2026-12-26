@@ -135,7 +135,7 @@ test("DB failures never schedule an alert; loss of the commit acknowledgement ca
 });
 
 test("optional notice is disabled outside production; relay or scheduler failure cannot invalidate the receipt", async () => {
-  for (const env of [{}, { NODE_ENV: "production" }, { ...prod, NODE_ENV: "development" }, { ...prod, NODE_ENV: "test" }, { ...prod, VERCEL: "0" }, { ...prod, VERCEL_ENV: "preview" }, { ...prod, FIRESTORE_EMULATOR_HOST: "localhost:8080" }, { ...prod, NODE_TEST_CONTEXT: "child-v8" }]) {
+  for (const env of [{}, { NODE_ENV: "production" }, { ...prod, NODE_ENV: "development" }, { ...prod, NODE_ENV: "test" }, { ...prod, VERCEL: "0" }, { ...prod, VERCEL_ENV: "preview" }, { ...prod, FIRESTORE_EMULATOR_HOST: "localhost:8080" }, { ...prod, NODE_TEST_CONTEXT: "child-v8" }, { NODE_ENV: "production", K_SERVICE: "site" }, { NODE_ENV: "production", FIREBASE_CONFIG: "{}" }, { ...prod, VERCEL_ENV: "preview", K_SERVICE: "site", FIREBASE_CONFIG: "{}" }]) {
     scheduleInquiryNotice(env, () => assert.fail("scheduled"), () => assert.fail("sent"));
   }
   const h = harness();
@@ -144,6 +144,8 @@ test("optional notice is disabled outside production; relay or scheduler failure
   let job; let calls = 0;
   scheduleInquiryNotice(prod, (t) => { job = t; }, async () => { calls++; throw Error("relay down"); });
   await job(); assert.equal(calls, 1);
+  scheduleInquiryNotice({ NODE_ENV: "production", K_SERVICE: "site", FIREBASE_CONFIG: "{}" }, (t) => { job = t; }, async () => { calls++; });
+  await job(); assert.equal(calls, 2);
 });
 
 test("client double-clicks share one flight; a lost HTTP response retries the original UUID and receives the same receipt", async () => {

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { verifySession } from "@/lib/firebase/auth";
 import { getAdminDb } from "@/lib/firebase/admin";
+import { publicRequestUrl } from "@/lib/hosting";
 import { SITE_URL } from "@/lib/site";
 import {
   NotebookError,
@@ -101,7 +102,7 @@ async function authenticatedUid() {
   return session.uid;
 }
 function protectMutation(request: Request) {
-  if (!notebookMutationOriginAllowed(request.headers.get("origin"), request.url, SITE_URL))
+  if (!notebookMutationOriginAllowed(request.headers.get("origin"), publicRequestUrl(request), SITE_URL))
     throw new NotebookError(403, "현재 사이트에서 다시 시도해 주세요.");
 }
 function failure(error: unknown) {

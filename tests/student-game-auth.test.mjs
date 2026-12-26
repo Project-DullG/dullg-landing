@@ -10,6 +10,7 @@ import {
   normalizeStudentGameReturnPath,
   postLoginPath,
 } from "../lib/auth-navigation.ts";
+import { publicRequestUrl } from "../lib/hosting.ts";
 
 const publicPages = [
   "/student-games/index.html",
@@ -101,6 +102,7 @@ test("logout clears the cookie before redirecting only to an allowed public game
     },
     "@/lib/firebase/auth": { clearSession: async () => { calls.push("clear"); } },
     "@/lib/auth-navigation": { normalizeStudentGameReturnPath },
+    "@/lib/hosting": { publicRequestUrl },
   });
   for (const target of [
     null, ...publicPages, ...publicPages.map(page => page + query),

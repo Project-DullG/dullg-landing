@@ -1,4 +1,5 @@
 import { verifySession } from "@/lib/firebase/auth";
+import { publicRequestHost, publicRequestUrl } from "@/lib/hosting";
 import { EnglishInputError } from "@/lib/english/progress";
 import { communityCategories, communityOriginAllowed, type CommunityCategory } from "@/lib/english/community";
 import { accountKey, englishFailure, englishPrivateHeaders, listEnglishCommunity, readEnglishJson, updateEnglishCommunity } from "@/lib/english/server";
@@ -17,7 +18,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    if (!communityOriginAllowed(request.headers.get("origin"), request.url, request.headers.get("host"))) throw new EnglishInputError("현재 사이트에서 다시 시도해 주세요.", 403);
+    if (!communityOriginAllowed(request.headers.get("origin"), publicRequestUrl(request), publicRequestHost(request))) throw new EnglishInputError("현재 사이트에서 다시 시도해 주세요.", 403);
     const session = await verifySession();
     if (!session) throw new EnglishInputError("로그인 후 참여할 수 있습니다.", 401);
     const result = await updateEnglishCommunity(session.uid, await readEnglishJson(request));

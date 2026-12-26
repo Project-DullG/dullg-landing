@@ -58,7 +58,10 @@
 .videos article {
   min-width: 0;
 }
-.videos video {
+.poster {
+  display: block;
+}
+.poster img {
   display: block;
   width: 100%;
   height: auto;

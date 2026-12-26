@@ -32,5 +32,29 @@ test("guide links, media and anchors resolve inside this site", () => {
 test("academy page points at the guide on this site", () => {
   const source = readFileSync("components/remake-guide.tsx", "utf8");
   assert.match(source, /\/guide\/going-home\/\$\{guide\.id\}\.html/);
-  assert.doesNotMatch(source, /github\.io/);
+  assert.doesNotMatch(source, /github\.io|<video|going-home-20261006/);
+});
+test("narrated slides stay in step with the captions, chapters and page weight", () => {
+  const time = (text) => Number(text.split(":").reduce((sum, part) => sum * 60 + Number(part), 0).toFixed(3));
+  for (const id of ["rulebook", "synopsis"]) {
+    const html = readFileSync(join(root, `${id}.html`), "utf8");
+    const deck = html.match(/<div class="deck"[\s\S]*?<\/noscript>/)[0];
+    const total = Number(deck.match(/data-duration="([\d.]+)"/)[1]);
+    const starts = [...deck.matchAll(/data-s="([\d.]+)"/g)].map((m) => Number(m[1]));
+    assert.equal(starts[0], 0);
+    assert.deepEqual(starts, [...starts].sort((a, b) => a - b), `${id}: scene order`);
+    assert.ok(starts.at(-1) < total);
+    for (const [, seek] of html.matchAll(/data-seek="([\d.]+)"/g)) assert.ok(starts.includes(Number(seek)), `${id}: chapter ${seek}`);
+
+    const cues = JSON.parse(deck.match(/application\/json">([\s\S]*?)<\/script>/)[1]);
+    const vtt = readFileSync(join(root, `media/going-home-20261017/${id}.vtt`), "utf8").replace(/\r/g, "");
+    const blocks = vtt.split("\n\n").filter((block) => block.includes("-->")).map((block) => block.trim().split("\n"));
+    assert.deepEqual(cues.map((cue) => cue[2]), blocks.map((lines) => lines.slice(1).join(" ")));
+    assert.deepEqual(cues.map((cue) => cue[0]), blocks.map((lines) => time(lines[0].split(" --> ")[0])));
+
+    assert.doesNotMatch(html, /<video id="guide-video"/);
+    const files = new Set([...deck.matchAll(/src="(slides\/[^"?]+)/g)].map((m) => m[1]));
+    const bytes = [...files].reduce((sum, file) => sum + readFileSync(join(root, file)).length, 0);
+    assert.ok(bytes < 2.5 * 1024 * 1024, `${id}: ${bytes} bytes`);
+  }
 });

@@ -6,14 +6,14 @@ const guides = [
   {
     id: "synopsis",
     title: "시나리오 인트로",
-    note: "게임 시작 전 · 2분 35초",
+    note: "게임 시작 전 · 2분 41초",
     body: "사건의 배경, 네 학생과 열쇠가 사라진 장소를 확인합니다.",
   },
   {
     id: "rulebook",
     title: "게임 규칙",
-    note: "진행 방법 · 3분 18초 · 무음",
-    body: "카드 공개와 지목 순서를 자막과 그림으로 설명합니다. 소지품 9장 공개 후 최종 토론과 투표를 진행합니다.",
+    note: "진행 방법 · 3분 45초",
+    body: "카드 공개와 지목 순서를 음성과 그림으로 설명합니다. 짐 카드 9장을 공개한 뒤 최종 토론과 투표를 합니다.",
   },
 ];
 const contents = [
@@ -60,7 +60,7 @@ export function RemakeGuide() {
     <section className={`shell ${styles.section}`} id="play-guide" aria-labelledby="remake-guide-title">
       <div className={styles.heading}>
         <p className={styles.label}>{t("리메이크 구성")}</p>
-        <h2 id="remake-guide-title">{t("사건 소개와 게임 규칙을 영상으로 확인하세요")}</h2>
+        <h2 id="remake-guide-title">{t("사건 소개와 게임 규칙을 확인하세요")}</h2>
         <p>
           {t(
             "게임은 4명이 한 팀으로 약 40~50분 이상 진행합니다. 영어 수업에서는 읽기·토론·보고서 작성을 4차시로 나누어 운영할 계획입니다.",
@@ -111,18 +111,22 @@ export function RemakeGuide() {
       <div className={styles.videos}>
         {guides.map((guide) => (
           <article key={guide.id}>
-            <video
-              controls
-              playsInline
-              preload="none"
-              width={1920}
-              height={1080}
-              poster={`/assets/going-home-20261006/${guide.id}-poster.webp`}
+            <a
+              className={styles.poster}
+              href={`/guide/going-home/${guide.id}.html${guide.id === "rulebook" ? "#rules" : ""}`}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={t(guide.title)}
             >
-              <source src={`/assets/going-home-20261006/${guide.id}.mp4`} type="video/mp4" />
-              <a href={`/assets/going-home-20261006/${guide.id}.mp4`}>{t("영상 파일 열기")}</a>
-            </video>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/guide/going-home/media/going-home-20261017/${guide.id}-poster.webp`}
+                alt=""
+                width={1920}
+                height={1080}
+                loading="lazy"
+              />
+            </a>
             <div className={styles.caption}>
               <h3>{t(guide.title)}</h3>
               <span>{t(guide.note)}</span>
@@ -134,14 +138,14 @@ export function RemakeGuide() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t("영상과 전체 내용 보기 ↗")}
+              {t("음성 슬라이드로 보기 ↗")}
             </a>
           </article>
         ))}
       </div>
       <p className={styles.language}>
         {t(
-          "안내 영상과 대본은 한국어입니다. 영어 단서 카드 미리보기는 자료 페이지에서 확인할 수 있습니다.",
+          "안내 음성과 대본은 한국어입니다. 영어 단서 카드 미리보기는 자료 페이지에서 확인할 수 있습니다.",
         )}
       </p>
     </section>

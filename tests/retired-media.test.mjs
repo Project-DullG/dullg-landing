@@ -27,8 +27,11 @@ test("current course videos and posters remain available in both languages", asy
     const episode = await readFile(`.test-output/pages/${prefix}episode.html`, "utf8");
     const academy = await readFile(`.test-output/pages/${prefix}academy.html`, "utf8");
     assert.ok(episode.includes("/assets/going-home-20261006/intro.mp4"));
-    for (const name of ["intro", "rulebook", "synopsis"]) {
-      assert.ok(academy.includes(`/assets/going-home-20261006/${name}.mp4`));
+    assert.ok(academy.includes("/assets/going-home-20261006/intro.mp4"));
+    for (const name of ["rulebook", "synopsis"]) {
+      assert.ok(academy.includes(`/guide/going-home/${name}.html`));
+      assert.ok(academy.includes(`/guide/going-home/media/going-home-20261017/${name}-poster.webp`));
+      assert.ok(!academy.includes(`/assets/going-home-20261006/${name}.mp4`));
     }
     for (const file of retired) {
       assert.ok(!episode.includes(`/assets/${file}`));

@@ -6,6 +6,12 @@ import { fileURLToPath } from "node:url";
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      // 인쇄된 룰북 QR이 도착하는 안내 화면. 상대 주소를 쓰므로 index.html까지 붙인다.
+      { source: "/guide/going-home", destination: "/guide/going-home/index.html", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/practice/ai-office", destination: "/practice/ai-office.html" },
@@ -26,6 +32,10 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
         ],
       })),
+      {
+        source: "/guide/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/speaking/:path*",
         headers: [

@@ -130,7 +130,7 @@ export function RemakeGuide() {
             <p>{t(guide.body)}</p>
             <a
               className={styles.link}
-              href={`https://project-dullg.github.io/two-key-ending/${guide.id}.html`}
+              href={`/guide/going-home/${guide.id}.html`}
               target="_blank"
               rel="noopener noreferrer"
             >

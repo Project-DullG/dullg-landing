@@ -46,7 +46,7 @@ export default function LoginForm({ nextPath }: { nextPath: string | null }) {
     }
   }
   return (
-    <div className="login-page">
+    <main id="main-content" className="login-page">
       <div className="login-card">
         <div className="login-brand-row">
           <Link className="brand" href="/" aria-label={t(`${BRAND.name} 홈`)}>
@@ -118,6 +118,6 @@ export default function LoginForm({ nextPath }: { nextPath: string | null }) {
           <Link href="/">{t("트위즈덤 홈으로")}</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

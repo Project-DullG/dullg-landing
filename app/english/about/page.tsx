@@ -69,7 +69,7 @@ export default async function EnglishLearningAboutPage() {
             </a>
             ,{" "}
             <a
-              href="https://laplab.ucsd.edu/articles/Cepeda%20et%20al%202008_psychsci.pdf"
+              href="https://pubmed.ncbi.nlm.nih.gov/19076480/"
               target="_blank"
               rel="noreferrer"
             >

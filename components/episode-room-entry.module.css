@@ -13,7 +13,8 @@
   gap: clamp(32px, 5vw, 72px);
   padding: clamp(48px, 6vw, 84px) 0;
 }
-.spread::before {content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;background:var(--book);border-bottom:1px solid #d5d6d1;pointer-events:none;}
+/* 화면 끝까지 깔되 스크롤 폭은 늘리지 않는다. 100vw 상자는 스크롤바만큼 옆으로 밀린다. */
+.spread::before {content:"";position:absolute;inset:0;z-index:-1;border-image:linear-gradient(var(--book) calc(100% - 1px),#d5d6d1 0) fill 0 / 0 / 0 100vw;pointer-events:none;}
 .spread :global(.ep-hero-copy) {min-width:0;display:block;}
 .spread :global(.ep-hero-copy) :global(.section-kicker) {
   display:flex; align-items:center; gap:12px; margin:0; max-width:none;

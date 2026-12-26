@@ -25,9 +25,9 @@ for rel in sorted(set(paths)):
             s = s.replace(prefix, '/ulleung-marble' + prefix)
         s = s.replace('href="/"', 'href="/games/ulleung-marble"')
         if rel == Path('index.html'):
-            url = 'https://dullg-landing-one.vercel.app/games/ulleung-marble'
+            url = 'https://twisdom.co.kr/games/ulleung-marble'
             s = s.replace('</head>', f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}"></head>')
-            s = s.replace('content="/ulleung-marble/assets/v07/promo/coast-bright.webp"', 'content="https://dullg-landing-one.vercel.app/ulleung-marble/assets/v07/promo/coast-bright.webp"')
+            s = s.replace('content="/ulleung-marble/assets/v07/promo/coast-bright.webp"', 'content="https://twisdom.co.kr/ulleung-marble/assets/v07/promo/coast-bright.webp"')
             s = s.replace('<footer class="wrap footer">', '<footer class="wrap footer"><a href="/mini-projects">트위즈덤 게임 목록 ↗</a>')
         data = s.encode('utf-8')
     if data == f.read_bytes():

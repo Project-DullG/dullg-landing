@@ -160,9 +160,9 @@ test("mutation origins use the actual Host, preserve port and protocol, and neve
   );
   assert.equal(
     communityOriginAllowed(
-      "https://dullg-landing-one.vercel.app",
+      "https://twisdom.co.kr",
       "https://localhost/api/english/progress",
-      "dullg-landing-one.vercel.app",
+      "twisdom.co.kr",
     ),
     true,
   );
@@ -172,11 +172,11 @@ test("mutation origins use the actual Host, preserve port and protocol, and neve
     ["https://127.0.0.1:3015", "http://localhost:3015/api/english/progress", "127.0.0.1:3015"],
     [
       "https://evil.example",
-      "https://dullg-landing-one.vercel.app/api/english/progress",
-      "dullg-landing-one.vercel.app",
+      "https://twisdom.co.kr/api/english/progress",
+      "twisdom.co.kr",
     ],
     [
-      "https://dullg-landing-one.vercel.app",
+      "https://twisdom.co.kr",
       "https://localhost/api/english/progress",
       "evil.example",
     ],
@@ -192,7 +192,7 @@ test("mutation origins use the actual Host, preserve port and protocol, and neve
     assert.equal(communityOriginAllowed(origin, url, host), false, `${origin} / ${host}`);
   const request = new Request("https://localhost/api/english/progress", {
     headers: {
-      Host: "dullg-landing-one.vercel.app",
+      Host: "twisdom.co.kr",
       Origin: "https://evil.example",
       "X-Forwarded-Host": "evil.example",
     },

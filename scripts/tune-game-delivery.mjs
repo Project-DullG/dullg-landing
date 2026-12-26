@@ -1,7 +1,7 @@
 // Reapply the small delivery overlay after replacing either independent game export.
 // Run from the repository root: node scripts/tune-game-delivery.mjs --marble | --wallbreak
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 const hash = data => createHash('sha256').update(data).digest('hex');
 const readText = async file => (await readFile(file, 'utf8')).replace(/\r\n/g, '\n');
@@ -35,17 +35,21 @@ async function patchMarble() {
 async function patchWallbreak() {
   const { default: sharp } = await import('sharp');
   const root = 'public/wallbreak';
-  let js = await readText(join(root, 'game.js'));
-  for (const [name, options] of [
-    ['chapters/forest1-v1', { quality: 90, smartSubsample: true }],
-    ['title-rift-v1', { quality: 90, smartSubsample: true }],
-    ['wall-impact-v1', { lossless: true }],
-  ]) {
-    const base = `assets/art/${name}`;
-    js = replaceOnce(js, `"${base}.png"`, `"${base}.webp"`);
-    await sharp(join(root, `${base}.png`)).webp({ ...options, alphaQuality: 100, effort: options.lossless ? 6 : 5 })
-      .toFile(join(root, `${base}.webp`));
+  // Every picture gets a WebP at the original size; the game builds some names at run time,
+  // so all of them must exist before the references change. PNG originals stay in place.
+  const pictures = (await readdir(join(root, 'assets/art'), { recursive: true })).filter(name => name.endsWith('.png'));
+  if (!pictures.length) throw Error('Wallbreak art is missing.');
+  for (const name of pictures) {
+    const source = join(root, 'assets/art', name);
+    const { hasAlpha } = await sharp(source).metadata();
+    const effect = /impact|field[\\/]/.test(name);
+    const options = effect ? { lossless: true, effort: 6 } : { quality: hasAlpha ? 92 : 90, smartSubsample: true, effort: 5 };
+    await sharp(source).webp({ ...options, alphaQuality: 100 }).toFile(source.replace(/\.png$/, '.webp'));
   }
+  let js = await readText(join(root, 'game.js'));
+  if (/icon\.png/.test(js)) throw Error('Review PNG references outside assets/art.');
+  js = js.replace(/\.png(?=["'`])/g, '.webp');
+  if (js.includes('.png')) throw Error('Review remaining PNG references.');
   const html = await readText(join(root, 'index.html'));
   const script = /(<script src="game\.js\?v=)[^"&]+/g;
   if ([...html.matchAll(script)].length !== 1) throw Error('Review Wallbreak entry before upgrading.');

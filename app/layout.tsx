@@ -6,6 +6,7 @@ import "./globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { localizeMetadata } from "@/lib/i18n/server";
+import { EnglishDictionary } from "@/components/english-dictionary";
 import { MotionRoot } from "@/components/motion-root";
 
 
@@ -88,7 +89,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {locale === "en" ? "Skip to content" : "본문으로 바로가기"}
         </a>
         <NextIntlClientProvider locale={locale} messages={{}}>
-          {children}
+          <EnglishDictionary>{children}</EnglishDictionary>
         </NextIntlClientProvider>
         <MotionRoot />
         <script

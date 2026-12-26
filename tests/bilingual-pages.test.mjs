@@ -18,8 +18,8 @@ test("English portfolio keeps English routes, canonical URLs and source-language
       "utf8",
     );
     assert.match(html, /<html lang="en"/);
-    assert.match(html, /hrefLang="en"[^>]*href="https:\/\/dullg-landing-one.vercel.app\/en/i);
-    assert.match(html, /rel="canonical" href="https:\/\/dullg-landing-one.vercel.app\/en/);
+    assert.match(html, /hrefLang="en"[^>]*href="https:\/\/twisdom.co.kr\/en/i);
+    assert.match(html, /rel="canonical" href="https:\/\/twisdom.co.kr\/en/);
     assert.match(html, /href="\/en\/works"/);
     assert.match(html, /href="\/en\/materials"/);
   }

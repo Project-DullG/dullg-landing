@@ -361,7 +361,7 @@ export default function VietnamBriefing() {
               <br />
               cluedullg@gmail.com
               <br />
-              dullg-landing-one.vercel.app
+              twisdom.co.kr
             </p>
           </div>
         </div>

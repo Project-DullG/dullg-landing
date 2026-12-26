@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 const text = async file => (await readFile(file, 'utf8')).replace(/\r\n/g, '\n');
@@ -23,6 +23,10 @@ test('Wallbreak requests lighter title art at original dimensions, with matched 
     originalBytes += original.byteLength; servedBytes += served.byteLength;
   }
   assert.ok(servedBytes < originalBytes / 2);
+  assert.ok(!js.includes('.png'));
+  const art = await readdir(root + 'assets/art', { recursive: true });
+  for (const name of art.filter(name => name.endsWith('.png')))
+    assert.ok(art.includes(name.replace(/\.png$/, '.webp')), name);
 });
 test('Marble keeps direct play and index versions while deferring only the below-fold map', async () => {
   const root = 'public/ulleung-marble/';

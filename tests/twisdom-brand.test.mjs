@@ -24,7 +24,7 @@ test("renaming the brand does not change contact details, hosting, or historical
   assert.equal(BRAND.email, "cluedullg@gmail.com");
   assert.equal(emailHref, "mailto:cluedullg@gmail.com");
   assert.equal(BRAND.businessNumber, "689-12-03138");
-  assert.match(await source("lib/site.ts"), /https:\/\/dullg-landing-one\.vercel\.app/);
+  assert.match(await source("lib/site.ts"), /https:\/\/twisdom\.co\.kr/);
   assert.equal(didimterResidency.registeredName, "Project DullG");
   assert.equal(riseAward.team, "Project DullG");
   assert.equal(didimterResidency.source, "https://www.didimter.or.kr/bbs/board.php?bo_table=company");

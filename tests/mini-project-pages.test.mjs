@@ -34,7 +34,7 @@ test("all game routes have one heading, controls, canvas, local record notice an
     assert.match(
       page,
       new RegExp(
-        `rel="canonical" href="https://dullg-landing-one.vercel.app/mini-projects/${slug}"`,
+        `rel="canonical" href="https://twisdom.co.kr/mini-projects/${slug}"`,
       ),
     );
   }
@@ -95,7 +95,7 @@ test("six classic game routes are linked, playable and accurately described", as
     assert.match(
       page,
       new RegExp(
-        `rel="canonical" href="https://dullg-landing-one.vercel.app/mini-projects/${slug}"`,
+        `rel="canonical" href="https://twisdom.co.kr/mini-projects/${slug}"`,
       ),
     );
   }

@@ -133,7 +133,7 @@ test("page whitelist rejects ambiguous strings and any path outside 1–8", () =
 
 test("mutations require an exact same-origin header, optionally the exact production origin", () => {
   const url = "https://preview.example/api/notebook/pages/1";
-  const production = "https://dullg-landing-one.vercel.app";
+  const production = "https://twisdom.co.kr";
   assert.equal(notebookMutationOriginAllowed("https://preview.example", url), true);
   assert.equal(notebookMutationOriginAllowed(production, url, production), true);
   for (const origin of [

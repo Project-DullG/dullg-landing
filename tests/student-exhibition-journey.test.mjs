@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const require = createRequire(import.meta.url);
 const { parse } = require('next/dist/compiled/node-html-parser');
-const origin = 'https://dullg-landing-one.vercel.app';
+const origin = 'https://twisdom.co.kr';
 const slugs = ['island-snap', 'missing-log', 'island-market'];
 const pages = ['index.html', ...slugs.flatMap(slug => ['index.html', 'table.html', 'print.html'].map(page => `${slug}/${page}`))];
 const read = path => readFileSync(new URL(`../public/student-games/${path}`, import.meta.url), 'utf8');

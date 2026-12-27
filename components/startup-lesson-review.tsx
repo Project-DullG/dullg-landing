@@ -13,7 +13,7 @@ export function StartupLessonReview({ en }: { en: boolean }) {
     ["질문을 이어가며 한 가지 아이디어를 구체화합니다", "사용자와 구매자는 누구인지, 어떤 문제를 해결하는지, 기존 방식보다 왜 나은지, 작게 무엇을 시험할지, 시험 후 어떻게 확장할지를 차례로 묻습니다. 그 답을 신청 문항에 맞춰 정리하세요. AI는 후보 비교와 초안 수정에 활용하고, 사실 확인과 본인의 경험 설명은 직접 해야 합니다."],
   ];
   return <section id="review">
-    <h2>{en ? "Class review · lecture notes" : "수업 다시보기 · 강의노트"}</h2>
+    <h2>{en ? "Class review and lecture notes" : "수업 다시보기와 강의노트"}</h2>
     <p>{en ? "September 16 online class: applying to Modoo Startup and developing business ideas with AI." : "9월 16일 온라인 강의에서는 모두의 창업 신청 방법과 AI를 활용한 창업 아이디어 발굴·보완 과정을 다뤘습니다."}</p>
     <p><strong>{en ? "You can develop an idea while preparing an application; you do not have to wait for it to be perfect." : "아이디어가 완벽해질 때까지 기다리기보다, 하나씩 구체화하면서 신청을 준비해보세요."}</strong></p>
     {sections.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}

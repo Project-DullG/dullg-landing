@@ -64,6 +64,9 @@
 .details h2 {
   margin-top: 32px;
 }
+.details p + p {
+  margin-top: 12px;
+}
 .details li {
   margin: 12px 0;
 }

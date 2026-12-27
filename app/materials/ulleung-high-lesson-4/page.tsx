@@ -26,11 +26,11 @@ export default function LessonFourPage() {
         <header className={styles.header}>
           <div>
             <p>
-              {en ? "Session 4" : "4차시"} · 16:00–17:00 · 60{en ? " min" : "분"} ·{" "}
+              {en ? "Session 4" : "4차시"}&nbsp;· 16:00–17:00&nbsp;· 60{en ? " min" : "분"}&nbsp;·{" "}
               {lesson4.titles.length}
               {en ? " pages" : "쪽"}
             </p>
-            <h1>{en ? "Ulleung High School Living Lab · Session 4" : lesson4.title}</h1>
+            <h1>{en ? "Ulleung High School Living Lab, Session 4" : lesson4.title}</h1>
           </div>
           <div className={lessonStyles.downloads}>
             <a href={`${lesson4.pdf}?v=${lesson4.version}`} download>

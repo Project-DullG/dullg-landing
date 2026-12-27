@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /**
  * Fallback for browsers without CSS scroll-driven animations: watches four
  * checkpoints along the track and sets data-step="1".."4" on the section.
- * Does nothing on small screens or when the reader prefers reduced motion,
+ * Does nothing on phones and tablets or when the reader prefers reduced motion,
  * so the scene stays a plain, fully visible four-step layout there.
  */
 export function SplitClueObserver({ rootId }: { rootId: string }) {
@@ -14,7 +14,7 @@ export function SplitClueObserver({ rootId }: { rootId: string }) {
     if (!root || !("IntersectionObserver" in window)) return;
     if (typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: view()")) return;
     const roomy = window.matchMedia(
-      "(min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1001px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)",
     );
     if (!roomy.matches) return;
 

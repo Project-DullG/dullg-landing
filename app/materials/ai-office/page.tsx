@@ -37,7 +37,7 @@ export default function AiOfficeMaterial() {
       </div>
     </header>
     <section>
-      <h2>{en ? "15-minute practice: from PDFs to an Excel register" : "15분 실습 · PDF를 읽고 엑셀 대장 만들기"}</h2>
+      <h2>{en ? "15-minute practice: from PDFs to an Excel register" : "15분 실습: PDF를 읽고 엑셀 대장 만들기"}</h2>
       <ol>
         <li><strong>{en ? "Find the evidence" : "근거 찾기"}</strong> · {en ? "Use the PDFs and the expected submissions list to make five decisions. If a file name and the document show different dates, which one would you use?" : "PDF와 제출 예정 목록을 보고 다섯\u00a0가지 판단을 합니다. 파일명과 본문의 날짜가 다르면 어느 쪽을 대장에 적을까요?"}</li>
         <li><strong>{en ? "Review your decisions" : "판단 돌아보기"}</strong> · {en ? "Compare your first answers with any changes on the results screen. Which detail made you change your mind?" : "결과 화면의 ‘내 판단’에서 처음 고른 답과 다시 고른 답을 비교하세요. 어떤 근거를 보고 생각이 바뀌었나요?"}</li>
@@ -45,7 +45,7 @@ export default function AiOfficeMaterial() {
       </ol>
     </section>
     <section>
-      <h2>{en ? "Workplace task: could a colleague run it next month?" : "실무 과제 · 다음 달에는 동료가 혼자 할 수 있을까요?"}</h2>
+      <h2>{en ? "Workplace task: could a colleague run it next month?" : "실무 과제: 다음 달에는 동료가 혼자 할 수 있을까요?"}</h2>
       <p>{en ? "Here’s an example of a task beyond the online practice. Build a process that checks fields extracted by AI against the original PDFs and the supplier list. Separate records that need a human check from missing submissions. Leave instructions for a colleague to run it on a new set of files." : "온라인 실습 다음 단계로 해 볼 실무 과제 예시입니다. AI가 뽑은 항목을 원문과 업체 명부에 대조하고, 사람이 확인할 건과 미제출 건을 나누는 절차를 만들어 보세요. 동료가 새 서류로도 따라 할 수 있게 실행 순서와 결과를 찾을 곳을 적어 둡니다."}</p>
       <h3>{en ? "Three checks before handing it over" : "동료에게 넘기기 전 실무 점검"}</h3>
       <ul>

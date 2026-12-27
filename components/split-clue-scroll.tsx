@@ -103,7 +103,7 @@ export function SplitClueScroll() {
                       </span>
                       <span>
                         <strong>{t(seat.name)}</strong>
-                        <small>{t("인물 시트 8쪽 · 짐 카드 3장")}</small>
+                        <small>{t("인물 시트 8쪽, 짐&nbsp;카드&nbsp;3장")}</small>
                       </span>
                     </div>
                     <p className={styles.line}>{t(seat.line)}</p>

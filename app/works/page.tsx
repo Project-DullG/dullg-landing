@@ -68,7 +68,7 @@ export default function WorksPage() {
         <dl>
           <div>
             <dt>{t("공개한 머더미스터리")}</dt>
-            <dd>{t(`실물 보드게임 ${physical}편 · 앱 수록 ${shelf.length - physical}편`)}</dd>
+            <dd>{t(`실물 보드게임 ${physical}편 · 앱 수록\u00a0${shelf.length - physical}편`)}</dd>
           </div>
           <div>
             <dt>{t("텀블벅 머더미스터리 펀딩")}</dt>

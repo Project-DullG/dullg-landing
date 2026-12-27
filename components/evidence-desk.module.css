@@ -136,6 +136,16 @@
 .flip:hover {
   background: #33425a;
 }
+/* Both labels share one cell, so the button keeps its width when the text changes. */
+.flipLabel {
+  display: grid;
+}
+.flipLabel > span {
+  grid-area: 1 / 1;
+}
+.flipLabel > [aria-hidden="true"] {
+  visibility: hidden;
+}
 .flip svg {
   transition: transform 520ms var(--ease-out);
 }

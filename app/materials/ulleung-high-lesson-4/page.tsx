@@ -78,7 +78,7 @@ export default function LessonFourPage() {
           <p>
             {en
               ? "Use the Korean prompt’s short commands to ask for a recommendation, continue, write immediately, go back or edit a detail. The write-now command skips further questions and drafts both documents using the current information."
-              : "짧게 답해도 됩니다: ‘추천’ · ‘계속’ · ‘바로 작성’ · ‘뒤로’ · ‘변경: …’. ‘바로 작성’을 입력하면 추가 질문을 멈추고 현재 내용으로 기획안과 설계서를 작성합니다."}
+              : "짧게 답해도 됩니다: ‘추천’, ‘계속’, ‘바로 작성’, ‘뒤로’, ‘변경: …’. ‘바로 작성’을 입력하면 추가 질문을 멈추고 현재 내용으로 기획안과 설계서를 작성합니다."}
           </p>
           <details>
             <summary>{en ? "Read the Korean prompt" : "프롬프트 전문 보기"}</summary>

@@ -71,7 +71,10 @@ export function EvidenceDesk() {
             onClick={toggle}
           >
             <ArrowsClockwise size={18} weight="bold" aria-hidden="true" />
-            {t(flipped ? "카드 다시 덮기" : "단서 카드 뒤집기")}
+            <span className={styles.flipLabel}>
+              <span aria-hidden={flipped}>{t("단서 카드 뒤집기")}</span>
+              <span aria-hidden={!flipped}>{t("카드 다시 덮기")}</span>
+            </span>
           </button>
           <dl className={styles.lines} hidden={!flipped}>
             <div>

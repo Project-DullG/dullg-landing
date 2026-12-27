@@ -262,7 +262,7 @@ export default async function Home({ searchParams }: LearningEntryProps) {
                       {works.length}
                       <small>편</small>
                     </b>
-                    <span>{`실물 보드게임 ${physical}편 · 앱 수록 ${works.length - physical}편`}</span>
+                    <span>{`실물 보드게임 ${physical}편 · 앱 수록\u00a0${works.length - physical}편`}</span>
                   </dd>
                 </div>
                 <div>

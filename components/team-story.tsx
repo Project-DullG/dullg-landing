@@ -21,7 +21,7 @@ export function TeamProof() {
       value: works.length,
       unit: "편",
       label: "직접 만든 머더미스터리",
-      note: `실물 보드게임 ${physical}편 · 앱 수록 ${works.length - physical}편`,
+      note: `실물 보드게임 ${physical}편 · 앱 수록\u00a0${works.length - physical}편`,
     },
     {
       value: fundingProjects.length,

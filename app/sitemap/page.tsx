@@ -1,7 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
 import {
-  ArrowRight,
   BookOpenText,
   Buildings,
   Camera,
@@ -10,7 +9,7 @@ import {
   MapTrifold,
 } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
-import { Kicker, PageFrame } from "@/components/site";
+import { PageFrame } from "@/components/site";
 import { SectionHead } from "@/components/section-head";
 import { pageMetadata } from "@/lib/metadata";
 import { getWorkStatus, works } from "@/lib/works";
@@ -82,12 +81,11 @@ export default function SitemapPage() {
         <SectionHead
           as="h1"
           className="sitemap-hero-head"
-          kicker="전체 안내"
           title={t(
             <>
               {t("필요한 내용을")}
               <br />
-              <em>{t("한 번에 찾아보세요.")}</em>
+              {t("한 번에 찾아보세요.")}
             </>,
           )}
         />
@@ -114,7 +112,7 @@ export default function SitemapPage() {
               const Icon = step.icon;
               return (
                 <li key={step.text}>
-                  <span>{t(String(index + 1).padStart(2, "0"))}</span>
+                  <span>{index + 1}</span>
                   <Icon size={20} weight="duotone" aria-hidden="true" />
                   {t(step.text)}
                 </li>
@@ -128,7 +126,6 @@ export default function SitemapPage() {
         <SectionHead
           className="sitemap-directory-head"
           id="directory-title"
-          kicker="페이지 목록"
           title={t("전체 페이지")}
           lead="각 페이지에서 확인할 수 있는 내용을 함께 적었습니다."
         />
@@ -140,7 +137,6 @@ export default function SitemapPage() {
               return (
                 <article id={`group-${group.number}`} className="sitemap-group" key={group.number}>
                   <header>
-                    <span>{t(group.number)}</span>
                     <Icon size={25} weight="duotone" aria-hidden="true" />
                     <div>
                       <h3>{t(group.title)}</h3>
@@ -157,7 +153,6 @@ export default function SitemapPage() {
                             <strong>{t(link.title)}</strong>
                             <small>{t(link.body)}</small>
                           </span>
-                          <ArrowRight size={19} weight="bold" aria-hidden="true" />
                         </Destination>
                         );
                       }),
@@ -173,13 +168,11 @@ export default function SitemapPage() {
       <section className="sitemap-cta">
         <div className="shell">
           <div>
-            <Kicker>{t("교육 문의")}</Kicker>
             <h2>{t("자료를 먼저 보고 판단하세요.")}</h2>
             <p>{t("검토용 샘플을 확인한 뒤, 기관에 맞을 때만 파일럿을 논의하시면 됩니다.")}</p>
           </div>
           <Link className="button button-light" href="/academy/pilot#request">
             {t("검토팩 요청")}
-            <ArrowRight size={18} weight="bold" aria-hidden="true" />
           </Link>
         </div>
       </section>

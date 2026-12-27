@@ -169,7 +169,7 @@ export default function PrivacyPage() {
         <h1>
           {t("개인정보를 필요한 만큼만 받고,")}
           <br />
-          <em>{t("요청한 목적에만 사용합니다.")}</em>
+          {t("요청한 목적에만 사용합니다.")}
         </h1>
         <p>
           {t(
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
           <article id="privacy-10">
             <h2>{t("10. 문의 및 요청")}</h2>
             <p>
-              {t("개인정보 관련 요청은")}
+              {t("개인정보 관련 요청은")}{" "}
               <a href={emailHref}>{t(BRAND.email)}</a>
               {t("으로 보내주세요. 확인 후 가능한 범위에서 신속하게 안내하겠습니다.")}
             </p>

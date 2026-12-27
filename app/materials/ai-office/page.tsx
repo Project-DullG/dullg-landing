@@ -32,14 +32,14 @@ export default function AiOfficeMaterial() {
       <p><strong>{en ? "About 15 minutes · Chrome or Edge on a computer recommended · Nothing is sent" : "약 15분 · PC용 Chrome 또는 Edge 권장 · 실제 발송 없음"}</strong></p>
       <p>{en ? "Six fictional PDFs are processed using fixed rules. The basic practice does not call AI or send anything." : "가상 PDF 6건을 정해진 규칙으로 처리합니다. 기본 실습은 AI를 호출하지 않으며 실제 발송도 없습니다."}</p>
       <div className={styles.practiceLinks}>
-        <a href={practiceHref}>{en ? "Start with six documents (in Korean) →" : "서류 6건으로 실습 시작하기 →"}</a>
+        <a href={practiceHref}>{en ? "Start with six documents (in Korean)" : "서류 6건으로 실습 시작하기"}</a>
         <a href="#classes">{en ? "Class schedule and group inquiries" : "수업 일정과 단체 문의"}</a>
       </div>
     </header>
     <section>
       <h2>{en ? "15-minute practice: from PDFs to an Excel register" : "15분 실습 · PDF를 읽고 엑셀 대장 만들기"}</h2>
-      <ol className={styles.checklist}>
-        <li><strong>{en ? "Find the evidence" : "근거 찾기"}</strong> · {en ? "Use the PDFs and the expected submissions list to make five decisions. If a file name and the document show different dates, which one would you use?" : "PDF와 제출 예정 목록을 보고 다섯 가지 판단을 합니다. 파일명과 본문의 날짜가 다르면 어느 쪽을 대장에 적을까요?"}</li>
+      <ol>
+        <li><strong>{en ? "Find the evidence" : "근거 찾기"}</strong> · {en ? "Use the PDFs and the expected submissions list to make five decisions. If a file name and the document show different dates, which one would you use?" : "PDF와 제출 예정 목록을 보고 다섯\u00a0가지 판단을 합니다. 파일명과 본문의 날짜가 다르면 어느 쪽을 대장에 적을까요?"}</li>
         <li><strong>{en ? "Review your decisions" : "판단 돌아보기"}</strong> · {en ? "Compare your first answers with any changes on the results screen. Which detail made you change your mind?" : "결과 화면의 ‘내 판단’에서 처음 고른 답과 다시 고른 답을 비교하세요. 어떤 근거를 보고 생각이 바뀌었나요?"}</li>
         <li><strong>{en ? "Run it again and save" : "다시 돌리고 저장하기"}</strong> · {en ? "Check the register and draft messages, run the same files again and save the results to Excel. Then try seven new documents." : "접수 대장과 안내 초안을 확인하고 같은 자료를 다시 돌려 보세요. 결과를 엑셀로 저장한 뒤 새 자료 7건으로도 연습할 수 있습니다."}</li>
       </ol>
@@ -48,7 +48,7 @@ export default function AiOfficeMaterial() {
       <h2>{en ? "Workplace task: could a colleague run it next month?" : "실무 과제 · 다음 달에는 동료가 혼자 할 수 있을까요?"}</h2>
       <p>{en ? "Here’s an example of a task beyond the online practice. Build a process that checks fields extracted by AI against the original PDFs and the supplier list. Separate records that need a human check from missing submissions. Leave instructions for a colleague to run it on a new set of files." : "온라인 실습 다음 단계로 해 볼 실무 과제 예시입니다. AI가 뽑은 항목을 원문과 업체 명부에 대조하고, 사람이 확인할 건과 미제출 건을 나누는 절차를 만들어 보세요. 동료가 새 서류로도 따라 할 수 있게 실행 순서와 결과를 찾을 곳을 적어 둡니다."}</p>
       <h3>{en ? "Three checks before handing it over" : "동료에게 넘기기 전 실무 점검"}</h3>
-      <ul className={styles.checklist}>
+      <ul>
         <li>{en ? "Can you point to the source page for each date? If the date is blank or unreadable, did you leave it for review?" : "날짜를 확인한 원문 쪽을 찾을 수 있나요? 날짜가 비었거나 읽히지 않으면 추측하지 않고 따로 표시했나요?"}</li>
         <li>{en ? "Did you address each draft to the right supplier and avoid reminders for documents already sent or still under review?" : "받는 업체가 맞나요? 이미 제출했거나 확인을 기다리는 업체에 잘못된 독촉을 하지는 않았나요?"}</li>
         <li>{en ? "When a colleague switches to new files, are the old entries gone? Does a second run give the same register, review list and drafts without duplicates?" : "동료가 새 자료를 넣었을 때 이전 기록이 섞이지 않나요? 같은 자료를 두 번 돌려도 대장과 확인 목록, 안내 초안이 중복 없이 똑같나요?"}</li>
@@ -56,7 +56,7 @@ export default function AiOfficeMaterial() {
     </section>
     <section>
       <h2>{en ? "How far can two pieces of evidence take you?" : "근거 두 개로 어디까지 알 수 있을까요?"}</h2>
-      <p>{en ? "Our pilot workbook practises reading a work situation step by step. Its context exercise asks who did what and when. A worked example then links two pieces of evidence to separate what we know from what we still need to ask." : "시범 워크북에서는 업무 상황을 차근차근 읽는 연습을 합니다. ‘맥락 이해 코스’에서 누가 언제 무엇을 했는지 짚고, ‘논리 경로 예제’에서 근거 두 개를 이어 확인한 사실과 더 물어볼 일을 나눕니다."}</p>
+      <p>{en ? "Our pilot workbook practises reading a work situation step by step. Its context exercise asks who did what and when. A worked example then links two pieces of evidence to separate what we know from what we still need to ask." : "시범 워크북에서는 업무 상황을 차근차근 읽는 연습을 합니다. ‘맥락 이해 코스’에서 누가 언제 무엇을 했는지 짚고, ‘논리 경로 예제’에서 근거 두\u00a0개를 이어 확인한 사실과 더 물어볼 일을 나눕니다."}</p>
       <h3>{en ? "Try it with a delivery note" : "서류 접수에 적용해 보기"}</h3>
       <dl>
         <div><dt>{en ? "Two pieces of evidence" : "근거 두 개"}</dt><dd>{en ? "A supplier’s delivery note arrived by email today. The delivery date on the note is blank." : "오늘 이메일로 납품서가 도착했습니다. 납품서의 납품일 칸은 비어 있습니다."}</dd></div>
@@ -70,7 +70,7 @@ export default function AiOfficeMaterial() {
       <p>{en ? "For a group or company class, tell us the group size, preferred dates and the task you want to practise. Please leave out personal details and company files." : "단체·기업 수업은 예상 인원과 희망 일정, 연습하고 싶은 업무를 알려 주세요. 실제 회사 서류나 개인정보는 보내지 마세요."}</p>
       <div className={styles.downloads}>
         <a href={emailHref}>{BRAND.email}</a>
-        <Link href="/contact">{en ? "Contact Twisdom →" : "트위즈덤에 문의하기 →"}</Link>
+        <Link href="/contact">{en ? "Contact Twisdom" : "트위즈덤에 문의하기"}</Link>
       </div>
     </section>
     <section>

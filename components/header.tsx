@@ -1,7 +1,7 @@
 "use client";
 import { useText } from "@/lib/i18n/use-text";
 import { BrandLogo } from "@/components/brand-mark";
-import { ArrowUpRight, CaretDown, List, X } from "@phosphor-icons/react";
+import { CaretDown, List, X } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -152,7 +152,6 @@ export function Header() {
           <div className="nav-actions">
             <Link className="nav-cta" href={reviewPack.href}>
               {t(reviewPack.label)}
-              <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
             </Link>
           </div>
 
@@ -194,7 +193,6 @@ export function Header() {
                 onClick={dismissMenu}
               >
                 {t(link.label)}
-                {link === reviewPack && <ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
               </Link>
             ))}
           </div>

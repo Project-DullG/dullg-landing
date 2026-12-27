@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(56px, 7vw, 88px) 0;
+  padding-block: clamp(56px, 7vw, 88px) clamp(40px, 5vw, 64px);
 }
 .shell {
   width: min(100% - 80px, 1120px);
@@ -39,19 +39,9 @@
   max-width: 380px;
   color: #fff;
 }
-.kicker {
-  margin: 0 0 12px;
-  color: #f2c9b8;
-  font-size: 14px;
-  font-weight: 500;
-}
 .heroCopy h2 {
   margin: 0 0 16px;
   font-size: clamp(22px, 2.3vw, 30px);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.03em;
-  word-break: keep-all;
 }
 .heroCopy p:last-child {
   max-width: 280px;
@@ -152,9 +142,6 @@
     margin-top: 16px;
     color: var(--ink);
   }
-  .kicker {
-    color: var(--accent);
-  }
   .heroCopy p:last-child {
     color: #4f5651;
   }
@@ -169,7 +156,5 @@
 }
 .cluesTitle {
   margin: 0 0 20px;
-  font-size: clamp(26px, 3vw, 34px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: var(--type-feature);
 }

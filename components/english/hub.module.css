@@ -22,21 +22,12 @@
   margin-top: 0;
   padding-top: 36px;
 }
-.eyebrow {
-  margin: 0;
-  color: var(--accent);
-  font-size: var(--type-ui);
-  font-weight: 600;
-  line-height: 1.6;
-}
 .headline {
   grid-column: 1;
 }
 .headline h1 {
-  font-family: var(--font-noto-serif), serif;
   font-size: var(--type-feature);
   line-height: 1.35;
-  font-weight: 500;
   letter-spacing: -0.045em;
   margin: 0 0 8px;
 }
@@ -159,11 +150,8 @@
   line-height: 1.6;
 }
 .nextCopy h2 {
-  font-size: clamp(24px, 2.6vw, 32px);
-  font-weight: 600;
-  line-height: 1.38;
-  letter-spacing: -0.035em;
   margin: 8px 0 12px;
+  font-size: var(--title-section);
 }
 .nextCopy > p {
   color: var(--study-muted);
@@ -233,8 +221,10 @@
   font-size: var(--type-ui);
   font-weight: 600;
   color: var(--accent);
-  text-decoration: none;
   line-height: 1.7;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .nextCopy > .textLink {
   margin: 6px auto -6px;
@@ -394,6 +384,9 @@
   gap: 8px;
   color: var(--accent);
   font-weight: 600;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .learningTools {
   display: grid;
@@ -450,9 +443,6 @@
 }
 .sectionHead h2 {
   font-size: var(--type-section);
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.03em;
   margin: 0 0 6px;
 }
 .sectionHead p {
@@ -464,11 +454,6 @@
 }
 .sectionHead > a {
   flex-shrink: 0;
-}
-.kicker {
-  font-size: var(--type-caption);
-  color: var(--study-muted);
-  margin-bottom: 4px;
 }
 .storyGrid {
   display: grid;
@@ -542,12 +527,6 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.cardBody h3 svg {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 4px;
-  color: var(--accent);
-}
 .practiceGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -617,13 +596,6 @@
   display: flex;
   flex-direction: column;
 }
-.courseNumber {
-  font-size: 20px;
-  font-family: var(--font-mono);
-  color: var(--orange-ink);
-  font-weight: 700;
-  margin-bottom: 18px;
-}
 .courseCard h3 {
   font-size: var(--type-item);
   font-weight: 600;
@@ -688,8 +660,10 @@
   font-size: var(--type-caption);
   font-weight: 650;
   color: var(--accent);
-  text-decoration: none;
   flex-shrink: 0;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .recordNote,
 .studioLink {
@@ -946,16 +920,11 @@
   }
   .courseCard {
     position: relative;
-    padding: 20px 0 16px 42px;
+    padding: 20px 0 16px;
     border: 0;
     border-bottom: 1px solid var(--study-line);
     background: transparent;
     border-radius: 0;
-  }
-  .courseNumber {
-    position: absolute;
-    top: 20px;
-    left: 0;
   }
   .courseCard h3 {
     margin: 0 0 4px;
@@ -1031,10 +1000,6 @@
 .hub[data-home="true"] .headline h2 {
   margin: 6px 0 8px;
   font-size: var(--title-section);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.04em;
-  word-break: keep-all;
 }
 .hub[data-home="true"] .headline p {
   color: var(--ink-secondary);

@@ -49,10 +49,10 @@ export function AcademyDemo() {
           <a href="#main-content" aria-current="page">
             {t("학생 관리")}
           </a>
-          <Link href="/academy#tools">{t("기능 소개 ↗")}</Link>
+          <Link href="/academy#tools">{t("기능 소개")}</Link>
         </nav>
         <p>{t("실제 계정에서는 반 관리와 성적 리포트도 이용할 수 있습니다.")}</p>
-        <Link href="/login">{t("실제 계정으로 로그인 →")}</Link>
+        <Link href="/login">{t("실제 계정으로 로그인")}</Link>
       </aside>
       <main id="main-content" className={styles.main}>
         <div className={styles.banner}>

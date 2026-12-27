@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { useText } from "@/lib/i18n/use-text";
 import { BrandLogo } from "@/components/brand-mark";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import type { ReactNode } from "react";
 import { contact, footerLearning, footerStudio, home } from "@/lib/navigation";
@@ -59,7 +58,7 @@ export function Footer() {
             {t("인스타그램 @twisdom_official ↗")}
           </a>
           <Link className="site-footer-sample" href={contact.href}>
-            {t("프로젝트·교육 문의 →")}
+            {t("프로젝트·교육 문의")}
           </Link>
         </div>
       </div>
@@ -103,7 +102,6 @@ export function ArrowButton({
   return (
     <Link className={`button ${light ? "button-light" : "button-dark"}`} href={href}>
       {t(children)}
-      <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
     </Link>
   );
 }

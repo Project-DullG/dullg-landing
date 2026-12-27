@@ -13,7 +13,7 @@ export function ActivityArticle({ article }: { article: ActivityArticleData }) {
       <article className={styles.article}>
         <header className={styles.header}>
           <Link href="/activity" className={styles.back}>
-            {t("활동 기록")} ←
+            ← {t("활동 기록")}
           </Link>
           <div className={styles.meta}>
             <span>{t(article.category)}</span>
@@ -65,7 +65,7 @@ export function ActivityArticle({ article }: { article: ActivityArticleData }) {
               </a>
             ) : (
               <Link key={link.href} href={link.href}>
-                {t(link.label).replace(/\s*[→↗]$/, "")} <span aria-hidden="true">→</span>
+                {t(link.label).replace(/\s*[→↗]$/, "")}
               </Link>
             ),
           )}

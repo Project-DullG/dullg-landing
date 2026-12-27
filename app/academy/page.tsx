@@ -1,6 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
+import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { DashboardPreview } from "@/components/dashboard-preview";
 import { PageFrame } from "@/components/site";
@@ -83,11 +83,9 @@ export default function AcademyPage() {
           <div className={styles.actions}>
             <Link className="button button-dark" href="/academy/pilot#request">
               {t("무료 검토팩 요청")}
-              <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link href="/academy/sample">
               {t("수업 자료 미리보기")}
-              <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
           <div className={styles.review}>
@@ -127,20 +125,17 @@ export default function AcademyPage() {
       </section>
       <section className={`shell ${styles.pack}`} aria-labelledby="academy-pack-title">
         <div className={styles.packHead}>
-          <p className={styles.label}>{t("수업팩 구성")}</p>
           <h2 id="academy-pack-title">{t("한 사건으로 네 번의 수업을 운영하는 데 필요한 것")}</h2>
           <p className={styles.packLead}>
             {t("교사 한 명이 30분 안에 준비해 진행하는 것을 목표로 묶었습니다.")}
           </p>
           <Link className={styles.packLink} href="/academy/sample">
             {t("수업 자료 미리보기")}
-            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
-        <ol className={styles.packList} data-stagger>
-          {pack.map((item, index) => (
+        <ul className={styles.packList} data-stagger>
+          {pack.map((item) => (
             <li key={item.name}>
-              <span className={styles.packIndex}>{String(index + 1).padStart(2, "0")}</span>
               <h3>
                 {t(item.name)}
                 {item.status && <em>{t(item.status)}</em>}
@@ -148,7 +143,7 @@ export default function AcademyPage() {
               <p>{t(item.body)}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
       <SplitClueScroll />
       <DebateScene />
@@ -164,7 +159,6 @@ export default function AcademyPage() {
                   <h3>{t(item.title)}</h3>
                   <p>{t(item.body)}</p>
                 </div>
-                <ArrowRight size={20} aria-hidden="true" />
               </Link>
             )),
           )}
@@ -188,7 +182,6 @@ export default function AcademyPage() {
           <p className={`shell ${styles.foldNext}`}>
             <Link href="/episode">
               {t("사건의 배경과 사라진 두 열쇠는 에피소드 01에서 봅니다")}
-              <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </AcademyFold>
@@ -208,7 +201,6 @@ export default function AcademyPage() {
         >
           <div className={`shell ${styles.toolsGrid}`}>
             <div>
-              <p className={styles.label}>{t("학원 관리 도구")}</p>
               <p className={styles.lead}>
                 {t(
                   "학생 등록부터 성적 조회까지 예시 화면에서 살펴보세요. 체험 화면은 가상 학생 데이터를 사용합니다.",
@@ -227,9 +219,8 @@ export default function AcademyPage() {
               <div className={styles.actions}>
                 <Link className="button button-outline" href="/demo">
                   {t("학원 관리 체험")}
-                  <ArrowRight size={17} aria-hidden="true" />
                 </Link>
-                <Link href="/login">{t("학원 관리 로그인 →")}</Link>
+                <Link href="/login">{t("학원 관리 로그인")}</Link>
               </div>
             </div>
             <DashboardPreview />

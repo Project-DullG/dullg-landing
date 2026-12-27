@@ -42,11 +42,11 @@ export function GameFeature({
         {play && id === "last-screening" && <p>{t("한국어 · 범죄와 사망 묘사 · PC 권장")}</p>}
         {play && game.play.kind === "document" ? (
           <a className={styles.link} href={href}>
-            {label} →
+            {label}
           </a>
         ) : (
           <Link className={styles.link} href={href}>
-            {label} →
+            {label}
           </Link>
         )}
       </div>

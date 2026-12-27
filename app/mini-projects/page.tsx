@@ -31,11 +31,7 @@ export default function MiniProjectsPage() {
       <PageIntro
         title={t("웹게임 · 미니 프로젝트")}
         description="설치 없이 브라우저에서 바로 해보는 추리·퍼즐 웹게임입니다."
-      >
-        <span className={styles.seriesMeta}>
-          <span>{t("브라우저 바로 실행")}</span>
-        </span>
-      </PageIntro>
+      />
       <nav className="shell section-jumps" aria-label={t("웹게임")}>
         <a href="#last-screening">{t("잔향 탐정")}</a>
         <a href="#ulleung-marble">{t("울릉마블")}</a>

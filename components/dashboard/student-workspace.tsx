@@ -76,7 +76,6 @@ export function StudentWorkspace({
     <div className={styles.workspace}>
       <header className={styles.heading}>
         <div>
-          <span className={styles.eyebrow}>{t("학생 관리")}</span>
           <h1>{t("학원생")}</h1>
           <p>{t("학생 정보를 확인하고 반을 배정하세요.")}</p>
         </div>

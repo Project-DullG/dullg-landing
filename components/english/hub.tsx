@@ -19,8 +19,6 @@ import { englishCourses } from "@/lib/english/courses";
 import { getEnglishReviewQueue } from "@/lib/english/review-queue";
 import Link from "@/components/i18n/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
   BookOpenText,
   Check,
   Clock,
@@ -125,7 +123,6 @@ export function EnglishHub({
       <div className={styles.shell}>
         {!home && <StudyNavigation level={level} />}
         <header className={styles.welcome}>
-          <p className={styles.eyebrow}>{home ? "무료 영어 학습" : "트위즈덤 영어"}</p>
           <div className={styles.headline}>
             {home ? (
               <h2 id="english-title">이야기 속 단서를 풀며 배우는 영어</h2>
@@ -134,12 +131,13 @@ export function EnglishHub({
             )}
             <p>
               인물의 말을 듣고 읽은 뒤, 배운 표현으로 내 문장을 씁니다.
-              {home && " 로그인 없이 바로 시작할 수 있습니다."}
+              {home && " "}
+              {home && "로그인 없이 무료로 시작할 수 있습니다."}
             </p>
           </div>
           {home && (
             <Link className={`${styles.textLink} ${styles.allLink}`} href="/english">
-              영어 학습 전체 보기 <ArrowRight size={16} aria-hidden="true" />
+              영어 학습 전체 보기
             </Link>
           )}
           <details className={styles.levelSettings} ref={levelSettings} hidden={home}>
@@ -216,13 +214,12 @@ export function EnglishHub({
                     : plan.reason === "replay"
                       ? "다시 연습하기"
                       : "학습 시작하기"}
-                <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link
                 className={styles.textLink}
                 href={"/english/library?focus=" + plan.content.id + "&level=" + plan.level}
               >
-                시작 전에 살펴보기 <ChevronRight size={15} aria-hidden="true" />
+                시작 전에 살펴보기
               </Link>
             </div>
             <div className={styles.nextArt}>
@@ -299,7 +296,7 @@ export function EnglishHub({
                 </span>
               </div>
               <Link className={styles.textLink} href="/english/journal">
-                나의 기록과 배운 표현 <ArrowRight size={15} aria-hidden="true" />
+                나의 기록과 배운 표현
               </Link>
             </aside>
           ) : (
@@ -311,7 +308,6 @@ export function EnglishHub({
                   <span>첫 활동을 마치면 진도와 배운 표현이 여기에 쌓입니다.</span>
                   <Link href="/english/journal">
                     나의 학습
-                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </>
               ) : account === "guest" ? (
@@ -319,7 +315,6 @@ export function EnglishHub({
                   <span>로그인 없이 시작할 수 있습니다. 진도를 저장하려면 먼저 로그인하세요.</span>
                   <Link href="/login?next=%2Fenglish">
                     로그인하고 기록 남기기
-                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </>
               ) : null}
@@ -381,12 +376,11 @@ export function EnglishHub({
         <section className={styles.storySection} aria-labelledby="library-title" id="library">
           <div className={styles.sectionHead}>
             <div>
-              <span className={styles.kicker}>이야기 모험</span>
               <h2 id="library-title">단서를 따라가는 영어 이야기</h2>
               <p>인물의 부탁을 듣고 단서를 골라 다음 장면으로 넘어갑니다.</p>
             </div>
             <Link className={styles.textLink} href={"/english/library?kind=story&level=" + level}>
-              이야기 모험 모두 보기 <ArrowRight size={16} aria-hidden="true" />
+              이야기 모험 모두 보기
             </Link>
           </div>
           <div className={styles.storyGrid} data-stagger>
@@ -416,7 +410,7 @@ export function EnglishHub({
                     </p>
                     <h3>
                       <Link href={preview} aria-label={episode.title + " 상세 보기"}>
-                        {episode.title} <ArrowRight size={16} aria-hidden="true" />
+                        {episode.title}
                       </Link>
                     </h3>
                     <p>{episodeGuide.fit.ko}</p>
@@ -433,7 +427,6 @@ export function EnglishHub({
         >
           <div className={styles.sectionHead}>
             <div>
-              <span className={styles.kicker}>집중 연습</span>
               <h2 id="practice-library-title">필요한 표현만 골라 연습하기</h2>
               <p>회화·문장·읽기 가운데 오늘 필요한 연습을 고르세요.</p>
             </div>
@@ -463,7 +456,7 @@ export function EnglishHub({
                     <h3>{group.title}</h3>
                     <p>{group.copy}</p>
                     <span className={styles.textLink}>
-                      {group.count}개 연습 살펴보기 <ArrowRight size={16} aria-hidden="true" />
+                      {group.count}개 연습 살펴보기
                     </span>
                   </section>
                 </Link>
@@ -474,20 +467,18 @@ export function EnglishHub({
         <section className={styles.courseSection} aria-labelledby="course-home-title">
           <div className={styles.sectionHead}>
             <div>
-              <span className={styles.kicker}>학습 코스</span>
               <h2 id="course-home-title">연습한 표현을 이야기에서 다시 쓰는 코스</h2>
               <p>짧은 연습과 이야기를 순서대로 묶었습니다.</p>
             </div>
             <Link className={styles.textLink} href={"/english/courses?level=" + level}>
-              코스 목차 보기 <ArrowRight size={16} aria-hidden="true" />
+              코스 목차 보기
             </Link>
           </div>
           <div className={styles.courseGrid} data-stagger>
-            {englishCourses.map((course, index) => {
+            {englishCourses.map((course) => {
               const start = getEnglishCourseStart(course.id, ready ? progress : null, level)!;
               return (
                 <article className={styles.courseCard} key={course.id}>
-                  <span className={styles.courseNumber}>{String(index + 1).padStart(2, "0")}</span>
                   <h3 id={`course-${course.id}`}>{course.title.ko}</h3>
                   <p>{course.description.ko}</p>
                   <span className={styles.courseMeta}>
@@ -502,7 +493,7 @@ export function EnglishHub({
                     href={"/english/courses?course=" + course.id + "&level=" + level + "#course-start"}
                     className={styles.textLink}
                   >
-                    이 코스 살펴보기 <ArrowRight size={16} aria-hidden="true" />
+                    이 코스 살펴보기
                   </Link>
                 </article>
               );
@@ -518,7 +509,7 @@ export function EnglishHub({
             </p>
           </div>
           <Link href="/english/community">
-            커뮤니티 가기 <ArrowRight size={16} aria-hidden="true" />
+            커뮤니티 가기
           </Link>
         </div>
         <p className={styles.recordNote}>
@@ -527,7 +518,7 @@ export function EnglishHub({
           <p className={styles.studioLink}>
             추리 게임과 퍼즐도 즐기고 싶다면{" "}
             <Link href="/works">
-              추리 게임 <ArrowUpRight size={15} aria-hidden="true" />
+              추리 게임
             </Link>
           </p>
           </>

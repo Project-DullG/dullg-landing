@@ -1,8 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
 import Image from "next/image";
 import Link from "@/components/i18n/link";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { Kicker } from "@/components/site";
 import { getWorkStatus, homeFeaturedWorks } from "@/lib/works";
 import styles from "./home-works.module.css";
 export function HomeWorks() {
@@ -13,12 +11,10 @@ export function HomeWorks() {
     <section className="brand-works shell" aria-labelledby="brand-works-title">
       <div className="brand-section-head">
         <div>
-          <Kicker>{t("작품")}</Kicker>
           <h2 id="brand-works-title">{t("공개한 머더미스터리")}</h2>
         </div>
         <Link href="/works">
           {t("모든 작품과 펀딩 기록")}
-          <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>
 
@@ -54,7 +50,6 @@ export function HomeWorks() {
           </dl>
           <Link className={styles.action} href={`/works/${featured.slug}`}>
             {t("작품 자세히 보기")}
-            <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </article>
@@ -77,7 +72,6 @@ export function HomeWorks() {
                   {t(work.players)} · {t(work.duration)} · {t(work.platform)}
                 </p>
               </div>
-              <ArrowUpRight className={styles.arrow} size={18} aria-hidden="true" />
             </Link>
           )),
         )}

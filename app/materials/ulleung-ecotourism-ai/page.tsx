@@ -22,7 +22,7 @@ export default function EcotourismMaterialPage() {
             <p>{t("2026년 7월 4일 \u00B7 울릉고등학교 전산실")}</p>
             <h1>{t("울릉군 생태관광 AI 교육")}</h1>
           </div>
-          <a href={resourceUrl}>{t("수업 자료 열기 ↗")}</a>
+          <a href={resourceUrl}>{t("수업 자료 열기")}</a>
         </header>
         <SourceLanguageNote />
         <section className={styles.intro} aria-labelledby="course-summary-title">
@@ -34,7 +34,7 @@ export default function EcotourismMaterialPage() {
           </p>
         </section>
         <Link className={styles.activityLink} href="/activity/ulleung-ecotourism-ai">
-          {t("수업 내용과 현장 사진 보기 →")}
+          {t("수업 내용과 현장 사진 보기")}
         </Link>
       </article>
     </PageFrame>

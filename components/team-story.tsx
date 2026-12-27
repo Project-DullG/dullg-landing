@@ -49,7 +49,6 @@ export function TeamProof() {
     <section className={styles.proof} aria-labelledby="team-proof-title">
       <div className={styles.shell}>
         <div className={styles.proofHead}>
-          <p className={styles.kicker}>{t("숫자로 보는 트위즈덤")}</p>
           <h2 id="team-proof-title">
             {t("직접 만들어 내놓고,")}
             <br />
@@ -113,7 +112,6 @@ export function TeamTimeline() {
     <section className={styles.timeline} aria-labelledby="team-timeline-title">
       <div className={styles.shell}>
         <div className={styles.timelineHead}>
-          <p className={styles.kicker}>{t("걸어온 길")}</p>
           <h2 id="team-timeline-title">
             {t("보드게임 동아리에서 시작해")}
             <br />
@@ -174,7 +172,6 @@ export function PressKit() {
     <section className={styles.kit} id="press-kit" aria-labelledby="press-kit-title">
       <div className={styles.shell}>
         <div className={styles.logoHead}>
-          <p className={styles.kicker}>{t("언론·행사 자료")}</p>
           <h2 id="press-kit-title">{t("공식 로고")}</h2>
           <p>{t("기사나 행사 자료에 쓸 수 있습니다. SVG는 인쇄용, PNG는 문서·발표용입니다.")}</p>
         </div>

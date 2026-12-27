@@ -47,8 +47,7 @@
 }
 .groupHead h2 {
   margin: 0;
-  font-size: 24px;
-  letter-spacing: -0.035em;
+  font-size: var(--title-sub);
 }
 .groupHead span {
   color: var(--text-muted);
@@ -68,15 +67,8 @@
   min-width: 0;
 }
 .project h3 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   margin: 10px 0;
   font-size: 24px;
-}
-.project h3 span {
-  font-size: 20px;
-  font-weight: 400;
 }
 .project p {
   font-size: 16px;
@@ -164,6 +156,11 @@
   color: var(--text-muted);
   font-size: 16px;
   line-height: 2;
+  list-style: disc;
+}
+.info p + p,
+.info ul + p {
+  margin-top: 8px;
 }
 .info dl {
   font-size: 14px;
@@ -433,19 +430,6 @@
 .player button:focus-visible {
   outline: 3px solid #e7bf79;
   outline-offset: 3px;
-}
-.seriesMeta {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--orange-ink);
-  margin-top: 20px;
-}
-.seriesMeta span:first-child {
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
 }
 .updateDate {
   font-size: 12px;

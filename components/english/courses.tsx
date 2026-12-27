@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useLocale } from "next-intl";
-import { ArrowRight, BookOpen, Check, Puzzle } from "lucide-react";
+import { Check, Puzzle } from "lucide-react";
 import Link from "@/components/i18n/link";
 import {
   englishCourses,
@@ -36,7 +36,6 @@ export function EnglishCourses(
         <StudyNavigation level={level} />
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>학습 코스</p>
             <h1>목표에 맞는 영어 코스 고르기</h1>
             <p>
               목적에 맞는 순서로 이야기와 짧은 연습을 함께 골랐어요. 원하는 활동부터 자유롭게
@@ -44,7 +43,7 @@ export function EnglishCourses(
             </p>
           </div>
           <Link className={styles.secondary} href="/english/library?view=all">
-            전체 콘텐츠 보기 <ArrowRight size={16} aria-hidden="true" />
+            전체 콘텐츠 보기
           </Link>
         </header>
         {status === "guest" && (
@@ -148,7 +147,6 @@ export function EnglishCourses(
                 href={href(state.nextUnit.contentId, false, state.nextUnit.inProgress)}
               >
                 {state.nextUnit.inProgress ? "하던 활동 이어하기" : "다음 활동 시작하기"}{" "}
-                <ArrowRight size={17} aria-hidden="true" />
               </Link>
             ) : (
               <Link className={styles.primary} href="/english/journal">
@@ -173,7 +171,7 @@ export function EnglishCourses(
                   {unit.completed ? (
                     <Check size={16} aria-label="완료" />
                   ) : (
-                    String(index + 1).padStart(2, "0")
+                    index + 1
                   )}
                 </span>
                 {item.format === "practice" ? (
@@ -210,15 +208,13 @@ export function EnglishCourses(
                   href={href(item.id, unit.completed, unit.inProgress)}
                 >
                   {unit.completed ? "다시 연습" : unit.inProgress ? "이어하기" : "시작하기"}{" "}
-                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </li>
             );
           })}
         </ol>
         <p className={styles.note}>
-          <BookOpen size={14} aria-hidden="true" /> 긴 이야기는 여러 번에 나누어 즐겨도 괜찮아요.
-          로그인하면 마친 활동의 기록이 남습니다.
+          긴 이야기는 여러 번에 나누어 즐겨도 괜찮아요. 로그인하면 마친 활동의 기록이 남습니다.
         </p>
       </div>
     </div>,

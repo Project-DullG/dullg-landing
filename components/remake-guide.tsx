@@ -59,7 +59,6 @@ export function RemakeGuide() {
   return (
     <section className={`shell ${styles.section}`} id="play-guide" aria-labelledby="remake-guide-title">
       <div className={styles.heading}>
-        <p className={styles.label}>{t("리메이크 구성")}</p>
         <h2 id="remake-guide-title">{t("사건 소개와 게임 규칙을 확인하세요")}</h2>
         <p>
           {t(
@@ -80,7 +79,7 @@ export function RemakeGuide() {
         <h3 id="card-levels-title">{t("영어 카드는 몇 장 쓸까요?")}</h3>
         <p>
           {t(
-            "카드는 같은 번호로 한국어 카드와 영어 카드가 한 장씩 있습니다. 둘 중 하나만 씁니다. 그래서 어느 단계든 카드는 16장이고 규칙도 같습니다.",
+            "카드는 같은 번호로 한국어 카드와 영어 카드가 한&nbsp;장씩 있습니다. 둘 중 하나만 씁니다. 그래서 어느 단계든 카드는 16장이고 규칙도 같습니다.",
           )}
         </p>
         <div className={styles.levelGrid}>

@@ -7,8 +7,6 @@
   font-size: 13px;
 }
 .meta time {
-  font-family: var(--font-mono);
-  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
   color: var(--orange-ink);
 }
@@ -30,6 +28,9 @@
   color: var(--accent);
   font-size: 14px;
   font-weight: 600;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 
 /* Cover record: the newest photographed record, large. */
@@ -84,12 +85,7 @@
 }
 .coverCopy h2 {
   margin: 0;
-  font-family: var(--font-noto-serif), serif;
-  font-size: clamp(24px, 2.8vw, 34px);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.035em;
-  word-break: keep-all;
+  font-size: var(--title-section);
 }
 
 /* Field records: photo prints. */
@@ -103,10 +99,6 @@
 .ledger > h2 {
   margin: 0 0 28px;
   font-size: var(--title-section);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.04em;
-  word-break: keep-all;
 }
 .prints {
   display: grid;

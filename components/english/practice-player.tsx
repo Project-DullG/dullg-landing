@@ -347,7 +347,6 @@ export function PracticePlayer({
               <span className={styles.stamp}>
                 <Check size={27} aria-hidden="true" />
               </span>
-              <p className={styles.eyebrow}>PRACTICE COMPLETE</p>
               <h2>
                 오늘 연습한 표현,
                 <br />
@@ -385,7 +384,6 @@ export function PracticePlayer({
                     : course
                       ? "코스 목차 보기"
                       : "다른 연습 고르기"}
-                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 {accountKey && (
                   <Link className={styles.secondary} href="/english/review">

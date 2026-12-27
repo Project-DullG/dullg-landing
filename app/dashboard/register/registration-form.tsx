@@ -294,7 +294,6 @@ export function StudentRegistrationForm({
         {t("추리노트로 돌아가기")}
       </Link>
       <header className={styles.heading}>
-        <span className={styles.eyebrow}>{t("학생 계정")}</span>
         <h1 id="registration-title">{t("학생 정보 등록")}</h1>
         <p>{t("학원 연결을 신청하려면 이메일과 본인 휴대전화 인증을 완료하세요.")}</p>
       </header>

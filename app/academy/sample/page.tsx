@@ -19,7 +19,7 @@ export default function SamplePage() {
           as="h1"
           kicker={
             <>
-              {t("수업용 시제품 \u00B7")}
+              {t("수업용 시제품 \u00B7")}{" "}
               {t(episodeTitle)}
             </>
           }
@@ -27,7 +27,7 @@ export default function SamplePage() {
             <>
               {t("단서 카드와 인물 시트를")}
               <br />
-              <em>{t("실제 인쇄본으로 확인하세요")}</em>
+              {t("실제 인쇄본으로 확인하세요")}
             </>,
           )}
           lead="리메이크한 인물 시트, 영어 단서 카드와 8쪽 룰북을 살펴보세요. 학생별 비밀과 사건의 정답은 이 페이지에 공개하지 않습니다."
@@ -51,7 +51,7 @@ export default function SamplePage() {
             <h2>
               {t("학생이 처음 받는")}
               <br />
-              <em>{t("단서 카드")}</em>
+              {t("단서 카드")}
             </h2>
           </div>
         </article>
@@ -68,7 +68,7 @@ export default function SamplePage() {
             <h2>
               {t("읽고 비교하는")}
               <br />
-              <em>{t("실제 단서")}</em>
+              {t("실제 단서")}
             </h2>
           </div>
         </article>
@@ -85,7 +85,7 @@ export default function SamplePage() {
             <h2>
               {t("각자 맡아서 읽는")}
               <br />
-              <em>{t("인물 시트")}</em>
+              {t("인물 시트")}
             </h2>
           </div>
         </article>
@@ -94,17 +94,16 @@ export default function SamplePage() {
       <section className="sample-gallery shell">
         <div>
           <SectionHead
-            kicker="실제 제작 자료"
             title={t(
               <>
                 {t("수업에서 사용하는")}
                 <br />
-                <span>{t("사건 자료와 규칙서")}</span>
+                {t("사건 자료와 규칙서")}
               </>,
             )}
             lead="최신 인쇄 PDF에서 추출한 실제 페이지입니다. 인물 시트는 각 8쪽, 룰북은 표지 포함 8쪽입니다."
           />
-          <p>{t("첫 라운드에는 선 플레이어가 카드 한 장을 공개하고 두 명을 지목합니다. 두 사람도 한 장씩 공개한 뒤 모두 5분간 토론합니다. 다음 라운드에는 지목받아 공개한 카드 한 장당 한 번씩 지목할 수 있습니다.")}</p>
+          <p>{t("첫 라운드에는 선 플레이어가 카드 한 장을 공개하고 두&nbsp;명을 지목합니다. 두 사람도 한 장씩 공개한 뒤 모두 5분간 토론합니다. 다음 라운드에는 지목받아 공개한 카드 한 장당 한 번씩 지목할 수 있습니다.")}</p>
         </div>
         <div className="gallery-images">
           <figure>
@@ -161,12 +160,11 @@ export default function SamplePage() {
       <section className="sample-bottom shell">
         <div>
           <SectionHead
-            kicker="무료 검토팩 구성"
             title={t(
               <>
                 {t("검토팩에 들어 있는")}
                 <br />
-                <span>{t("자료 다섯 가지")}</span>
+                {t("자료 다섯 가지")}
               </>,
             )}
           />

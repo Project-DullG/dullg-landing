@@ -1,5 +1,5 @@
 import { getText, localizeMetadata } from "@/lib/i18n/server";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "@/components/i18n/link";
 import Image from "next/image";
@@ -59,7 +59,7 @@ export default async function WorkDetailPage({ params }: Props) {
         <header className="work-detail-hero shell">
           <div className="work-detail-copy">
             <Kicker>
-              {t(getWorkStatus(work))}
+              {t(getWorkStatus(work))}{" "}
               {t("\u00B7 머더미스터리")}
             </Kicker>
             <h1>{t(work.title)}</h1>
@@ -121,23 +121,21 @@ export default async function WorkDetailPage({ params }: Props) {
               <section className="work-detail-points">
                 <div className="shell">
                   <div>
-                    <Kicker>{t("작품 정보")}</Kicker>
                     <h2>
                       {t("이 작품에서")}
                       <br />
                       {t("확인할 수 있는 것")}
                     </h2>
                   </div>
-                  <ol>
+                  <ul>
                     {t(
-                      work.characteristics.map((item, itemIndex) => (
+                      work.characteristics.map((item) => (
                         <li key={item}>
-                          <span>{t(String(itemIndex + 1).padStart(2, "0"))}</span>
                           <p>{t(item)}</p>
                         </li>
                       )),
                     )}
-                  </ol>
+                  </ul>
                 </div>
               </section>
             ),
@@ -169,8 +167,8 @@ export default async function WorkDetailPage({ params }: Props) {
             {t("전체 작품")}
           </Link>
           <Link href={`/works/${next.slug}`}>
-            {t("다음 작품 \u00B7")}
-            {t(next.title)} <ArrowRight size={18} weight="bold" aria-hidden="true" />
+            {t("다음 작품 \u00B7")}{" "}
+            {t(next.title)}
           </Link>
         </nav>
       </article>

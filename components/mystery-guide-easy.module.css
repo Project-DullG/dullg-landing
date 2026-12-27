@@ -17,11 +17,7 @@
 }
 .guide h2 {
   margin: 0;
-  font-size: clamp(30px, 3.6vw, 44px);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.03em;
-  word-break: keep-all;
+  font-size: var(--type-feature);
 }
 .frame {
   position: relative;
@@ -43,9 +39,8 @@
   max-width: 760px;
   margin-top: 24px;
   padding: 24px 28px;
-  border-left: 4px solid var(--pencil);
   background: #fff;
-  border-radius: 0 14px 14px 0;
+  border-radius: 14px;
 }
 .plain p {
   margin: 0;
@@ -70,7 +65,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--pencil);
+  background: var(--orange-ink);
   color: #fff;
   font-weight: 600;
 }
@@ -406,9 +401,7 @@
 }
 .link h2 {
   margin: 0 0 24px;
-  font-size: clamp(26px, 3vw, 34px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: var(--title-section);
 }
 .linkCard {
   display: flex;
@@ -436,11 +429,4 @@
 .linkCard strong {
   font-size: 22px;
   font-weight: 600;
-}
-.linkCard svg {
-  flex: none;
-  transition: transform 160ms var(--ease-out);
-}
-.linkCard:hover svg {
-  transform: translateX(4px);
 }

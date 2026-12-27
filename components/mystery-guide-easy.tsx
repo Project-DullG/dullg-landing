@@ -173,7 +173,6 @@ export function MysteryGuideLink({ work }: { work: Work }) {
   return (
     <section className={styles.link} aria-labelledby="mystery-guide-link-title">
       <div className={styles.shell}>
-        <p className={styles.kicker}>{t("이 작품 한눈에")}</p>
         <h2 id="mystery-guide-link-title">{t("인원과 시간, 내가 맡는 사람")}</h2>
         {guide && (
           <dl className={styles.facts}>
@@ -210,7 +209,6 @@ export function MysteryGuideLink({ work }: { work: Work }) {
             <strong>{t("머더미스터리가 처음이신가요?")}</strong>
             {t("상자에 무엇이 들었는지, 어떻게 하는지 그림으로 보여 드립니다.")}
           </span>
-          <ArrowRight size={24} weight="bold" aria-hidden="true" />
         </Link>
       </div>
     </section>

@@ -243,7 +243,6 @@ export function NotebookCapture({ savedPages }: Props) {
   return (
     <section className={styles.workspace} aria-labelledby="notebook-title" aria-busy={busy}>
       <header className={styles.heading}>
-        <span className={styles.eyebrow}>{t("나의 추리노트")}</span>
         <h1 id="notebook-title">{t("추리노트 사진 등록")}</h1>
         <p>{t("글씨와 쪽 번호가 모두 보이게 찍어 주세요.")}</p>
         <span className={styles.progress}>

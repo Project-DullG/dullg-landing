@@ -21,7 +21,7 @@ export function FestivalHighlight() {
         </span>
         <h3>{t(festival.title)}</h3>
         <p>{t(festival.body)}</p>
-        <strong>{t("참여 기록 보기 →")}</strong>
+        <strong>{t("참여 기록 보기")}</strong>
       </div>
     </Link>
   );

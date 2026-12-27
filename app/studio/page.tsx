@@ -1,6 +1,5 @@
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import Image from "next/image";
 import { BrandFilm } from "@/components/brand-film";
@@ -37,7 +36,6 @@ export default function Studio() {
               <SectionHead
                 as="h1"
                 id="home-title"
-                kicker="협업·제작 안내 · 트위즈덤"
                 title={t(
                   <>
                     {t("추리 게임과 참여형 수업을")}
@@ -45,16 +43,14 @@ export default function Studio() {
                     <span className="pencil-mark">{t("기획·제작합니다")}</span>
                   </>,
                 )}
-                lead="실물 보드게임, 웹게임, 학교·기관 대상 게임·AI 워크숍까지 트위즈덤의 제작물과 현장 기록을 모았습니다."
+                lead="실물 보드게임과 웹게임, 학교와 기관에서 진행한 워크숍 기록을 모았습니다."
               />
               <div className="brand-hero-actions">
                 <Link className="button button-dark" href="/contact">
                   {t("프로젝트·교육 문의")}
-                  <ArrowRight size={18} weight="bold" aria-hidden="true" />
                 </Link>
                 <Link className="button button-outline" href="/works">
                   {t("추리 작품 보기")}
-                  <ArrowRight size={18} weight="bold" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -89,12 +85,10 @@ export default function Studio() {
         >
           <div className="brand-section-head">
             <div>
-              <Kicker>{t("현장 기록")}</Kicker>
               <h2 id="home-activity-title">{t("주목할 전시와 최근 수업")}</h2>
             </div>
             <Link href="/activity">
               {t("제작\u00B7활동 기록 전체 보기")}
-              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <FestivalHighlight />
@@ -116,7 +110,6 @@ export default function Studio() {
                   <p>{t(record.body)}</p>
                   <span>
                     {t("수업 기록 보기")}
-                    <ArrowRight size={16} aria-hidden="true" />
                   </span>
                 </Link>
               )),
@@ -148,7 +141,6 @@ export default function Studio() {
             </div>
             <Link className="button button-outline" href="/academy">
               {t("영어 수업팩 보기")}
-              <ArrowRight size={18} weight="bold" aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -158,7 +150,6 @@ export default function Studio() {
         <section className="brand-contact" id="apply" aria-labelledby="brand-contact-title">
           <div className="shell brand-contact-inner">
             <div>
-              <Kicker>{t("학교·기관·제작 협업")}</Kicker>
               <h2 id="brand-contact-title">
                 {t("특강이나 추리 콘텐츠 제작이")}
                 <br />
@@ -174,11 +165,9 @@ export default function Studio() {
               <div className="brand-hero-actions">
                 <Link className="button button-outline" href="/contact">
                   {t("프로젝트·교육 문의")}
-                  <ArrowRight size={18} weight="bold" aria-hidden="true" />
                 </Link>
                 <Link href="/academy/pilot#request">
                   {t("무료 검토팩 요청")}
-                  <ArrowRight size={16} weight="bold" aria-hidden="true" />
                 </Link>
               </div>
             </div>

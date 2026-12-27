@@ -38,6 +38,9 @@
   min-height: 44px;
   margin-top: 12px;
   font-size: 14px;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .photo {
   margin: 0;
@@ -51,8 +54,8 @@
   padding: 36px 0 72px;
 }
 .details h2 {
-  font-size: 24px;
   margin: 28px 0 12px;
+  font-size: var(--title-sub);
 }
 .details ul {
   list-style: none;

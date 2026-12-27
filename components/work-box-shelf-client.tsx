@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { ArrowRight } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import styles from "./work-box-shelf.module.css";
 
@@ -21,8 +20,6 @@ export type ShelfWork = {
 };
 
 type Labels = { group: string; players: string; duration: string; platform: string; detail: string };
-
-const pad = (value: number) => String(value).padStart(2, "0");
 
 export function WorkBoxShelfClient({ items, labels }: { items: ShelfWork[]; labels: Labels }) {
   const [selected, setSelected] = useState(0);
@@ -64,7 +61,7 @@ export function WorkBoxShelfClient({ items, labels }: { items: ShelfWork[]; labe
     <div className={styles.wrap}>
       <div className={styles.stage}>
         <span className={styles.counter} aria-hidden="true">
-          {pad(selected + 1)} / {pad(items.length)}
+          {selected + 1} / {items.length}
         </span>
         <div className={styles.row} role="group" aria-label={labels.group}>
           {items.map((work, index) => (
@@ -134,7 +131,6 @@ export function WorkBoxShelfClient({ items, labels }: { items: ShelfWork[]; labe
             <div className={styles.actions}>
               <Link className="button button-dark" href={`/works/${active.slug}`}>
                 {labels.detail}
-                <ArrowRight size={17} weight="bold" aria-hidden="true" />
               </Link>
               {active.purchase && (
                 <a

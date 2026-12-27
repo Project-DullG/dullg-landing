@@ -1,7 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
 import { UlleungMarbleFeature } from "@/components/ulleung-marble-feature";
 import Link from "@/components/i18n/link";
-import { Kicker } from "@/components/site";
 import { MiniProjectGrid } from "./project-grid";
 import styles from "./games.module.css";
 import { miniProjects } from "@/lib/mini-projects";
@@ -11,10 +10,9 @@ export function HomeMiniProjects() {
     <section className={`shell ${styles.home}`} aria-labelledby="home-mini-title">
       <div className="brand-section-head">
         <div>
-          <Kicker>{t("미니 프로젝트")}</Kicker>
           <h2 id="home-mini-title">{t("트위즈덤이 만든 웹게임")}</h2>
         </div>
-        <Link href="/mini-projects">{t("게임 전체 보기 →")}</Link>
+        <Link href="/mini-projects">{t("게임 전체 보기")}</Link>
       </div>
       <UlleungMarbleFeature />
       <MiniProjectGrid

@@ -31,7 +31,7 @@ const checks = [
   ["/english/community", "COMMUNITY"],
   ["/english/review", "MY FIELD NOTES"],
   ["/english/courses", "어디서 시작할지 고민된다면"],
-  ["/english/journal", "MY ENGLISH JOURNAL"],
+  ["/english/journal", "내가 쌓아 온 영어"],
   ["/en/english/courses", "One step at a time"],
   ["/en/english/courses?course=clues-and-english&level=challenge", "Follow the clues in English"],
   ["/en/english/journal", "Your expression notebook"],

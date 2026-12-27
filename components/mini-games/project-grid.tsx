@@ -16,10 +16,7 @@ export function MiniProjectGrid({ projects = miniProjects }: { projects?: typeof
           >
             <GameCover kind={project.slug} title={t(project.title)} />
             <span className={styles.meta}>{t(project.genre)}</span>
-            <h3>
-              {t(project.title)}
-              <span aria-hidden="true">↗</span>
-            </h3>
+            <h3>{t(project.title)}</h3>
             <p>{t(project.description)}</p>
           </Link>
         )),

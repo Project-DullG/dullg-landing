@@ -44,19 +44,19 @@ export default async function DashboardPage() {
         <h2>{t("바로 시작하기")}</h2>
         <div className="dash-shortcuts">
           <Link href="/dashboard/students">
-            <strong>{t("학생 관리 →")}</strong>
+            <strong>{t("학생 관리")}</strong>
             <span>{t("학생 등록\u00B7검색\u00B7반 배정")}</span>
           </Link>
           <Link href="/dashboard/classes">
-            <strong>{t("반 관리 →")}</strong>
+            <strong>{t("반 관리")}</strong>
             <span>{t("반 생성\u00B7이름 변경\u00B7인원 확인")}</span>
           </Link>
           <Link href="/dashboard/grades">
-            <strong>{t("성적 입력 →")}</strong>
+            <strong>{t("성적 입력")}</strong>
             <span>{t("차시 점수\u00B7참여도\u00B7시험 기록")}</span>
           </Link>
           <Link href="/dashboard/grades/report">
-            <strong>{t("성적 리포트 →")}</strong>
+            <strong>{t("성적 리포트")}</strong>
             <span>{t("반별 평균과 최근 기록 확인")}</span>
           </Link>
         </div>

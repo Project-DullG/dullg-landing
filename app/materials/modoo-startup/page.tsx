@@ -69,10 +69,10 @@ export default function StartupGuide() {
       </details>
     </section>
     <section id="check"><h2>{en ? "Before submitting" : "제출 전에 확인하세요"}</h2>
-      <ul className={styles.checklist}>
+      <ul>
         {(en ? ["I checked this round’s eligibility, dates and track requirements.", "The customer, product, price and schedule are consistent across answers.", "I separated completed work from plans and AI assumptions.", "I checked required fields, character limits and attachments against the actual form.", "I checked which optional answers will be publicly visible.", "I checked my contact details and confirmed the submission status."] : ["해당 회차의 신청 자격·기간·분야별 조건을 확인했나요?", "문항마다 고객·상품·가격·일정이 같나요?", "완료한 일과 계획, AI가 제안한 가정을 구분했나요?", "실제 신청 화면의 필수 항목·글자 제한·첨부 기준을 확인했나요?", "홈페이지에 공개되는 선택 문항의 내용을 확인했나요?", "연락처를 확인하고 제출 후 접수 상태까지 확인했나요?"]).map(item => <li key={item}>{item}</li>)}
       </ul>
-      <Link href="/activity/ulleung-online-startup-2026">{en ? "Read the September 16 class record →" : "9월 16일 온라인 강의 기록 →"}</Link>
+      <Link href="/activity/ulleung-online-startup-2026">{en ? "Read the September 16 class record" : "9월 16일 온라인 강의 기록"}</Link>
     </section>
   </article></PageFrame>;
 }

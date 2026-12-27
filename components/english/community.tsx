@@ -138,20 +138,20 @@ export function EnglishCommunity() {
                 {open && <div id={`post-${post.id}`} className={styles.discussion}>
                   {post.replies.map((item) => <div className={styles.reply} key={item.id}><div className={styles.postMeta}><strong data-english-user-content>{item.nickname}</strong><span className={styles.growth}>Lv.{item.learnerLevel}</span><time dateTime={item.createdAt}>{dateLabel(item.createdAt, locale)}</time></div><p data-english-user-content>{item.body}</p>{accountKey === item.authorKey && <button type="button" className={styles.quietAction} disabled={pending} onClick={() => void mutate({ action: "delete", postId: post.id, replyId: item.id })}>내 답글 삭제</button>}</div>)}
                   {accountKey ? <form className={styles.replyForm} onSubmit={(event) => void addReply(event, post.id)}><label htmlFor={`reply-name-${post.id}`}>닉네임</label><input id={`reply-name-${post.id}`} value={nickname} onChange={(event) => setNickname(event.target.value)} required maxLength={20} placeholder="직접 고른 이름" /><label htmlFor={`reply-${post.id}`}>답글</label><textarea id={`reply-${post.id}`} value={reply} onChange={(event) => setReply(event.target.value)} required maxLength={1200} rows={3} placeholder="한 문장부터 편하게 남겨요." /><button className={styles.smallSubmit} type="submit" disabled={pending}>{pending ? "저장 중…" : "답글 남기기"}</button></form>
-                    : <Link className={styles.loginLink} href="/login?next=/english/community">로그인하고 함께 이야기하기 →</Link>}
+                    : <Link className={styles.loginLink} href="/login?next=/english/community">로그인하고 함께 이야기하기</Link>}
                   {reportId === post.id && <form className={styles.reportForm} onSubmit={(event) => void report(event, post.id)}><label htmlFor={`report-${post.id}`}>운영자에게만 전달할 신고 사유</label><textarea id={`report-${post.id}`} value={reportReason} onChange={(event) => setReportReason(event.target.value)} required maxLength={500} rows={2} /><button type="submit" className={styles.smallSubmit} disabled={pending}>신고 접수</button><button type="button" onClick={() => setReportId(null)}>취소</button></form>}
                 </div>}
               </article>;
             })}</div>}
 
         {!loading && <div className={styles.compose}>
-          <div className={styles.composeHeading}><span className={styles.eyebrow}>YOUR NEXT PAGE</span><h2>오늘의 이야기를 남겨요.</h2><p>커뮤니티 활동은 학습 XP에 포함되지 않습니다.</p></div>
+          <div className={styles.composeHeading}><h2>오늘의 이야기를 남겨요.</h2><p>커뮤니티 활동은 학습 XP에 포함되지 않습니다.</p></div>
           {accountKey ? <form onSubmit={(event) => void create(event)}>
             <div className={styles.formRow}><label>닉네임<input value={nickname} onChange={(event) => setNickname(event.target.value)} required maxLength={20} placeholder="직접 고른 이름" /></label><label>분류<select value={category} onChange={(event) => setCategory(event.target.value as CommunityCategory)}>{communityCategories.map((item) => <option key={item} value={item}>{communityCategoryLabels[item]}</option>)}</select></label></div>
             <label>제목<input value={title} onChange={(event) => setTitle(event.target.value)} required maxLength={80} placeholder="질문 한 가지, 배움 한 가지" /></label>
             <label>내용<textarea value={body} onChange={(event) => setBody(event.target.value)} required maxLength={1200} rows={5} placeholder="영어도 한국어도 괜찮아요. 작품의 내용은 스포일러라고 알려 주세요." /></label>
-            <div className={styles.composeBottom}><span>{body.length} / 1,200</span><button type="submit" disabled={pending} className={styles.submit}>{pending ? "저장 중…" : "이야기 남기기 ↗"}</button></div>
-          </form> : <div className={styles.loginPanel}><p>글과 답글은 로그인 후 남길 수 있어요.<br />공개 닉네임은 직접 고릅니다.</p><Link href="/login?next=/english/community" className={styles.submit}>로그인하고 기록하기 ↗</Link></div>}
+            <div className={styles.composeBottom}><span>{body.length} / 1,200</span><button type="submit" disabled={pending} className={styles.submit}>{pending ? "저장 중…" : "이야기 남기기"}</button></div>
+          </form> : <div className={styles.loginPanel}><p>글과 답글은 로그인 후 남길 수 있어요.<br />공개 닉네임은 직접 고릅니다.</p><Link href="/login?next=/english/community" className={styles.submit}>로그인하고 기록하기</Link></div>}
         </div>}
       </div>
     </div>

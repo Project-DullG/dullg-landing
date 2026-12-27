@@ -63,6 +63,9 @@
   min-height: 44px;
   font-size: 14px;
   font-weight: 600;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .related {
   display: grid;
@@ -72,7 +75,7 @@
 }
 .item {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) 18px;
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: center;
   gap: 20px;
   border-top: 1px solid var(--line);
@@ -101,9 +104,6 @@
   margin: 0;
   word-break: keep-all;
 }
-.arrow {
-  color: var(--text-muted);
-}
 .copy h3 a:hover,
 .action:hover,
 .item:hover h3 {
@@ -112,7 +112,7 @@
 }
 @media (max-width: 900px) {
   .item {
-    grid-template-columns: 88px minmax(0, 1fr) 18px;
+    grid-template-columns: 88px minmax(0, 1fr);
     gap: 14px;
   }
 }

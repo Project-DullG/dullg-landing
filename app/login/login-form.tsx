@@ -106,10 +106,10 @@ export default function LoginForm({ nextPath }: { nextPath: string | null }) {
             <Link href={studentGameReturn ?? (englishLearning ? "/english" : "/demo")}>
               {t(
                 studentGameReturn
-                  ? "로그인 없이 작품 둘러보기 →"
+                  ? "로그인 없이 작품 둘러보기"
                   : englishLearning
-                    ? "로그인 없이 영어 이야기 체험하기 →"
-                    : "로그인 없이 예시로 체험하기 →",
+                    ? "로그인 없이 영어 이야기 체험하기"
+                    : "로그인 없이 예시로 체험하기",
               )}
             </Link>
           </p>

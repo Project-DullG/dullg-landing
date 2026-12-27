@@ -16,17 +16,9 @@
   padding: 45px 0 30px;
   border-bottom: 1px solid #dce2d4;
 }
-.heading > span {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  color: #809375;
-}
 .heading h1 {
-  font-family: var(--font-noto-serif), serif;
-  font-size: 38px;
-  letter-spacing: -0.04em;
-  margin: 17px 0;
+  margin: 0 0 17px;
+  font-size: var(--type-feature);
 }
 .heading p {
   font-size: var(--type-ui);
@@ -73,8 +65,8 @@
   color: #294736;
 }
 .completedCount {
-  font-family: var(--font-mono), monospace;
   color: #294736;
+  font-variant-numeric: tabular-nums;
 }
 .card {
   padding: 32px;
@@ -86,9 +78,9 @@
 .cardTop {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   color: #758967;
+  font-variant-numeric: tabular-nums;
 }
 .cardTop > span:first-child {
   display: flex;
@@ -192,11 +184,9 @@
   margin: auto;
 }
 .empty h2 {
-  font-family: var(--font-noto-serif), serif;
-  font-size: 25px;
-  line-height: 1.8;
   color: #324e38;
   margin: 20px 0;
+  font-size: var(--title-sub);
 }
 .empty p {
   font-size: var(--type-caption);
@@ -269,9 +259,6 @@
   .heading {
     padding: 30px 0 20px;
   }
-  .heading h1 {
-    font-size: 30px;
-  }
   .heading p {
     font-size: 12px;
   }
@@ -314,10 +301,6 @@
 .heading {
   padding-top: 30px;
   border-bottom-color: var(--study-line);
-}
-.heading h1 {
-  font-family: inherit;
-  font-weight: 750;
 }
 .heading p {
   color: var(--study-muted);

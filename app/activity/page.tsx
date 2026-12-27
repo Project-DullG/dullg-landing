@@ -1,6 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -74,7 +74,7 @@ export default function ActivityPage() {
       >
         <a href="#activity-field">{t("사진으로 보는 현장")}</a>
         <a href="#activity-ledger">{t("펀딩·수상·제작 연혁")}</a>
-        <Link href="/about#team-history">{t("팀 소개와 입주 이력 →")}</Link>
+        <Link href="/about#team-history">{t("팀 소개와 입주 이력")}</Link>
       </PageIntro>
 
       {cover?.image && (
@@ -97,7 +97,6 @@ export default function ActivityPage() {
               <span className={styles.body}>{t(cover.body)}</span>
               <span className={styles.action}>
                 {t(actionLabel(cover))}
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </span>
             </div>
           </RecordLink>
@@ -133,7 +132,6 @@ export default function ActivityPage() {
               <span className={styles.body}>{t(record.body)}</span>
               <span className={styles.action}>
                 {t(actionLabel(record))}
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </span>
             </RecordLink>
           ))}
@@ -148,7 +146,7 @@ export default function ActivityPage() {
         <h2 id="activity-ledger-title">{t("펀딩·수상·제작 연혁")}</h2>
         <div className={styles.dockets} data-stagger>
           {ledger.map((record) => {
-            const Direction = record.href.startsWith("http") ? ArrowUpRight : ArrowRight;
+            const external = record.href.startsWith("http");
             return (
               <RecordLink
                 record={record}
@@ -162,7 +160,7 @@ export default function ActivityPage() {
                 </div>
                 <span className={styles.action}>
                   {t(actionLabel(record))}
-                  <Direction size={16} weight="bold" aria-hidden="true" />
+                  {external && <ArrowUpRight size={16} weight="bold" aria-hidden="true" />}
                 </span>
               </RecordLink>
             );
@@ -174,7 +172,6 @@ export default function ActivityPage() {
         <p>{t("학교 특강, 워크숍, 전시 협업을 원하시면 대상과 희망 일정을 보내 주세요.")}</p>
         <Link className="button button-outline" href="/contact">
           {t("프로젝트·교육 문의")}
-          <ArrowRight size={18} weight="bold" aria-hidden="true" />
         </Link>
       </section>
     </PageFrame>

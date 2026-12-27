@@ -1,7 +1,6 @@
 import { getLocale } from "next-intl/server";
 import { localizeEnglishTree } from "@/lib/i18n/english-tree";
 import Link from "@/components/i18n/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { PageFrame } from "@/components/site";
 import { localizeMetadata } from "@/lib/i18n/server";
 import { pageMetadata } from "@/lib/metadata";
@@ -107,7 +106,6 @@ export default async function EnglishLearningAboutPage() {
           </div>
           <Link className={styles.outlineButton} href="/english">
             이야기 고르기
-            <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </article>
       </div>

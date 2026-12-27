@@ -158,11 +158,11 @@ export default async function MiniProjectPage({ params }: Props) {
               .slice(0, 3)
               .map((item) => (
                 <Link key={item.slug} href={`/mini-projects/${item.slug}`}>
-                  {t(item.title)} →
+                  {t(item.title)}
                 </Link>
               )),
           )}
-          <Link href="/mini-projects">{t("전체 목록 →")}</Link>
+          <Link href="/mini-projects">{t("전체 목록")}</Link>
         </nav>
       </div>
     </PageFrame>

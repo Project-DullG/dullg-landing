@@ -16,11 +16,11 @@ export function StudentGameShowcase() {
           </h2>
         </div>
         <a href="/student-games/index.html">
-          {en ? "Explore and vote →" : "작품 보고 투표하기 →"}
+          {en ? "Explore and vote" : "작품 보고 투표하기"}
         </a>
       </div>
       <div className={styles.grid}>
-        {studentGames.map((game, index) => (
+        {studentGames.map((game) => (
           <article key={game.slug} style={{ "--game-accent": game.color } as CSSProperties}>
             <a href={`/student-games/${game.slug}/index.html`} className={styles.imageLink}>
               <Image
@@ -30,7 +30,7 @@ export function StudentGameShowcase() {
                 height={1024}
                 sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw"
               />
-              <span className={styles.coverLabel}><span>0{index + 1}</span>{en ? game.genreEn : game.genre}</span>
+              <span className={styles.coverLabel}>{en ? game.genreEn : game.genre}</span>
             </a>
             <div className={styles.body}>
               <h3>{en ? game.titleEn : game.title}</h3>
@@ -52,7 +52,7 @@ export function StudentGameShowcase() {
                   {en ? "About the game" : "작품 소개"}
                 </a>
                 <a href={`/student-games/${game.slug}/table.html`}>
-                  {en ? "Open the table →" : "테이블 펼치기 →"}
+                  {en ? "Open the table" : "테이블 펼치기"}
                 </a>
               </div>
             </div>

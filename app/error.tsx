@@ -1,7 +1,7 @@
 "use client";
 import { useText } from "@/lib/i18n/use-text";
 import Link from "@/components/i18n/link";
-import { Footer, Header, Kicker } from "@/components/site";
+import { Footer, Header } from "@/components/site";
 export default function ErrorPage({
   error,
   reset,
@@ -17,11 +17,10 @@ export default function ErrorPage({
       <Header />
       <main id="main-content">
         <section className="inner-hero shell not-found">
-          <Kicker>{t("오류")}</Kicker>
           <h1>
             {t("페이지를 불러오지")}
             <br />
-            <em>{t("못했습니다.")}</em>
+            {t("못했습니다.")}
           </h1>
           <p>
             {t(

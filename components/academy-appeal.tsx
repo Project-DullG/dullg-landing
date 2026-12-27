@@ -1,6 +1,5 @@
 import { useLocale } from "next-intl";
 import Image from "next/image";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { useText } from "@/lib/i18n/use-text";
 import { photographedClasses, formatActivityDate } from "@/lib/activities";
@@ -29,18 +28,16 @@ export function AcademyReasons() {
     <section className={styles.reasons} aria-labelledby="academy-reasons-title">
       <div className={styles.shell}>
         <div className={styles.head}>
-          <p className={styles.kicker}>{t("왜 추리 게임으로 가르치나요")}</p>
           <h2 id="academy-reasons-title">{t("모두가 말해야 풀리는 수업")}</h2>
         </div>
-        <ol className={styles.reasonList} data-stagger>
-          {reasons.map((reason, index) => (
+        <ul className={styles.reasonList} data-stagger>
+          {reasons.map((reason) => (
             <li key={reason.title}>
-              <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
               <h3>{t(reason.title)}</h3>
               <p>{t(reason.body)}</p>
             </li>
           ))}
-        </ol>
+        </ul>
         <ClassroomPlay />
       </div>
     </section>
@@ -136,7 +133,6 @@ export function StudentArtifacts() {
     <section className={styles.artifacts} aria-labelledby="academy-artifacts-title">
       <div className={styles.shell}>
         <div className={styles.head}>
-          <p className={styles.kicker}>{t("학생에게 남는 것")}</p>
           <h2 id="academy-artifacts-title">
             {t("네 번의 수업이 끝나면")}
             <br />
@@ -175,7 +171,6 @@ export function ClassroomRecord() {
       <div className={styles.shell}>
         <div className={styles.recordHead}>
           <div>
-            <p className={styles.kicker}>{t("교실에서 먼저")}</p>
             <h2 id="academy-record-title">
               {en
                 ? `${photographedClasses.length} published class records with photos`
@@ -204,7 +199,6 @@ export function ClassroomRecord() {
                 <time dateTime={record.date.split("/")[0]}>{t(formatActivityDate(record))}</time>
                 <strong>
                   {t(record.title)}
-                  <ArrowUpRight size={15} aria-hidden="true" />
                 </strong>
               </Link>
             </li>

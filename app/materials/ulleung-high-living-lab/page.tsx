@@ -36,7 +36,7 @@ export default function PresentationPage() {
         <SourceLanguageNote />
         <PresentationViewer slides={presentation.slides} />
         <Link className={styles.activityLink} href="/activity/ulleung-high-living-lab">
-          {t("수업 내용과 현장 사진 보기 →")}
+          {t("수업 내용과 현장 사진 보기")}
         </Link>
         <p className={styles.note}>
           {t(presentation.updatedAt)}

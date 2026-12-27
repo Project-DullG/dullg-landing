@@ -44,6 +44,9 @@
   min-height: 44px;
   font-size: 0.875rem;
   font-weight: 700;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .transcript {
   border-top: 1px solid var(--line);
@@ -76,8 +79,7 @@
 }
 .section > h2 {
   margin: 0 0 24px;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  letter-spacing: -0.04em;
+  font-size: var(--title-section);
 }
 
 @media (max-width: 760px) {

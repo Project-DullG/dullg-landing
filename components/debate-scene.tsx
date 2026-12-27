@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import { useText } from "@/lib/i18n/use-text";
 import styles from "./debate-scene.module.css";
@@ -60,7 +59,7 @@ const talk: { skill: Skill; name: string; image: string; line: string }[] = [
     skill: "creativity",
     name: "윤지원",
     image: "yoonjiwon",
-    line: "토요일에 못 나오는 사람이 세준이 하나일까? 넷 다 재시험 대상이야. 다른 이유도 세워 보자.",
+    line: "토요일에 못 나오는 사람이 세준이 하나일까? 넷&nbsp;다 재시험 대상이야. 다른 이유도 세워 보자.",
   },
 ];
 
@@ -77,24 +76,22 @@ export function DebateScene({ variant = "academy" }: { variant?: "home" | "acade
     >
       <div className={styles.shell}>
         <div className={styles.head}>
-          <p className={styles.kicker}>
-            {t(variant === "home" ? "학원·학교용 영어 미스터리 수업" : "토론 수업")}
-          </p>
           <h2 id={`${variant}-debate-title`}>
             {t("토론하며")} {t("키우는")}
             <br />
             {t("창의력·문해력·추론력·사고력")}
           </h2>
           <p className={styles.lead}>
+            {variant === "home" && `${t("학원·학교용 영어 미스터리 수업의 한 장면입니다.")} `}
             {t(
-              "단서 카드 한 장을 두고 네 학생이 말을 주고받습니다. 아래 네 가지를 하나씩 눌러, 각 발언에서 어떤 힘을 쓰는지 보세요.",
+              "단서 카드 한&nbsp;장을 두고 네 학생이 말을 주고받습니다. 아래 네 가지를 하나씩 눌러, 각 발언에서 어떤 힘을 쓰는지 보세요.",
             )}
           </p>
         </div>
 
         <div className={styles.board}>
           <div className={styles.skills} role="group" aria-label={t("토론에서 쓰는 네 가지 힘")}>
-            {skills.map((skill, index) => (
+            {skills.map((skill) => (
               <button
                 key={skill.id}
                 type="button"
@@ -102,7 +99,6 @@ export function DebateScene({ variant = "academy" }: { variant?: "home" | "acade
                 aria-pressed={active === skill.id}
                 onClick={() => setActive(skill.id)}
               >
-                <span className={styles.skillIndex}>{String(index + 1).padStart(2, "0")}</span>
                 <strong>{t(skill.name)}</strong>
                 <span className={styles.skillAction}>{t(skill.action)}</span>
               </button>
@@ -187,7 +183,6 @@ export function DebateScene({ variant = "academy" }: { variant?: "home" | "acade
             href={variant === "home" ? "/academy" : "/academy/curriculum"}
           >
             {t(variant === "home" ? "영어 수업팩 보기" : "4차시 수업 흐름 보기")}
-            <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </div>

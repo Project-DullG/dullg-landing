@@ -12,11 +12,8 @@
   margin: 0 0 12px;
 }
 .heading h2 {
-  font-size: clamp(26px, 3vw, 38px);
-  line-height: 1.4;
-  letter-spacing: -0.035em;
   margin: 0 0 18px;
-  word-break: keep-all;
+  font-size: var(--title-section);
 }
 .heading > p:last-child {
   line-height: 1.85;
@@ -166,6 +163,7 @@
   margin: 24px 0 0;
   padding-left: 20px;
   max-width: 860px;
+  list-style: disc;
 }
 .levelRules li {
   font-size: 15px;

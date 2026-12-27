@@ -3,13 +3,13 @@ import { useText } from "@/lib/i18n/use-text";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 const stages = [
   {
-    number: "01",
+    number: "1",
     title: "사건의 시작과 끝을 정합니다",
     body: "사건이 벌어진 이유와 인물별 행동을 정리합니다. 결말을 설명하는 데 필요한 정보가 앞선 장면에 있는지 확인합니다.",
     layers: [{ tone: "green", width: 1 }],
   },
   {
-    number: "02",
+    number: "2",
     title: "정보를 인물마다 나눕니다",
     body: "인물마다 알고 있는 정보와 공개할 단서를 나눕니다. 서로 질문하고 자료를 비교해 추리할 수 있는지 확인합니다.",
     layers: [
@@ -18,7 +18,7 @@ const stages = [
     ],
   },
   {
-    number: "03",
+    number: "3",
     title: "플레이하며 반복해서 고칩니다",
     body: "플레이 중 막히는 부분을 확인합니다. 판단에 필요한 단서가 빠졌거나 너무 늦게 공개된다면 내용과 순서를 고칩니다.",
     layers: [

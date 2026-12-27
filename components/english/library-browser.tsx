@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import Image from "next/image";
-import { ArrowRight, BookOpen, MessageCircle, Puzzle, Search, Volume2, X } from "lucide-react";
+import { BookOpen, MessageCircle, Puzzle, Search, Volume2, X } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { localizeEnglishTree } from "@/lib/i18n/english-tree";
 import { translateText } from "@/lib/i18n/translate";
@@ -296,7 +296,7 @@ export function EnglishLibraryBrowser(
               </span>
             )}
             <span className={styles.cardAction}>
-              살펴보기 <ArrowRight size={17} aria-hidden="true" />
+              살펴보기
             </span>
           </div>
         </Link>
@@ -309,12 +309,11 @@ export function EnglishLibraryBrowser(
         <StudyNavigation level={activeLevel} />
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>콘텐츠 찾기</p>
             <h1>오늘은 어떤 영어를 해볼까요?</h1>
             <p>이야기에 빠져들어도, 필요한 표현부터 연습해도 좋아요.</p>
           </div>
           <Link className={styles.secondary} href="/english/courses">
-            차근차근 배우고 싶다면 <ArrowRight size={16} aria-hidden="true" />
+            차근차근 배우고 싶다면
           </Link>
         </header>
         <form
@@ -461,7 +460,6 @@ export function EnglishLibraryBrowser(
           >
             <header className={styles.previewHeading}>
               <div>
-                <p className={styles.eyebrow}>YOUR NEXT EXPERIENCE</p>
                 <h2 id="content-preview-title">{selected.title}</h2>
                 <span>
                   {categories.find((category) => category.id === selected.kind)?.label} · 약{" "}
@@ -577,7 +575,6 @@ export function EnglishLibraryBrowser(
                         : selectedStatus?.started
                           ? "하던 곳부터 이어하기"
                           : "시작하기"}
-                    <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                 </div>
                 {!!courses.length && (
@@ -589,7 +586,6 @@ export function EnglishLibraryBrowser(
                         href={"/english/courses?course=" + course.id + "&level=" + activeLevel}
                       >
                         {course.title.ko}
-                        <ArrowRight size={13} aria-hidden="true" />
                       </Link>
                     ))}
                   </details>
@@ -644,7 +640,7 @@ export function EnglishLibraryBrowser(
                           {content.length}개 콘텐츠 · 약 {min === max ? min : `${min}~${max}`}분
                         </span>
                         <span className={styles.categoryAction}>
-                          둘러보기 <ArrowRight size={16} aria-hidden="true" />
+                          둘러보기
                         </span>
                       </div>
                     </Link>
@@ -677,7 +673,7 @@ export function EnglishLibraryBrowser(
                   changeFilters({ ...defaultLibraryFilters }, true, true);
                 }}
               >
-                전체 콘텐츠 {props.items.length}개 보기 <ArrowRight size={17} aria-hidden="true" />
+                전체 콘텐츠 {props.items.length}개 보기
               </Link>
             </div>
           </>

@@ -12,7 +12,6 @@
   "제작·협업 안내": "Production and partnerships",
   "수업용 에피소드": "Classroom episode",
   "프로젝트·교육 문의": "Project and class inquiries",
-  "프로젝트·교육 문의 →": "Project and class inquiries →",
   "추리 게임과 스튜디오": "Mystery games and studio",
   "수업과 영어 학습": "Lessons and English study",
   "함께 푸는 추리 게임과": "We make mystery games to solve together",
@@ -39,7 +38,7 @@
   "「집에 가고 싶어!」 수업팩, 무료 검토팩으로 먼저 확인합니다": "Check the I Want to Go Home! lesson pack first with a free review pack",
   "머더미스터리 · 웹게임": "Murder mysteries · Web games",
   "대본을 나눠 읽고 범인을 찾는 추리 게임": "Mystery games where you read your script and find the culprit",
-  "각자 대본을 받아 자기 역할을 읽고, 단서 카드를 보며 이야기하다 범인을 고릅니다. 집에서 친구·가족과 하는 작은 연극입니다.": "Everyone gets a script, reads their role, talks over the clue cards and names a culprit. It is a small play you stage at home with friends or family.",
+  "각자 대본을 받아 자기 역할을 읽고, 단서 카드를 보며 이야기하다 범인을 고릅니다. 집에서 친구나 가족과 하는 작은 연극입니다.": "Everyone gets a script, reads their role, talks over the clue cards and names a culprit. It is a small play you stage at home with friends or family.",
   "공개한 머더미스터리 작품": "Published murder mysteries",
   "대본 읽기, 이야기 나누기, 범인 고르기. 세 단계를 그림으로 안내합니다.": "Read the script, talk it through, name the culprit. An illustrated guide to the three steps.",
   "설치 없이 브라우저에서": "In your browser, nothing to install",
@@ -62,5 +61,8 @@
   "네 사람이 서로 묻고 말해야 풀립니다.": "Four people have to question each other and talk it out.",
   "이 단서로 하는 토론 보기": "See the debate over this clue",
   "공개 단서 카드로 꾸민 예시입니다. 사건의 정답은 공개하지 않습니다.": "An example built from a public clue card. The answer to the case is not revealed.",
-  "단서 카드를 뒤집었습니다. 처음 든 생각, 토요일이 생일인 세준이가 가져갔다. 다시 읽은 단서, 쪽지는 지원이의 영어책 사이에 있었다. 재시험 대상은 넷 모두다.": "The clue card is turned over. First guess: Sejun took them, because Saturday is his birthday. Reading the clue again: the note was inside Jiwon's English book, and all four have to take the retest."
+  "단서 카드를 뒤집었습니다. 처음 든 생각, 토요일이 생일인 세준이가 가져갔다. 다시 읽은 단서, 쪽지는 지원이의 영어책 사이에 있었다. 재시험 대상은 넷 모두다.": "The clue card is turned over. First guess: Sejun took them, because Saturday is his birthday. Reading the clue again: the note was inside Jiwon's English book, and all four have to take the retest.",
+  "영어학원과 교육기관에는 무료 검토팩을 보내 드립니다.": "We send a free review pack to English academies and schools.",
+  "학원·학교용 영어 미스터리 수업의 한 장면입니다.": "This is a scene from our English mystery lessons for academies and schools.",
+  "추리 게임 잔향 탐정과 울릉마블, 짧은 퍼즐 게임을 설치 없이 할 수 있습니다.": "Play the mystery game Echo Detective, Ulleung Marble and short puzzle games with nothing to install."
 }

@@ -15,10 +15,6 @@
 .head h2 {
   margin: 12px 0 0;
   font-size: var(--title-section);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.04em;
-  word-break: keep-all;
 }
 /* A paper slip per record: date stamp, title, one line, source. */
 .card {
@@ -33,9 +29,8 @@
 .stamp {
   margin: 0;
   color: var(--orange-ink);
-  font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 .card h3 {
   margin: 10px 0 8px;
@@ -83,8 +78,8 @@
   color: var(--accent);
   font-size: 14px;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
   text-underline-offset: 0.28em;
 }
 .next {
@@ -114,6 +109,9 @@
   color: var(--accent);
   font-size: 15px;
   font-weight: 600;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 @media (max-width: 760px) {
   .section {

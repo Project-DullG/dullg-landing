@@ -38,11 +38,7 @@
 }
 .about-brand h2 {
   margin: 14px 0 24px;
-  font-family: var(--font-noto-serif), serif;
-  font-size: var(--title-page);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.04em;
+  font-size: var(--type-feature);
 }
 .about-brand > div > p {
   max-width: 640px;

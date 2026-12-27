@@ -229,7 +229,6 @@ export function EnglishReview({
         <ArrowLeft size={15} /> 학습 서재로
       </Link>
       <div className={styles.heading}>
-        <span>MY FIELD NOTES</span>
         <h1>내 복습 수첩</h1>
         <p>배운 표현을 이번에는 보기 없이 떠올려 보세요.</p>
       </div>
@@ -243,7 +242,7 @@ export function EnglishReview({
             복습할 시간이 된 표현부터 다시 만날 수 있어요.
           </p>
           <Link href="/login?next=%2Fenglish%2Freview" className={styles.primary}>
-            로그인하고 시작하기 <ArrowRight size={16} />
+            로그인하고 시작하기
           </Link>
         </div>
       ) : error && !progress ? (
@@ -403,7 +402,7 @@ export function EnglishReview({
                   : "이야기와 집중 연습에서 배운 표현이 내 수첩에 담겨요."}
               </p>
               <Link href="/english" className={styles.primary}>
-                다음 연습 고르기 <ArrowRight size={16} />
+                다음 연습 고르기
               </Link>
             </div>
           )}

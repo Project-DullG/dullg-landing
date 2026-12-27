@@ -1,7 +1,7 @@
 import { useText } from "@/lib/i18n/use-text";
 import { WorkPurchase } from "@/components/work-purchase";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import Image from "next/image";
 import { Kicker, PageFrame } from "@/components/site";
@@ -79,7 +79,6 @@ export default function WorksPage() {
             <dd>
               <a href="#funding-archive-title">
                 {t(`모인 금액 합계 ${raised.toLocaleString("ko-KR")}원`)}
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </a>
             </dd>
           </div>
@@ -130,7 +129,6 @@ export default function WorksPage() {
                         <p>{t(work.synopsis)}</p>
                         <Link href={`/works/${work.slug}`}>
                           {t("작품 자세히 보기")}
-                          <ArrowRight size={16} weight="bold" aria-hidden="true" />
                         </Link>
                       </div>
                     </article>
@@ -197,7 +195,6 @@ export default function WorksPage() {
                       aria-labelledby={`detail-${work.slug} ${work.slug}`}
                     >
                       {t("작품 자세히 보기")}
-                      <ArrowRight size={16} weight="bold" aria-hidden="true" />
                     </Link>
                   </div>
                 </article>

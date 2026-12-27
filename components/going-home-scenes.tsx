@@ -30,7 +30,6 @@ export function GoingHomeScenes({ cluesOnly = false }: { cluesOnly?: boolean }) 
             />
           </span>
           <figcaption className={styles.heroCopy}>
-            <p className={styles.kicker}>{t("어떤 게임인가요")}</p>
             <h2 id="going-home-scene-title">
               {t("금요일 저녁 7시 10분,")}
               <br />

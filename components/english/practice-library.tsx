@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
-import { ArrowRight, Check, BookOpen, MessageCircle, Puzzle } from "lucide-react";
+import { Check, BookOpen, MessageCircle, Puzzle } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { localizeEnglishTree } from "@/lib/i18n/english-tree";
 import { englishPracticePacks, practiceCollections } from "@/lib/english/practice";
@@ -110,7 +110,6 @@ export function PracticeLibrary({
                 ) : (
                   "연습 시작"
                 )}
-                <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </article>
           );

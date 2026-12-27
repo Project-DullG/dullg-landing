@@ -23,7 +23,7 @@ const seats = [
   {
     name: "윤지원",
     image: "yoonjiwon",
-    line: "토요일에 못 나오는 사람이 세준이 하나일까? 넷 다 재시험 대상이야. 다른 이유도 세워 보자.",
+    line: "토요일에 못 나오는 사람이 세준이 하나일까? 넷&nbsp;다 재시험 대상이야. 다른 이유도 세워 보자.",
   },
 ] as const;
 
@@ -43,7 +43,6 @@ export function SplitClueScroll() {
       <SplitClueObserver rootId={rootId} />
       <div className={styles.shell}>
         <div className={styles.head}>
-          <p className={styles.kicker}>{t("4명 1팀으로 하는 이유")}</p>
           <h2 id="split-clue-title">
             {t("네 사람에게 나뉘는 단서,")}
             <br />
@@ -63,7 +62,7 @@ export function SplitClueScroll() {
             <ol className={styles.steps} aria-hidden="true">
               {steps.map((step, index) => (
                 <li key={step} className={styles[`mark${index + 1}`]}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{index + 1}</span>
                   {t(step)}
                 </li>
               ))}

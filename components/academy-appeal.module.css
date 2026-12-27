@@ -6,21 +6,11 @@
 .head {
   margin-bottom: 40px;
 }
-.kicker {
-  margin: 0 0 12px;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 500;
-}
 .head h2,
 .recordHead h2 {
   scroll-margin-top: 88px;
   margin: 0;
-  font-size: clamp(28px, 3.2vw, 38px);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.035em;
-  word-break: keep-all;
+  font-size: var(--type-feature);
 }
 .lead {
   max-width: 560px;
@@ -50,13 +40,6 @@
 .reasonList li + li {
   padding-left: 28px;
   border-left: 1px solid var(--line);
-}
-.index {
-  display: block;
-  margin-bottom: 20px;
-  color: var(--orange-ink);
-  font: 400 13px/1.6 var(--font-mono), monospace;
-  font-variant-numeric: tabular-nums;
 }
 .reasonList h3 {
   margin: 0 0 12px;
@@ -146,11 +129,11 @@
 }
 .rows > div {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
   gap: 8px;
   align-items: baseline;
   padding: 6px 0;
   border-bottom: 1px dashed rgba(55, 65, 90, 0.14);
+  grid-template-columns: 64px minmax(0, 1fr);
 }
 .rows dt {
   color: #5f6460;
@@ -208,6 +191,7 @@
   background-size: 100% 0.5em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  padding-bottom: 0.16em;
 }
 .final {
   background-color: #fffefb;

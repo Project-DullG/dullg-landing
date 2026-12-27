@@ -31,6 +31,9 @@
   color: #c5cece;
   word-break: keep-all;
 }
+.body p + p {
+  margin-top: 10px;
+}
 .tag {
   font-size: 13px;
   color: #9fbdbe;
@@ -93,8 +96,8 @@
   padding: clamp(22px, 2.6vw, 32px);
 }
 .stacked .body h2 {
-  font-size: clamp(26px, 2.8vw, 34px);
   margin: 8px 0 14px;
+  font-size: var(--title-section);
 }
 .stacked .body p {
   font-size: 15px;

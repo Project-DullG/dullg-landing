@@ -28,9 +28,7 @@
 
 .wizard h2 {
   margin: 0 0 16px;
-  font-size: clamp(23px, 3vw, 30px);
-  line-height: 1.45;
-  word-break: keep-all;
+  font-size: var(--title-section);
 }
 
 .wizard p {

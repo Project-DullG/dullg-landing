@@ -1,6 +1,5 @@
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { PageFrame } from "@/components/site";
 import { PageIntro } from "@/components/page-intro";
@@ -19,7 +18,7 @@ export default function MaterialsPage() {
           title={t("수강생 자료실")}
           description="트위즈덤이 진행한 학교·지역 특강과 실습 수업의 발표자료, 강의노트를 모았습니다."
         >
-          <Link href="/certificates">{t("교육 참여 수료증 발급 →")}</Link>
+          <Link href="/certificates">{t("교육 참여 수료증 발급")}</Link>
         </PageIntro>
 
         <section className="course-archive shell" aria-label={t("교육 과정별 자료")}>
@@ -27,12 +26,9 @@ export default function MaterialsPage() {
             {t("수업에 참여하신 분을 위한 자료입니다. 과정 이름을 누르면 자료가 열립니다.")}
           </p>
           {t(
-            courseMaterials.map((course, index) => {
+            courseMaterials.map((course) => {
               const content = (
                 <>
-                  <i className="course-index" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </i>
                   <span>
                     <span className="course-heading">
                       <strong>{t(course.title)}</strong>
@@ -43,7 +39,6 @@ export default function MaterialsPage() {
                   </span>
                   <b>
                     {t("자료 보기")}
-                    <i aria-hidden="true">→</i>
                   </b>
                 </>
               );
@@ -74,11 +69,9 @@ export default function MaterialsPage() {
             <span className="materials-help-links">
               <Link href="/academy">
                 {t("영어 수업팩 보기")}
-                <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link href="/english">
                 {t("무료 영어 학습")}
-                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </span>
           </div>

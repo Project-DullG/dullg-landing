@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { Kicker, PageFrame } from "@/components/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -84,7 +83,6 @@ export default function ContactPage() {
             {t("학원용 영어 수업팩을 찾으신다면")}
             <Link href="/academy/pilot#request">
               {t("무료 검토팩 요청")}
-              <ArrowRight size={16} weight="bold" aria-hidden="true" />
             </Link>
           </p>
         </div>

@@ -2,21 +2,11 @@
   width: var(--page-inner);
   margin-inline: auto;
 }
-.kicker {
-  margin: 0 0 12px;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 600;
-}
 .proof h2,
 .timeline h2,
 .kit h2 {
   margin: 0;
   font-size: var(--title-section);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.04em;
-  word-break: keep-all;
 }
 
 /* Figures: the index table at the top of the casebook. */
@@ -67,12 +57,11 @@
 .figure {
   order: 0;
   margin-bottom: 4px;
-  font-family: var(--font-mono);
   font-size: clamp(40px, 4.4vw, 52px);
-  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  font-weight: 700;
 }
 .figure small {
   margin-left: 4px;
@@ -135,12 +124,12 @@
   position: sticky;
   top: calc(var(--header-h) + 20px);
   margin: 0;
-  font-family: var(--font-mono);
   font-size: 28px;
-  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
   color: var(--orange-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .year ol {
   position: relative;
@@ -213,9 +202,7 @@
 }
 .year time {
   color: var(--text-muted);
-  font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -253,7 +240,7 @@
 .logoHead {
   margin-bottom: 24px;
 }
-.logoHead > p:not(.kicker) {
+.logoHead > p {
   margin: 10px 0 0;
   color: var(--ink-secondary);
   font-size: 16px;
@@ -302,7 +289,6 @@
   gap: 4px;
   min-height: 44px;
   color: var(--text-muted);
-  font-family: var(--font-mono);
   font-size: 13px;
   transition: color 160ms var(--ease-out);
 }
@@ -310,6 +296,12 @@
   color: var(--ink);
 }
 
+/* English tags are longer than the two-letter Korean ones. */
+@media (min-width: 761px) {
+  .year:lang(en) li a {
+    grid-template-columns: 132px 108px minmax(0, 1fr);
+  }
+}
 @media (max-width: 1000px) {
   .figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));

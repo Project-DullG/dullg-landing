@@ -17,23 +17,22 @@
   margin-inline: auto;
 }
 .about h1 {
-  font-family: var(--font-noto-serif), serif;
   color: var(--study-ink);
-  font-size: 36px;
-  line-height: 1.5;
-  font-weight: 500;
   margin: 0 0 24px;
+  font-size: var(--title-page);
 }
 .about h2 {
-  font-size: 21px;
   margin: 36px 0 12px;
-  font-weight: 500;
+  font-size: var(--title-sub);
 }
 .about p,
 .about li {
   font-size: var(--type-ui);
   line-height: 1.95;
   color: var(--study-muted);
+}
+.about p + p {
+  margin-top: 12px;
 }
 .about ul {
   padding-left: 22px;
@@ -69,10 +68,5 @@
 @media (max-width: 900px) {
   .about {
     padding-inline: var(--page-gutter);
-  }
-}
-@media (max-width: 600px) {
-  .about h1 {
-    font-size: 28px;
   }
 }

@@ -32,7 +32,6 @@ export function WorkBoxShelf() {
     <section className={styles.section} aria-labelledby="work-shelf-title">
       <div className={styles.shell}>
         <div className={styles.head}>
-          <p className={styles.kicker}>{t("작품 선반")}</p>
           <h2 id="work-shelf-title">
             <span className="pencil-mark">{t("상자를 하나")}</span> {t("꺼내 보세요")}
           </h2>

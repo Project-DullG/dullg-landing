@@ -1,15 +1,7 @@
 /*  ACADEMY PAGES (sample, curriculum, pilot, episode)  */
 .ep-hero-copy h1 {
-  font-family: var(--font-noto-serif), serif;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-}
-.ep-setting h2,
-.ep-cast h2,
-.ep-flow h2,
-.ep-cta h2 {
-  font-size: clamp(34px, 4vw, 52px);
-  line-height: 1.2;
+  margin: 16px 0 20px;
+  font-size: var(--title-page);
 }
 .ep-setting-map,
 .ep-cast-card {
@@ -23,17 +15,6 @@
   color: var(--text-muted);
   font-size: 13px;
   line-height: 1.7;
-}
-@media (max-width: 760px) {
-  .ep-setting h2,
-  .ep-cast h2,
-  .ep-flow h2,
-  .ep-cta h2 {
-    font-size: 34px;
-  }
-}
-.ep-hero-copy h1 {
-  font-family: var(--font-noto-sans), sans-serif;
 }
 .dash-preview {
   margin: 0;
@@ -144,12 +125,7 @@
 }
 .pilot-checks h2 {
   margin: 0;
-  font-size: clamp(26px, 2.6vw, 34px);
-  line-height: 1.35;
-  letter-spacing: -0.045em;
-}
-.pilot-checks h2 span {
-  color: #1e5c5c;
+  font-size: var(--title-section);
 }
 .pilot-checks > div:first-child p {
   margin: 22px 0 0;
@@ -171,20 +147,16 @@
 .pilot-check-grid article:nth-child(2n) {
   border-right: 0;
 }
-.pilot-check-grid article > span {
-  font: 12px var(--font-mono);
-  color: var(--orange-ink);
-}
 .pilot-check-grid h3 {
-  margin: 24px 0 9px;
   font-size: 17px;
+  margin: 0 0 9px;
 }
 .pilot-check-grid p {
   margin: 0;
-  font-size: 12px;
   line-height: 1.75;
   color: rgba(17, 20, 18, 0.6);
   word-break: keep-all;
+  font-size: 14px;
 }
 @media (max-width: 900px) {
   .pilot-checks {
@@ -202,23 +174,22 @@
   .pilot-check-grid {
     grid-template-columns: 1fr;
   }
-  .pilot-check-grid article,
   .pilot-check-grid article:nth-child(2n) {
     border-right: 0;
+    padding: 24px 0;
+  }
+  .pilot-check-grid article {
+    border-right: 0;
+    padding: 24px 0;
   }
 }
-.note-section h2,
 .sample-bottom h2 {
-  font-size: clamp(38px, 4.8vw, 61px);
-  line-height: 1.08;
-  letter-spacing: -0.065em;
   margin: 0;
+  font-size: var(--type-feature);
 }
-.note-section h2 span,
-.sample-bottom h2 span {
-  font-family: var(--font-playfair);
-  font-style: italic;
-  font-weight: 500;
+.note-section h2 {
+  margin: 0 0 24px;
+  font-size: var(--type-feature);
 }
 .sample-label {
   font-size: 13px;
@@ -229,20 +200,16 @@
 .curriculum-detail {
   border-top: 1px solid var(--line);
 }
-.detail-index {
-  font: 42px var(--font-mono);
-  color: var(--orange-ink);
-}
 .detail-index span {
   display: block;
-  color: rgba(17, 20, 18, 0.64);
-  font-size: 12px;
-  margin-top: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--orange-ink);
+  font-weight: 600;
 }
 .detail-row h2 {
-  font-size: 34px;
-  letter-spacing: -0.06em;
-  margin: 9px 0 12px;
+  margin: 8px 0 13px;
+  font-size: var(--title-section);
 }
 .detail-row p {
   max-width: 480px;
@@ -262,9 +229,6 @@
   padding: 130px 0;
   text-align: center;
 }
-.note-section h2 {
-  margin-bottom: 24px;
-}
 .sample-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -282,24 +246,6 @@
 .sample-report {
   background: #f4f1e8;
   transform: rotate(-1deg);
-}
-.sample-card h2 {
-  font-size: 33px;
-  line-height: 1.03;
-  letter-spacing: -0.06em;
-  margin: 72px 0 0;
-}
-.sample-card h2 em {
-  font-family: var(--font-playfair);
-  color: var(--orange-ink);
-}
-.sample-workbook h2 span {
-  font-family: var(--font-playfair);
-  color: var(--orange-ink);
-  font-size: 22px;
-}
-.sample-report h2 {
-  font-size: 29px;
 }
 .sample-report p {
   position: absolute;
@@ -363,13 +309,8 @@
   border-top: 1px solid var(--line);
 }
 .sample-gallery h2 {
-  font-size: clamp(28px, 3.2vw, 38px);
-  line-height: 1.35;
-  letter-spacing: -0.035em;
   margin: 0;
-}
-.sample-gallery h2 span {
-  color: #5c635e;
+  font-size: var(--type-feature);
 }
 .gallery-images {
   display: grid;
@@ -414,9 +355,6 @@
   .detail-row {
     display: block;
     padding: 45px 0;
-  }
-  .detail-row h2 {
-    font-size: 30px;
   }
   .sample-grid {
     padding-bottom: 90px;
@@ -487,12 +425,7 @@
 }
 .sample-card > div h2 {
   margin: 12px 0 0;
-  font-size: 25px;
-}
-.sample-card > div h2 em {
-  font-family: var(--font-playfair);
-  font-weight: 500;
-  color: var(--orange-ink);
+  font-size: var(--title-sub);
 }
 @media (max-width: 1080px) {
   .sample-grid {
@@ -522,56 +455,27 @@
 }
 .detail-row {
   display: grid;
-  grid-template-columns: 78px 1fr 300px;
   gap: 42px;
   padding: 50px 0;
   border-bottom: 1px solid var(--line);
   align-items: center;
+  grid-template-columns: 112px 1fr 300px;
 }
-.detail-row h2 {
-  font-size: 38px;
-  margin: 8px 0 13px;
-}
-.sample-card h2 em,
-.note-section h2 span,
-.sample-bottom h2 span {
-  font-family: var(--font-noto-serif), var(--font-playfair), serif;
-}
-.detail-index,
 .sample-label,
 .output-pill {
   font-family: var(--font-noto-sans), sans-serif;
 }
-.detail-index {
-  letter-spacing: 0.08em;
-}
-.detail-row h2,
-.note-section h2,
-.sample-bottom h2,
-.sample-gallery h2 {
-  font-weight: 700;
-}
 .sample-gallery > div:first-child p {
-  max-width: 290px;
-  font-size: 14px;
   line-height: 1.8;
   color: rgba(17, 20, 18, 0.64);
-  margin: 28px 0 0;
+  max-width: 42em;
+  font-size: 16px;
+  margin: 14px 0 0;
 }
 @media (max-width: 760px) {
   .detail-row {
     display: block;
     padding: 42px 0;
-  }
-  .detail-index {
-    font-size: 34px;
-    margin-bottom: 22px;
-  }
-  .detail-row h2 {
-    font-size: 31px;
-  }
-  .sample-gallery > div:first-child p {
-    margin-top: 24px;
   }
 }
 .apply-form {
@@ -812,17 +716,8 @@
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
-.ep-hero-copy h1 {
-  font-size: clamp(48px, 6vw, 78px);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.05;
-  margin: 16px 0 20px;
-  word-break: keep-all;
-}
 .ep-hero-copy h1 em {
   font-style: normal;
-  color: #1e5c5c;
 }
 .ep-hero-copy p {
   font-size: 16px;
@@ -863,15 +758,8 @@
   align-items: center;
 }
 .ep-setting-copy h2 {
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-  margin: 12px 0 28px;
-  word-break: keep-all;
-}
-.ep-setting-copy h2 span {
-  color: #1e5c5c;
+  margin: 0 0 24px;
+  font-size: var(--type-feature);
 }
 .ep-setting-copy p {
   font-size: 15px;
@@ -891,9 +779,7 @@
   margin-top: 10px;
 }
 .ep-map-label span {
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.1em;
   color: rgba(17, 20, 18, 0.64);
 }
 .ep-cast {
@@ -904,15 +790,8 @@
   margin-bottom: 56px;
 }
 .ep-cast-head h2 {
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-  margin: 12px 0 0;
-}
-.ep-cast-head h2 em {
-  font-style: normal;
-  color: #1e5c5c;
+  margin: 0;
+  font-size: var(--type-feature);
 }
 .ep-cast-grid {
   display: grid;
@@ -944,14 +823,6 @@
 .ep-cast-info {
   padding: 0 2px;
 }
-.ep-cast-index {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: rgba(17, 20, 18, 0.64);
-  display: block;
-  margin-bottom: 6px;
-}
 .ep-cast-info strong {
   font-size: 18px;
   font-weight: 700;
@@ -978,14 +849,8 @@
   align-items: center;
 }
 .ep-cta-copy h2 {
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-  margin: 12px 0 16px;
-}
-.ep-cta-copy h2 span {
-  color: #1e5c5c;
+  margin: 0 0 16px;
+  font-size: var(--type-feature);
 }
 .ep-cta-copy p {
   font-size: 15px;
@@ -1040,31 +905,12 @@
     flex-wrap: wrap;
   }
 }
-.ep-hero-copy h1 {
-  font-size: clamp(40px, 4.8vw, 62px);
-  font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.05em;
-}
-.sample-card h2 em,
-.sample-gallery h2 span,
-.sample-bottom h2 span,
-.note-section h2 span {
-  font-family: inherit;
-  font-style: normal;
-  font-weight: 700;
-}
 .ep-hero-copy p {
   font-size: 16px;
   line-height: 1.78;
   letter-spacing: -0.018em;
 }
 @media (max-width: 560px) {
-  .ep-hero-copy h1 {
-    font-size: clamp(34px, 9.5vw, 42px);
-    line-height: 1.18;
-    letter-spacing: -0.045em;
-  }
   .ep-hero-copy p {
     font-size: 15px;
     line-height: 1.76;
@@ -1073,10 +919,6 @@
 .ep-setting-map,
 .ep-cast-card {
   border-radius: 0;
-}
-html body .ep-hero-copy h1 {
-  font-size: var(--title-page);
-  line-height: 1.16;
 }
 html body .sample-card {
   border-radius: 0;
@@ -1089,11 +931,6 @@ html body html body .ep-hero-chips span {
   background: #f4f5f2;
   border-radius: 0;
 }
-@media (max-width: 760px) {
-  html body .ep-hero-copy h1 {
-    font-size: 38px;
-  }
-}
 .detail-sheet {
   min-width: 0;
 }
@@ -1103,7 +940,7 @@ html body html body .ep-hero-chips span {
 @media (max-width: 760px) {
   .detail-sheet {
     max-width: 360px;
-    margin-top: 8px;
+    margin-top: 20px;
   }
 }
 .ep-hero-cta {
@@ -1170,20 +1007,14 @@ body:has(.sample-zoom[open]) { overflow: hidden; }
   box-shadow: 0 0 0 100vmax var(--page);
   clip-path: inset(0 -100vmax);
 }
-.ep-hero-file .ep-hero-copy h1 {
-  font-family: var(--font-noto-serif), serif;
-  font-weight: 600;
-  line-height: 1.14;
-}
 .ep-hero-file .ep-hero-copy h1 em {
   display: inline-block;
   margin-top: 14px;
-  color: var(--orange-ink);
-  font-family: var(--font-noto-sans), sans-serif;
   font-size: clamp(18px, 1.8vw, 22px);
-  font-weight: 700;
   line-height: 1.5;
   letter-spacing: -0.02em;
+  color: var(--ink-secondary);
+  font-weight: 500;
 }
 .ep-hero-file .ep-hero-copy p:not(.section-kicker) {
   max-width: 520px;
@@ -1196,7 +1027,6 @@ body:has(.sample-zoom[open]) { overflow: hidden; }
   background: var(--paper-card);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink-secondary);
-  font-family: var(--font-mono);
   font-size: 13px;
 }
 .ep-hero-file .ep-hero-visual {
@@ -1251,7 +1081,6 @@ body:has(.sample-zoom[open]) { overflow: hidden; }
 }
 .ep-hero-files b {
   color: var(--orange-ink);
-  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
 }
@@ -1262,8 +1091,6 @@ body:has(.sample-zoom[open]) { overflow: hidden; }
 .ep-flow-line h2 {
   margin: 0 0 16px;
   font-size: var(--title-section);
-  line-height: 1.4;
-  letter-spacing: -0.03em;
 }
 .ep-flow-line ol {
   display: grid;
@@ -1284,9 +1111,8 @@ body:has(.sample-zoom[open]) { overflow: hidden; }
 .ep-flow-line li b {
   display: block;
   color: var(--orange-ink);
-  font-family: var(--font-mono);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 @media (max-width: 900px) {
   .ep-hero-file {

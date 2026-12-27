@@ -60,7 +60,7 @@ export const works: Work[] = [
       "한 시간 안에 진행하는 구성",
     ],
     record: {
-      label: "진행 중인 펀딩",
+      label: "텀블벅 펀딩 기록",
       title: "머더미스터리 2종",
       detail: `${fundingSummaryPeriod(dg2)} · 텀블벅`,
     },
@@ -85,7 +85,7 @@ export const works: Work[] = [
       "90분 분량의 실물 머더미스터리",
     ],
     record: {
-      label: "진행 중인 펀딩",
+      label: "텀블벅 펀딩 기록",
       title: "머더미스터리 2종",
       detail: `${fundingSummaryPeriod(dg2)} · 텀블벅`,
     },
@@ -98,7 +98,7 @@ export const works: Work[] = [
     duration: "120분",
     platform: "실물 보드게임",
     synopsis:
-      "달빛조차 닿지 않는 지하 예배실. 굳게 잠긴 문이 열린 뒤 제단 위에서 교주가 숨진 채 발견됩니다. 가면을 쓴 네 사람은 각자의 비밀을 지키며 진짜 범인을 찾아야 합니다.",
+      "달빛조차 닿지 않는 지하 예배실. 굳게 잠긴 문이 열린 뒤 제단 위에서 교주가 숨진 채 발견됩니다. 가면을 쓴 네\u00a0사람은 각자의 비밀을 지키며 진짜 범인을 찾아야 합니다.",
     image: "/assets/works/snake-carnival-cover.webp",
     alt: "검은색 실물 패키지로 제작된 뱀이 죽은 축제",
     externalUrl: "https://tumblbug.com/projectdg0",

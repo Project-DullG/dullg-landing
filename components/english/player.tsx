@@ -356,7 +356,7 @@ export function EnglishPlayer({
         <div className={styles.guest}>
           로그인 없이 플레이하고 있어요. 기록은 이 화면에만 남아요.{" "}
           <Link href={`/login?next=${encodeURIComponent(loginReturn)}`}>
-            로그인하고 기록 남기기 →
+            로그인하고 기록 남기기
           </Link>
         </div>
       )}
@@ -539,11 +539,10 @@ export function EnglishPlayer({
           {chapterOpening && storyChapter ? (
             <div className={styles.chapterOpening}>
               <p className={styles.eyebrow}>
-                STORY CHAPTER ·{" "}
+                이야기{" "}
                 {chapters.findIndex((chapter) => chapter.id === storyChapter.id) + 1} /{" "}
                 {chapters.length}
               </p>
-              <p className={styles.sectionLabel}>먼저, 이야기 속으로</p>
               <h2>{storyChapter.title}</h2>
               <div className={styles.storyProse}>
                 {storyParagraphs(locale === "en" ? storyChapter.storyEn : storyChapter.story).map(
@@ -604,7 +603,6 @@ export function EnglishPlayer({
               <span className={styles.stamp}>
                 <Check size={25} />
               </span>
-              <p className={styles.eyebrow}>STORY COMPLETE</p>
               <h2>
                 이야기를 마쳤어요.
                 <br />
@@ -650,7 +648,6 @@ export function EnglishPlayer({
                       : nextEpisode
                         ? "다음 이야기 시작하기"
                         : "다음 이야기 고르기"}{" "}
-                  <ArrowRight size={17} />
                 </Link>
                 {course ? (
                   <p className={styles.note}>{course.title.ko}</p>
@@ -693,7 +690,6 @@ export function EnglishPlayer({
                 <details className={styles.transfer}>
                   <summary>다른 상황에서도 한 번 더 · 선택</summary>
                   <section className={styles.debrief} aria-labelledby="transfer-title">
-                    <p className={styles.eyebrow}>ONE MORE TRY</p>
                     <h3 id="transfer-title">다른 상황에서도 써 볼까요?</h3>
                     <p>{episode.debrief.question}</p>
                     <label htmlFor="english-transfer">내 영어 답변</label>

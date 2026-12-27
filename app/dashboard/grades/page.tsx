@@ -34,7 +34,7 @@ export default async function GradesPage() {
             <h2>{t("학생을 먼저 등록해 주세요")}</h2>
             <p>{t("등록된 학생이 있어야 성적을 입력할 수 있습니다.")}</p>
             <Link className="dash-button" href="/dashboard/students">
-              {t("학생 등록으로 이동 →")}
+              {t("학생 등록으로 이동")}
             </Link>
           </div>
         ),

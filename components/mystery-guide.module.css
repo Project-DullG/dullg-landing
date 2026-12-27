@@ -166,8 +166,6 @@
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 760px) {
-}
 
 /* Familiar comparisons */
 .compareCard {
@@ -240,8 +238,6 @@
   font-size: 12px;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-@media (max-width: 1000px) {
 }
 @media (max-width: 760px) {
   .compareCard figcaption {

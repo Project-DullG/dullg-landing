@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle } from "@phosphor-icons/react";
+import { CheckCircle } from "@phosphor-icons/react";
 import Link from "@/components/i18n/link";
 import { useText } from "@/lib/i18n/use-text";
 import { checkInquiry, inquiryInterests } from "@/lib/inquiry";
@@ -300,7 +300,6 @@ export function FormSection() {
           ) : (
             <>
               {t(recovering ? "다시 시도하기" : "무료 검토팩 요청")}
-              <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
             </>
           )}
         </button>

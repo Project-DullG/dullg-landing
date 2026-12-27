@@ -105,7 +105,7 @@ export default function LessonFourPage() {
         </section>
         <PresentationViewer slides={lesson4Slides(en)} />
         <Link className={styles.activityLink} href="/materials/ulleung-high-lesson-2">
-          {en ? "View session 3 materials →" : "3차시 수업자료 보기 →"}
+          {en ? "View session 3 materials" : "3차시 수업자료 보기"}
         </Link>
       </article>
     </PageFrame>

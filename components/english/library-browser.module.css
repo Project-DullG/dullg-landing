@@ -34,23 +34,11 @@
 .heading > div {
   min-width: 0;
 }
-.eyebrow {
-  font-size: var(--type-ui);
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--accent);
-  margin: 0 0 12px;
-}
 .heading h1 {
   margin: 0;
-  font:
-    700 clamp(29px, 3.6vw, 42px) / 1.4 var(--font-noto-sans),
-    sans-serif;
-  letter-spacing: -0.045em;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  font-size: var(--title-page);
 }
-.heading p:not(.eyebrow) {
+.heading p {
   margin: 12px 0 0;
   color: var(--muted);
   font-size: var(--type-ui);
@@ -261,15 +249,17 @@
   gap: 18px;
   margin: 0 0 20px;
 }
-.sectionHeading h2,
-.resultHeader h2,
 .allContent h2 {
   margin: 0;
-  font-size: 23px;
-  line-height: 1.6;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-  word-break: keep-all;
+  font-size: var(--title-sub);
+}
+.resultHeader h2 {
+  margin: 0;
+  font-size: var(--title-sub);
+}
+.sectionHeading h2 {
+  margin: 0;
+  font-size: var(--title-sub);
 }
 .sectionHeading p,
 .allContent p {
@@ -432,6 +422,9 @@
   color: var(--accent);
   font-size: var(--type-caption);
   font-weight: 600;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .categoryCard:hover,
 .card:hover {
@@ -518,11 +511,7 @@
 }
 .previewHeading h2 {
   margin: 0 0 8px;
-  font-size: 27px;
-  line-height: 1.5;
-  letter-spacing: -0.035em;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  font-size: var(--title-section);
 }
 .previewHeading span {
   color: var(--muted);
@@ -736,11 +725,6 @@
   .categoryMeta {
     font-size: 12px;
   }
-  .sectionHeading h2,
-  .resultHeader h2,
-  .allContent h2 {
-    font-size: 21px;
-  }
   .sectionHeading p {
     font-size: 12px;
   }
@@ -763,9 +747,6 @@
   .previewHeading {
     padding: 18px;
     gap: 10px;
-  }
-  .previewHeading h2 {
-    font-size: 23px;
   }
   .previewGrid {
     padding: 18px;

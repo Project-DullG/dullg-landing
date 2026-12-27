@@ -25,7 +25,7 @@ export function WorkTrailer({ slug }: { slug: string }) {
           <a href={trailer.src}>{t("예고편 파일 열기")}</a>
         </video>
         <figcaption>
-          <a href={trailer.src}>{t("영상 파일 열기 ↗")}</a>
+          <a href={trailer.src}>{t("영상 파일 열기")}</a>
         </figcaption>
       </figure>
     </section>

@@ -18,7 +18,6 @@
 .hero h1 {
   margin: 0 0 20px;
   font-size: clamp(30px, 3.6vw, 50px);
-  font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.045em;
 }
@@ -52,8 +51,9 @@
   font-size: 14px;
 }
 .actions > a:not(:first-child) {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 0.28em;
 }
 .cover {
   margin: 0;
@@ -83,11 +83,10 @@
   border-left: 1px solid var(--line);
 }
 .facts b {
-  font-family: var(--font-noto-serif), serif;
   font-size: 26px;
-  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.03em;
+  font-weight: 700;
 }
 .facts span {
   font-size: 15px;
@@ -101,8 +100,6 @@
 .tools h2 {
   margin: 0 0 24px;
   font-size: var(--title-section);
-  line-height: 1.4;
-  letter-spacing: -0.03em;
 }
 .paths {
   display: grid;
@@ -130,9 +127,6 @@
   color: var(--ink-secondary);
   font-size: 16px;
 }
-.paths svg {
-  flex-shrink: 0;
-}
 .tools {
   background: var(--surface);
   border-top: 1px solid var(--line);
@@ -146,11 +140,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
   align-items: start;
-}
-.label {
-  margin: 0 0 12px;
-  color: var(--text-muted);
-  font-size: 14px;
 }
 .toolList {
   margin: 24px 0;
@@ -224,9 +213,6 @@
 .packHead h2 {
   margin: 0 0 24px;
   font-size: var(--title-section);
-  line-height: 1.4;
-  letter-spacing: -0.03em;
-  word-break: keep-all;
 }
 .packList {
   margin: 0;
@@ -239,13 +225,6 @@
 .packList li {
   padding: 20px 0 24px;
   border-top: 1px solid var(--line);
-}
-.packIndex {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
 }
 .packList h3 {
   display: flex;
@@ -295,9 +274,6 @@
   font-size: var(--type-ui);
   font-weight: 500;
 }
-.actions > a svg {
-  flex-shrink: 0;
-}
 .review {
   max-width: 570px;
   margin-top: 24px;
@@ -342,8 +318,8 @@
   color: var(--accent);
   font-size: 15px;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  text-decoration: underline 1.5px;
+  text-decoration-color: var(--link-line);
   text-underline-offset: 0.28em;
 }
 /* Folded reference blocks: opened by the reader or by an address that points inside. */

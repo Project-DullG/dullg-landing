@@ -7,7 +7,7 @@ import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
 import Image from "next/image";
 import Link from "@/components/i18n/link";
-import { ArrowButton, Kicker, PageFrame } from "@/components/site";
+import { ArrowButton, PageFrame } from "@/components/site";
 import { SectionHead } from "@/components/section-head";
 import { EpisodeTrailer } from "@/components/episode-trailer";
 import { GoingHomeScenes } from "@/components/going-home-scenes";
@@ -124,11 +124,10 @@ export default function EpisodePage() {
       <section className="ep-setting">
         <div className="shell ep-setting-inner">
           <div className="ep-setting-copy">
-            <Kicker>{t("사건이 시작된 장소")}</Kicker>
             <h2>
               {t("사건이 벌어진")}
               <br />
-              <span>{t("학원 3층")}</span>
+              {t("학원 3층")}
             </h2>
             <p>
               {t(
@@ -161,7 +160,6 @@ export default function EpisodePage() {
       <section className="ep-cast shell">
         <SectionHead
           className="ep-cast-head"
-          kicker="재시험을 치르러 온 네 학생"
           title={t("열쇠를 찾아야 하는 네 학생")}
         />
         <div className="ep-cast-grid">
@@ -178,7 +176,6 @@ export default function EpisodePage() {
                   />
                 </div>
                 <div className="ep-cast-info">
-                  <span className="ep-cast-index">{t(c.num)} / 04</span>
                   <strong>{t(c.name)}</strong>
                 </div>
               </div>
@@ -214,12 +211,11 @@ export default function EpisodePage() {
       <section className="ep-cta shell">
         <div className="ep-cta-copy">
           <SectionHead
-            kicker="실제 제작 자료 확인"
             title={t(
               <>
                 {t("단서 카드와 진행안을")}
                 <br />
-                <span>{t("먼저 받아 보세요")}</span>
+                {t("먼저 받아 보세요")}
               </>,
             )}
             lead="단서 카드와 교사용 진행안, 결과물 예시를 시제품으로 묶어 보내드립니다. 현재 검토용 샘플은 무료입니다."

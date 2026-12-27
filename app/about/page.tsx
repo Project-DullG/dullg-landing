@@ -1,7 +1,6 @@
 import { useText } from "@/lib/i18n/use-text";
 import { localizeMetadata } from "@/lib/i18n/server";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "@/components/i18n/link";
 import { Kicker, PageFrame } from "@/components/site";
 import { SectionHead } from "@/components/section-head";
@@ -95,8 +94,7 @@ export default function AboutPage() {
       <section className={styles.band} aria-labelledby="recognition-title">
         <div className={`shell ${styles.section}`}>
           <div className={styles.head}>
-            <Kicker>{t("입주·수상 이력")}</Kicker>
-            <h2 id="recognition-title">{t("공식 기록으로 확인할 수 있는 이력")}</h2>
+            <h2 id="recognition-title">{t("공식 기록으로 확인할 수 있는 입주·수상 이력")}</h2>
           </div>
           <article className={styles.card}>
             <p className={styles.stamp}>
@@ -142,7 +140,6 @@ export default function AboutPage() {
         <SectionHead
           className="brand-method-head"
           id="brand-method-title"
-          kicker="제작 과정"
           title={t(<>{t("사건 설계부터 플레이테스트까지")}</>)}
           lead="인물별 정보와 사건의 결말을 정하고, 플레이하면서 단서가 드러나는 순서를 확인합니다."
         />
@@ -156,19 +153,15 @@ export default function AboutPage() {
         <div>
           <Link href="/works">
             {t("추리 작품 보기")}
-            <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link href="/activity">
             {t("제작·활동 기록")}
-            <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link href="/academy">
             {t("영어 수업팩 보기")}
-            <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link href="/contact">
             {t("프로젝트·교육 문의")}
-            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </nav>

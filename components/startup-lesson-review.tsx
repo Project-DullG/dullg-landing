@@ -21,7 +21,7 @@ export function StartupLessonReview({ en }: { en: boolean }) {
     <ol>
       <li>{en ? "One problem you actually observed and the person who experiences it." : "직접 본 불편 한 가지와 그 불편을 겪는 사람"}</li>
       <li>{en ? "Why you chose one of the three ideas, and what is still uncertain." : "후보 3개 중 하나를 선택한 이유와 아직 모르는 점"}</li>
-      <li>{en ? "One person to ask or one small test to try this week." : "이번 주에 물어볼 사람 한 명 또는 해볼 작은 시험 한 가지"}</li>
+      <li>{en ? "One person to ask or one small test to try this week." : "이번 주에 물어볼 사람 한\u00a0명 또는 해볼 작은 시험 한\u00a0가지"}</li>
     </ol>
     <nav aria-label={en ? "Continue after the lesson" : "복습 후 실습으로 이동"}>
       <a href="#examples">{en ? "Compare example ideas" : "아이디어 예시 비교하기"}</a>

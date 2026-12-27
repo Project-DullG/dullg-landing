@@ -39,7 +39,7 @@ export default function LessonTwoPage() {
         <SourceLanguageNote />
         <PresentationViewer slides={lesson2Slides(en)} />
         <Link className={styles.activityLink} href="/materials/ulleung-high-living-lab">
-          {en ? "View September 5 class materials →" : "9월 5일 수업자료 보기 →"}
+          {en ? "View September 5 class materials" : "9월 5일 수업자료 보기"}
         </Link>
       </article>
     </PageFrame>

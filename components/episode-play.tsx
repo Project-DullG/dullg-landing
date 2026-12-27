@@ -7,7 +7,7 @@ import styles from "./episode-play.module.css";
 
 const times = [
   { time: "7:10", title: "열쇠가 사라졌습니다", body: "재시험을 시작하려던 원장님이 빈 열쇠고리를 발견합니다." },
-  { time: "7:25", title: "남은 시간 35분", body: "3층을 다 뒤졌지만 없습니다. 남은 곳은 네 사람의 가방뿐입니다." },
+  { time: "7:25", title: "남은 시간 35분", body: "3층을 다 뒤졌지만 없습니다. 남은 곳은 네&nbsp;사람의 가방뿐입니다." },
   { time: "8:00", title: "이때까지 못 찾으면", body: "재시험은 취소되고, 네 명 모두 토요일 오후 보충반에 다시 나와야 합니다." },
 ];
 
@@ -100,10 +100,9 @@ export function EpisodeRounds() {
   return (
     <section ref={ref} className={styles.rounds} aria-labelledby="episode-rounds-title">
       <div className={styles.shell}>
-        <p className={styles.kicker}>{t("이렇게 진행합니다")}</p>
-        <h2 id="episode-rounds-title">{t("가방 속 짐을 한 장씩 꺼내 보입니다")}</h2>
+        <h2 id="episode-rounds-title">{t("가방 속 짐을 한&nbsp;장씩 꺼내 보입니다")}</h2>
         <p className={styles.lead}>
-          {t("네 사람은 각자 가방에 짐 카드 3장을 숨기고 시작합니다. 수상한 사람을 지목하면 그 사람이 한 장을 꺼내 보이고, 다 함께 5분 동안 이야기합니다.")}
+          {t("네 사람은 각자 가방에 짐 카드 3장을 숨기고 시작합니다. 수상한 사람을 지목하면 그 사람이 한&nbsp;장을 꺼내 보이고, 다 함께 5분 동안 이야기합니다.")}
         </p>
 
         <div className={styles.board}>

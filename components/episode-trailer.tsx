@@ -1,5 +1,4 @@
 import Link from "@/components/i18n/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { useText } from "@/lib/i18n/use-text";
 import styles from "./episode-trailer.module.css";
 
@@ -34,7 +33,7 @@ export function EpisodeTrailer({ id, showEpisodeLink = false }: EpisodeTrailerPr
           </span>
           {showEpisodeLink && (
             <Link href="/episode" className={styles.link}>
-              {t("현재 수업팩 보기")} <ArrowRight size={17} aria-hidden="true" />
+              {t("현재 수업팩 보기")}
             </Link>
           )}
         </figcaption>

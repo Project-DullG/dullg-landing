@@ -28,10 +28,8 @@
 }
 .eyebrow {
   color: #577671;
-  font:
-    500 12px/1.5 var(--font-mono),
-    monospace;
-  letter-spacing: 0.14em;
+  font-size: 13px;
+  font-weight: 600;
 }
 .accessIntro h1 {
   margin: 12px 0;

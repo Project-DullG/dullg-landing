@@ -14,9 +14,11 @@
   --mint: #b8dcc9;
   --radius-sm: 10px;
   --header-h: 64px;
+  /* Title scale: display > page > feature > section > sub. See docs/design-rules.md. */
   --title-page: clamp(30px, 3.5vw, 44px);
   --title-mobile: clamp(28px, 7.5vw, 34px);
   --title-section: clamp(24px, 2.8vw, 32px);
+  --title-sub: clamp(20px, 2vw, 24px);
   --space-section: clamp(44px, 6vw, 72px);
   --control-radius: 6px;
   --button-radius: 8px;
@@ -26,6 +28,8 @@
   --pencil: #c96645;
   /* Orange for text: --orange/--pencil fall below 4.5:1 on white at body sizes. */
   --orange-ink: #a84b28;
+  /* One underline for every text link; it follows the link colour on any background. */
+  --link-line: color-mix(in srgb, currentColor 42%, transparent);
   --page-surface: var(--page);
   --cream-surface: var(--page);
   --font-mono: "DM Mono", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace,

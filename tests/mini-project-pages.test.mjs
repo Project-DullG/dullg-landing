@@ -5,7 +5,7 @@ const html = (path) =>
   readFile(new URL(`../.test-output/pages/${path}.html`, import.meta.url), "utf8");
 test("mini portfolio gives series context without invented release dates or repeated sales copy", async () => {
   const index = await html("mini-projects");
-  assert.match(index, /브라우저 바로 실행/);
+  assert.match(index, /설치 없이 브라우저에서 바로/);
   assert.doesNotMatch(index, /무료 공개/);
   assert.match(index, /설치 없이 브라우저에서 바로 해보는 추리·퍼즐 웹게임입니다/);
   assert.doesNotMatch(index, /2026년 2월 시작|두 달에 한 편/);

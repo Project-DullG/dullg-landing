@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { ArrowRight, BookOpen, Volume2 } from "lucide-react";
+import { BookOpen, Volume2 } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { localizeEnglishTree } from "@/lib/i18n/english-tree";
 import { getCourseHref } from "@/lib/english/courses";
@@ -97,12 +97,11 @@ export function EnglishJournal(props: StudyProgressProps) {
         <StudyNavigation />
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>MY ENGLISH JOURNAL</p>
             <h1>내가 쌓아 온 영어</h1>
             <p>이어 할 학습, 지난 일주일의 기록, 다시 꺼내 쓸 표현을 한곳에 모았어요.</p>
           </div>
           <Link className={styles.secondary} href="/english/courses">
-            학습 코스 고르기 <ArrowRight size={16} aria-hidden="true" />
+            학습 코스 고르기
           </Link>
         </header>
         {status !== "ready" || !progress || !growth ? (
@@ -139,7 +138,6 @@ export function EnglishJournal(props: StudyProgressProps) {
           <>
             <div className={styles.grid}>
               <section className={styles.panel} aria-labelledby="next-study-title">
-                <p className={styles.eyebrow}>PICK UP WHERE YOU LEFT OFF</p>
                 <h2 id="next-study-title">오늘은 여기서 이어가요</h2>
                 {continuation ? (
                   <>
@@ -165,7 +163,7 @@ export function EnglishJournal(props: StudyProgressProps) {
                         })!
                       }
                     >
-                      이어서 배우기 <ArrowRight size={16} aria-hidden="true" />
+                      이어서 배우기
                     </Link>
                   </>
                 ) : (
@@ -174,7 +172,7 @@ export function EnglishJournal(props: StudyProgressProps) {
                       이어 할 활동이 없어요. 목적에 맞는 코스를 골라 새로운 학습을 시작해 보세요.
                     </p>
                     <Link className={styles.primary} href="/english/courses">
-                      다음 학습 고르기 <ArrowRight size={16} aria-hidden="true" />
+                      다음 학습 고르기
                     </Link>
                   </>
                 )}
@@ -182,7 +180,6 @@ export function EnglishJournal(props: StudyProgressProps) {
                   {dueCount && reviewRemaining ? (
                     <Link className={styles.secondary} href="/english/review">
                       오늘 복습 <strong>{Math.min(dueCount, reviewRemaining)}</strong>개{" "}
-                      <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   ) : (
                     <span className={styles.note}>
@@ -217,7 +214,6 @@ export function EnglishJournal(props: StudyProgressProps) {
                 </div>
               </section>
               <section className={styles.panel} aria-labelledby="week-title">
-                <p className={styles.eyebrow}>YOUR LAST SEVEN DAYS</p>
                 <h2 id="week-title">최근 7일의 학습</h2>
                 <p className={styles.note}>
                   기록된 연습과 복습 횟수입니다. 한국 시간 기준으로 표시해요.
@@ -297,7 +293,6 @@ export function EnglishJournal(props: StudyProgressProps) {
                       }
                     >
                       {record.finished ? "다시 연습" : "이어하기"}
-                      <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </div>
                 ))
@@ -321,12 +316,11 @@ export function EnglishJournal(props: StudyProgressProps) {
         <section id="expressions" aria-labelledby="expression-notes-title">
           <header className={styles.sectionHead}>
             <div>
-              <p className={styles.eyebrow}>WORDS YOU CAN USE AGAIN</p>
               <h2 id="expression-notes-title">배운 표현 노트</h2>
               <p>필요한 표현을 찾고, 예문을 듣고, 처음 배운 콘텐츠로 돌아가 보세요.</p>
             </div>
             <Link className={styles.secondary} href="/english/review">
-              보기 없이 떠올리는 복습 <ArrowRight size={15} aria-hidden="true" />
+              보기 없이 떠올리는 복습
             </Link>
           </header>
           {status === "ready" && progress ? (
@@ -405,7 +399,7 @@ export function EnglishJournal(props: StudyProgressProps) {
                               )!
                             }
                           >
-                            배운 곳으로 <ArrowRight size={13} aria-hidden="true" />
+                            배운 곳으로
                           </Link>
                         </footer>
                       </article>

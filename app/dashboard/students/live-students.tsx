@@ -38,7 +38,7 @@ export function LiveStudents({
       }}
       detail={(student) => (
         <Link className="dash-button" href={`/dashboard/students/${student.id}`}>
-          {t("성적 이력 보기 →")}
+          {t("성적 이력 보기")}
         </Link>
       )}
     />

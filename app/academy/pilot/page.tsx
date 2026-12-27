@@ -40,12 +40,11 @@ export default function PilotPage() {
       <section className="inner-hero shell">
         <SectionHead
           as="h1"
-          kicker="파일럿 준비 · 2026"
           title={t(
             <>
               {t("우리 학원에 맞는지,")}
               <br />
-              <em>{t("검토팩부터 받아 보세요")}</em>
+              {t("검토팩부터 받아 보세요")}
             </>,
           )}
           lead="현재 영어학원용 수업 시제품의 파일럿을 준비하고 있습니다. 무료 검토팩을 먼저 살펴본 뒤 학년·인원·운영 시기와 조건을 확인합니다."
@@ -56,12 +55,11 @@ export default function PilotPage() {
       <section className="pilot-checks shell">
         <div>
           <SectionHead
-            kicker="파일럿에서 확인할 것"
             title={t(
               <>
                 {t("성적 향상을 약속하기보다")}
                 <br />
-                <span>{t("수업이 토론과 보고까지 이어지는지 살핍니다")}</span>
+                {t("수업이 토론과 보고까지 이어지는지 살핍니다")}
               </>,
             )}
             lead="첫 파일럿은 영어 성적이나 문해력 향상을 증명하는 실험이 아닙니다. 수업 시제품이 교실에서 작동하는지 진단하는 과정입니다."
@@ -69,9 +67,8 @@ export default function PilotPage() {
         </div>
         <div className="pilot-check-grid">
           {t(
-            pilotChecks.map((item, index) => (
+            pilotChecks.map((item) => (
               <article key={item.title}>
-                <span>{t(String(index + 1).padStart(2, "0"))}</span>
                 <h3>{t(item.title)}</h3>
                 <p>{t(item.body)}</p>
               </article>

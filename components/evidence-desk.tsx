@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, ArrowsClockwise } from "@phosphor-icons/react";
+import { ArrowsClockwise } from "@phosphor-icons/react";
 import { useText } from "@/lib/i18n/use-text";
 import styles from "./evidence-desk.module.css";
 
@@ -60,7 +60,7 @@ export function EvidenceDesk() {
           <p className={styles.time}>{t("사건 메모 · 금요일 19:10")}</p>
           <p className={styles.base}>
             {t(
-              "재시험 직전에 자료함 열쇠와 핸드폰함 열쇠가 사라졌다. 오늘 시험을 못 보면 넷 다 토요일 보충반에 나와야 한다.",
+              "재시험 직전에 자료함 열쇠와 핸드폰함 열쇠가 사라졌다. 오늘 시험을 못 보면 넷&nbsp;다 토요일 보충반에 나와야 한다.",
             )}
           </p>
           <button
@@ -97,7 +97,6 @@ export function EvidenceDesk() {
           </p>
           <a className={styles.more} href="#debate">
             {t("이 단서로 하는 토론 보기")}
-            <ArrowRight size={16} weight="bold" aria-hidden="true" />
           </a>
           <p className={styles.fine}>
             {t("공개 단서 카드로 꾸민 예시입니다. 사건의 정답은 공개하지 않습니다.")}

@@ -15,12 +15,11 @@ export default function CurriculumPage() {
       <section className="inner-hero shell">
         <SectionHead
           as="h1"
-          kicker="하나의 사건, 네 번의 수업"
           title={t(
             <>
               {t("사건을 읽고 토론해")}
               <br />
-              <em>{t("근거를 적는 네 번의 수업")}</em>
+              {t("근거를 적는 네 번의 수업")}
             </>,
           )}
           lead="어휘와 배경을 익히고, 게임 직전까지 이야기를 읽고, 게임으로 추리한 뒤, 진상을 확인해 영어로 보고합니다. 학생은 차시마다 워크북에 기록을 남깁니다."
@@ -38,7 +37,7 @@ export default function CurriculumPage() {
                 <h2>{t(item.title)}</h2>
                 <p>{t(item.body)}</p>
                 <div className="output-pill">
-                  {t("학생 결과물&nbsp; \u00B7 &nbsp;")}
+                  {t("학생 결과물 \u00B7")}{" "}
                   {t(item.output)}
                 </div>
               </div>
@@ -52,12 +51,11 @@ export default function CurriculumPage() {
 
       <section className="note-section shell">
         <SectionHead
-          kicker="실제 운영을 위한 구성"
           title={t(
             <>
               {t("교사는 카드 공개 순서를 안내하고")}
               <br />
-              <span>{t("학생은 단서와 판단을 적습니다")}</span>
+              {t("학생은 단서와 판단을 적습니다")}
             </>,
           )}
           lead="조별 자리 배치, 출력물, 필기구만 있으면 시작할 수 있도록 교사용 진행안과 체크리스트를 함께 제공합니다."

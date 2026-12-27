@@ -21,16 +21,16 @@ const checks = [
   ],
   ["/english/library?kind=conversation&skill=speaking&pace=quick", "library-results-title"],
   ["/english/library?q=Could%20you", "library-results-title"],
-  ["/en/english", "A little English, a new scene."],
+  ["/en/english", "Learn English by solving the clues in a story"],
   ["/en/english/library", "What English would you like to try today?"],
   ["/en/english/library?focus=moonlight-post&level=challenge", "content-preview-title"],
   ...episodes
     .filter((id) => id !== "moonlight-post")
     .map((id) => ["/en/english/library?focus=" + id + "&level=starter", "content-preview-title"]),
   ["/english/about", "Ellis"],
-  ["/english/community", "COMMUNITY"],
-  ["/english/review", "MY FIELD NOTES"],
-  ["/english/courses", "어디서 시작할지 고민된다면"],
+  ["/english/community", "영어 학습 커뮤니티"],
+  ["/english/review", "내 복습 수첩"],
+  ["/english/courses", "목표에 맞는 영어 코스 고르기"],
   ["/english/journal", "내가 쌓아 온 영어"],
   ["/en/english/courses", "One step at a time"],
   ["/en/english/courses?course=clues-and-english&level=challenge", "Follow the clues in English"],
@@ -43,9 +43,9 @@ const checks = [
   ["/english/courses?course=everyday-english&level=starter", "일상에서 바로 쓰기"],
   ["/english/practice/sentence-requests?level=starter&course=first-steps", "코스 목차"],
   ["/english/play/closed-bookshop?level=challenge&course=first-steps", "코스 목차"],
-  ...episodes.map((id) => [`/english/play/${id}?level=starter`, "CHAPTER"]),
+  ...episodes.map((id) => [`/english/play/${id}?level=starter`, "이야기 진행"]),
   ...["conversation-airport", "sentence-requests", "sentence-relationships", "reading-repair"].map(
-    (id) => [`/english/practice/${id}?level=starter`, "PRACTICE"],
+    (id) => [`/english/practice/${id}?level=starter`, "연습 진행 단계"],
   ),
 ];
 for (const [path, marker] of checks) {

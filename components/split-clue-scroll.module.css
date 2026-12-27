@@ -177,6 +177,7 @@
   font-size: 17px;
   line-height: 1.6;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 .report i {
   font-style: normal;

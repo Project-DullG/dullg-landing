@@ -559,8 +559,6 @@
   }
   .work-detail-points li {
     min-height: 88px;
-    grid-template-columns: 42px 1fr;
-    gap: 16px;
   }
   .work-detail-points li p {
     font-size: 15px;
